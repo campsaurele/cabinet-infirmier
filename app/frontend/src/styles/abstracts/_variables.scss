@@ -1,0 +1,74 @@
+/*****
+    GLOBAL 
+*****/
+
+// BREAKPOINT
+
+/***
+*   keyName: toValue to handle responsive design with Media Queries. 
+***/
+$breakpoint: (
+  tablet: 768px,
+  desktop: 1024px,
+  wide: 1440px,
+);
+
+// PADDING
+
+/***
+*   keyName: toValue to handle padding 
+***/
+$paddings: (
+  x: (
+    mobile: 32px,
+    tablet: 48px,
+    desktop: 64px,
+    wide: 128px,
+  ),
+  y: (
+    mobile: 32px,
+    tablet: 48px,
+    desktop: 64px,
+    wide: 64px,
+  ),
+);
+
+// BACKGROUND COLOR
+$color-white: #ffffff;
+$color-bg: #f7f9f8;
+
+// BORDER
+$color-border: #d8dedc;
+
+// STATES
+$danger: #b94a48;
+$danger-hover: #963b3a;
+$danger-muted: #e4d6d5;
+$danger-text-muted: #9d8584;
+
+/*****
+    PUBLIC SITE
+*****/
+
+//MAIN COLOR
+$public-primary: #286554;
+$public-secondary: #e7f1ed;
+$public-primary-hover: #1f5144;
+$public-primary-muted: $color-border;
+
+// TEXT
+$public-text: #18201e;
+$public-text-muted: #65706d;
+
+/*****
+ADMIN SITE
+*****/
+
+// MAIN COLOR
+$admin-primary: #285d70;
+$admin-secondary: #e8f0f3;
+$admin-primary-hover: #204b5a;
+
+// TEXT
+$admin-primary-text: #20343d;
+$admin-secondary-text: #5d707a;
