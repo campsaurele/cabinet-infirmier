@@ -1,0 +1,50 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+.offcanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+
+  padding: 24px 20px;
+  background-color: v.$color-white;
+
+  overflow-y: auto;
+
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navigation {
+  margin-top: 64px;
+}
+
+@include m.respond-to(desktop) {
+  .offcanvas {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offcanvas {
+    transition: none;
+  }
+}
