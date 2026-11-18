@@ -1,0 +1,16 @@
+@use "../../styles/abstracts/variables" as v;
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  a {
+    text-decoration: none;
+    color: v.$color-white;
+  }
+}
+.row {
+  display: inline;
+}

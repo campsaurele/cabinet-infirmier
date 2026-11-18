@@ -1,0 +1,36 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+.footer {
+  background-color: v.$public-primary;
+  color: v.$color-white;
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  hr {
+    width: 90%;
+  }
+  .footerNav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+.compact {
+}
+
+@include m.respond-to(desktop) {
+  .full {
+    display: block;
+  }
+
+  .compact {
+    display: none;
+  }
+}
