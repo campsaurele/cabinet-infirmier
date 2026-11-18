@@ -1,20 +1,21 @@
 import styles from "./Nav.module.scss";
+import { navItems } from "../../data/temporaryDataTest/tempData";
 
 type NavVariant = "mobile" | "header" | "footer";
 
+interface NavItems {
+  name: string;
+  href: string;
+}
 interface NavProps {
   variant?: NavVariant;
+  items?: NavItems[];
 }
 
-const navItems = [
-  { name: "Accueil", href: "/home" },
-  { name: "Nos soins", href: "/care" },
-  { name: "Notre équipe", href: "/team" },
-  { name: "FAQ", href: "/faq" },
-  { name: "Contact", href: "/contact" },
-];
-
-export default function Nav({ variant = "header" }: NavProps) {
+export default function Nav({
+  variant = "header",
+  items = navItems,
+}: NavProps) {
   return (
     <nav
       className={`${styles.nav} ${styles[variant]}`}
@@ -25,7 +26,7 @@ export default function Nav({ variant = "header" }: NavProps) {
       }
     >
       <ul>
-        {navItems.map((item) => (
+        {items.map((item) => (
           <li key={item.href}>
             <a href={item.href}>{item.name}</a>
           </li>
