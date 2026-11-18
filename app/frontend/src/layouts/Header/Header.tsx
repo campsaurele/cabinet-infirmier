@@ -3,16 +3,21 @@ import Logo from "../../components/Logo/Logo";
 import Button from "../../components/Button/Button.tsx";
 import phoneIcon from "../../assets/images/icons/phone.svg";
 import burgerIcon from "../../assets/images/icons/burgerButton.svg";
+import Nav from "../../components/Nav/Nav.tsx";
+import Offcanva from "../Offcanva/Offcanva.tsx";
+import { useState } from "react";
 
 export default function Header() {
+  // BURGER MENU BUTTON STATE
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <header className={styles.header}>
       <Logo href="/home"></Logo>
 
-      <nav
-        className={styles.desktopNav}
-        aria-label="Navigation principale"
-      ></nav>
+      <div className={styles.desktopNav}>
+        <Nav />
+      </div>
 
       <div className={styles.mobileActions}>
         <Button
@@ -22,16 +27,16 @@ export default function Header() {
           href="tel:+33123456789"
         ></Button>
         <Button
-          ariaLabel="Ouvrir le menu"
+          ariaLabel={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           icon={burgerIcon}
           variant="filled"
-          onClick={() => console.log("Menu ouvert")}
+          onClick={() => setIsMenuOpen((previous) => !previous)}
         ></Button>
       </div>
-
       <div className={styles.desktopActions}>
         <Button href="/contact">Nous contacter</Button>
       </div>
+      <Offcanva isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
   );
 }
