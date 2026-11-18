@@ -6,7 +6,7 @@ import logoWhite from "../../assets/images/icons/logo/logoWhite.svg";
 type logoVariant = "public" | "admin" | "white";
 
 interface logoProps {
-  href: string;
+  href?: string;
   variant?: logoVariant;
 }
 
@@ -16,7 +16,7 @@ const logoIcons: Record<logoVariant, string> = {
   white: logoWhite,
 };
 
-export default function Logo({ href, variant = "public" }: logoProps) {
+export default function Logo({ href = "/", variant = "public" }: logoProps) {
   return (
     <a href={href} className={`${styles.logo} ${styles[variant]}`}>
       <img src={logoIcons[variant]} alt="" className={styles.logoIcon} />
