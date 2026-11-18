@@ -1,8 +1,38 @@
 @use "./abstracts/mixins" as m;
 
-* {
+// RESET
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// TYPOGRAPHY
 
 @font-face {
   font-family: "Inter";
@@ -13,10 +43,17 @@
 }
 
 body {
-  margin: 0;
   font-family: "Inter", sans-serif;
 }
 
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+// LAYOUT
 main > section {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
-import "./App.css";
 import { useState } from "react";
 import Header from "./layouts/Header/Header";
+import Footer from "./layouts/Footer/Footer";
 
 interface HelloResponse {
   message: string;
@@ -22,12 +22,15 @@ function App() {
   const [message, setMessage] = useState<string>("");
 
   return (
-    <div>
-      <Header></Header>
-      <h1>Cabinet Infirmier</h1>
-      <button onClick={getHello}>Tester mon API Symfony</button>
-      <p>{message}</p>
-    </div>
+    <>
+      <main>
+        <Header></Header>
+        <h1>Cabinet Infirmier</h1>
+        <button onClick={getHello}>Tester mon API Symfony</button>
+        <p>{message}</p>
+      </main>
+      <Footer></Footer>
+    </>
   );
 }
 
