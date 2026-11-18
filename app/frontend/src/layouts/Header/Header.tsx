@@ -13,7 +13,7 @@ export default function Header() {
 
   return (
     <header className={styles.header}>
-      <Logo href="/home"></Logo>
+      <Logo></Logo>
 
       <div className={styles.desktopNav}>
         <Nav />
