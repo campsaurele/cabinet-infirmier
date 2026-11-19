@@ -4,33 +4,163 @@
 .footer {
   background-color: v.$public-primary;
   color: v.$color-white;
+  @include m.responsive-padding;
 }
 
-.full {
+.footerContent {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  flex-direction: column;
+  gap: 16px;
+
+  > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+
+    p {
+      @include m.typography(small);
+    }
+  }
+
+  > :not(:last-child) {
+    width: 100%;
+    padding-bottom: 16px;
+    border-bottom: 1px solid v.$color-white;
+  }
+
+  // Séparateur avant Legal.
+  padding-bottom: 16px;
+  border-bottom: 1px solid v.$color-white;
+}
+
+.full,
+.compact {
+  gap: 16px;
   hr {
     width: 90%;
   }
   .footerNav {
+    h3 {
+      padding-bottom: 16px;
+    }
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 48px;
+  }
+  .legal {
+    padding-top: 16px;
   }
 }
 
 .compact {
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  .footerContent {
+    display: none;
+  }
+
+  .legal {
+    padding-top: 12px;
+  }
+}
+
+.compactContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  @include m.typography(small);
+}
+
+.compactPhone {
+  width: 100%;
+}
+
+.compactContent .compactPhone > a {
+  gap: 10px;
+  padding: 12px 13px;
+  border: 0;
+  background-color: v.$public-secondary;
+  color: v.$public-primary;
+  @include m.typography(label);
+
+  &:hover {
+    background-color: v.$color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-white;
+    outline-offset: 4px;
+  }
 }
 
 @include m.respond-to(desktop) {
-  .full {
-    display: block;
+  .footer {
+    padding: 56px 120px 32px;
+  }
+
+  .full,
+  .compact {
+    gap: 24px;
   }
 
   .compact {
+    padding: 56px 120px 32px;
+
+    .footerContent {
+      display: grid;
+    }
+
+    .legal {
+      padding-top: 16px;
+    }
+  }
+
+  .compactContent {
     display: none;
+  }
+
+  .footerContent {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns:
+      minmax(0, 304fr)
+      minmax(0, 280fr)
+      minmax(0, 504fr);
+    align-items: start;
+    gap: 56px;
+    padding-bottom: 24px;
+
+    > :not(:last-child) {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    > div:first-child {
+      align-items: flex-start;
+      text-align: left;
+      gap: 24px;
+
+      p {
+        @include m.typography(body);
+      }
+    }
+
+    .footerNav {
+      display: grid;
+      grid-template-columns: minmax(0, 180fr) minmax(0, 268fr);
+      gap: 56px;
+
+      h3 {
+        @include m.typography(label);
+        padding-bottom: 24px;
+      }
+    }
   }
 }

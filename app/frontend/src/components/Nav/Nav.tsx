@@ -1,7 +1,7 @@
 import styles from "./Nav.module.scss";
 import { navItems } from "../../data/temporaryDataTest/tempData";
 
-type NavVariant = "mobile" | "header" | "footer";
+type NavVariant = "mobile" | "header" | "footer" | "footerCompact";
 
 interface NavItems {
   name: string;
@@ -20,7 +20,7 @@ export default function Nav({
     <nav
       className={`${styles.nav} ${styles[variant]}`}
       aria-label={
-        variant === "footer"
+        variant === "footer" || variant === "footerCompact"
           ? "Navigation de pied de page"
           : "Navigation principale"
       }

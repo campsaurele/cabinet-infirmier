@@ -1,4 +1,5 @@
 @use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
 
 .nav {
   ul {
@@ -16,6 +17,10 @@
 
 // HEADER DESKTOP
 .header {
+  a {
+    @include m.typography(body);
+  }
+
   ul {
     display: flex;
     align-items: center;
@@ -31,7 +36,34 @@
     gap: 16px;
   }
   a {
+    @include m.typography(smallStrong);
     color: v.$color-white;
+  }
+}
+
+// FOOTER COMPACT
+.footerCompact {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+  }
+
+  li + li::before {
+    content: "·";
+    margin-right: 8px;
+    color: v.$color-white;
+  }
+
+  a {
+    @include m.typography(small);
+    color: v.$color-white;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
   }
 }
 
@@ -48,12 +80,12 @@
   }
 
   a {
+    @include m.typography(label);
     display: block;
     padding: 28px 0;
 
     color: v.$public-primary;
-    font-size: 24px;
-    font-weight: 600;
+    font-size: 1.5rem;
     text-decoration: none;
   }
 }

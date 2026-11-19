@@ -1,4 +1,5 @@
 @use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
 
 .legal {
   display: flex;
@@ -6,11 +7,56 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
+  @include m.typography(small);
   a {
     text-decoration: none;
     color: v.$color-white;
   }
+  .pro {
+    @include m.typography(label);
+  }
 }
 .row {
   display: inline;
+}
+
+.compact {
+  gap: 0;
+
+  .pro {
+    @include m.typography(smallStrong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-bottom: 12px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@include m.respond-to(desktop) {
+  .compact {
+    gap: 6px;
+
+    .pro {
+      @include m.typography(label);
+      display: inline;
+      min-height: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  .legal {
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 100%;
+
+    > :nth-child(2) {
+      order: 1;
+    }
+  }
 }
