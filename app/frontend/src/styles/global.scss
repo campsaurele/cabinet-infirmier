@@ -1,4 +1,5 @@
 @use "./abstracts/mixins" as m;
+@use "./abstracts/variables" as v;
 
 // RESET
 *,
@@ -43,7 +44,32 @@ svg {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: v.$font-family-base;
+  @include m.typography(body);
+}
+
+h1 {
+  @include m.typography(h1);
+}
+
+h2 {
+  @include m.typography(h2);
+}
+
+h3 {
+  @include m.typography(h3);
+}
+
+.description {
+  @include m.typography(small);
+}
+
+.infoTitle {
+  @include m.typography(smallStrong);
+}
+
+.footerTitle {
+  @include m.typography(label);
 }
 
 button,

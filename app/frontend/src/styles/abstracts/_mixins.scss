@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "sass:map";
 @use "variables" as v;
 
@@ -14,6 +15,31 @@
     @media (min-width: $width) {
       padding: map.get(v.$paddings, y, $breakpoint)
         map.get(v.$paddings, x, $breakpoint);
+    }
+  }
+}
+
+@mixin typography($role) {
+  $settings: map.get(v.$typography, $role);
+
+  @if $settings == null {
+    @error "Rôle typographique inconnu : #{$role}";
+  }
+
+  $mobile: map.get($settings, mobile);
+  $desktop: map.get($settings, desktop);
+
+  font-size: math.div(map.get($mobile, size), 16px) * 1rem;
+  font-weight: map.get(v.$typography-weights, $role);
+  line-height: math.div(map.get($mobile, line-height), map.get($mobile, size));
+
+  @if $desktop != null {
+    @include respond-to(desktop) {
+      font-size: math.div(map.get($desktop, size), 16px) * 1rem;
+      line-height: math.div(
+        map.get($desktop, line-height),
+        map.get($desktop, size)
+      );
     }
   }
 }

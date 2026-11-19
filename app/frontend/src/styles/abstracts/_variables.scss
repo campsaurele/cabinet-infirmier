@@ -1,8 +1,4 @@
-/*****
-    GLOBAL 
-*****/
-
-// BREAKPOINT
+//************************** BREAKPOINT
 
 /***
 *   keyName: toValue to handle responsive design with Media Queries. 
@@ -13,7 +9,7 @@ $breakpoint: (
   wide: 1440px,
 );
 
-// PADDING
+//***************** PADDING
 
 /***
 *   keyName: toValue to handle padding 
@@ -32,6 +28,8 @@ $paddings: (
     wide: 64px,
   ),
 );
+
+//*************** COLOR
 
 // BACKGROUND COLOR
 $color-white: #ffffff;
@@ -72,3 +70,84 @@ $admin-primary-hover: #204b5a;
 // TEXT
 $admin-primary-text: #20343d;
 $admin-secondary-text: #5d707a;
+
+//************************** TYPOGRAPHY
+
+// FONT
+$font-family-base: "Inter", sans-serif;
+
+// FONT WEIGHT BASE
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+
+// FONTSIZE & LINE APPLIED TO $Role (cf _mixin typography)
+$typography: (
+  h1: (
+    mobile: (
+      size: 28px,
+      line-height: 36px,
+    ),
+    desktop: (
+      size: 40px,
+      line-height: 48px,
+    ),
+  ),
+  h2: (
+    mobile: (
+      size: 24px,
+      line-height: 32px,
+    ),
+    desktop: (
+      size: 32px,
+      line-height: 40px,
+    ),
+  ),
+  h3: (
+    mobile: (
+      size: 20px,
+      line-height: 28px,
+    ),
+  ),
+  body: (
+    mobile: (
+      size: 16px,
+      line-height: 24px,
+    ),
+  ),
+  label: (
+    mobile: (
+      size: 16px,
+      line-height: 24px,
+    ),
+  ),
+  small: (
+    mobile: (
+      size: 14px,
+      line-height: 20px,
+    ),
+  ),
+  smallStrong: (
+    mobile: (
+      size: 14px,
+      line-height: 20px,
+    ),
+  ),
+  brand: (
+    mobile: (
+      size: 20px,
+      line-height: 20px,
+    ),
+  ),
+);
+
+// FONT WEIGTH APPLIED TO $role (cf _mixin typography)
+$typography-weights: (
+  h1: $font-weight-semibold,
+  h2: $font-weight-semibold,
+  h3: $font-weight-semibold,
+  body: $font-weight-regular,
+  label: $font-weight-semibold,
+  small: $font-weight-regular,
+  smallStrong: $font-weight-semibold,
+  brand: $font-weight-semibold,
+);
