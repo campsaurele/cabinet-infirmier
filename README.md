@@ -24,7 +24,7 @@ Les besoins décrits dans ce dépôt sont issus de premiers échanges avec le ca
 app/
 ├── backend/         # API Symfony
 ├── frontend/        # Interface React
-└── documentation/   # Documents du projet
+└── docs/            # Documents du projet
 ```
 
 ## Lancer le projet en local
@@ -48,21 +48,10 @@ npm run dev
 
 Les chemins sont à adapter selon le dossier depuis lequel le terminal est ouvert. L'adresse et le port de Symfony peuvent varier. En développement, le proxy Vite transmet les appels `/api` au backend s'il est configuré.
 
-## Avancement
-
-- [x] Initialisation du backend Symfony
-- [x] Initialisation du frontend React avec TypeScript
-- [x] Premier contrôleur Symfony renvoyant du JSON
-- [x] Premier appel `fetch()` depuis React et affichage de la réponse
-- [ ] Première fonctionnalité métier reliée à la base de données
-- [ ] Pages publiques du site
-- [ ] Administration et authentification
-- [ ] Gestion des tournées
-
 ## Documentation
 
-- [Fonctionnalités](documentation/FONCTIONNALITES.md)
-- [Conception technique](documentation/CONCEPTION.md)
-- [Conventions de commit](documentation/CONTRIBUTING.md)
+- [Fonctionnalités](docs/FONCTIONNALITES.md)
+- [Conception technique](docs/CONCEPTION.md)
+- [Conventions de commit](docs/CONTRIBUTING.md)
 
 > Ce projet est en développement. Il n'est pas destiné à accueillir des données réelles de patients dans son état actuel.
