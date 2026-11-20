@@ -9,8 +9,6 @@
 }
 
 @mixin responsive-padding {
-  padding: map.get(v.$paddings, y, mobile) map.get(v.$paddings, x, mobile);
-
   @each $breakpoint, $width in v.$breakpoint {
     @media (min-width: $width) {
       padding: map.get(v.$paddings, y, $breakpoint)

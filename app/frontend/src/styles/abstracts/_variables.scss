@@ -4,6 +4,8 @@
 *   keyName: toValue to handle responsive design with Media Queries. 
 ***/
 $breakpoint: (
+  mini: 320px,
+  mobile: 420px,
   tablet: 768px,
   desktop: 1024px,
   wide: 1440px,
@@ -16,16 +18,18 @@ $breakpoint: (
 ***/
 $paddings: (
   x: (
+    mini: 16px,
     mobile: 32px,
     tablet: 48px,
-    desktop: 64px,
-    wide: 128px,
+    desktop: 96px,
+    wide: 192px,
   ),
   y: (
-    mobile: 64px,
-    tablet: 48px,
-    desktop: 64px,
-    wide: 64px,
+    mini: 16px,
+    mobile: 32px,
+    tablet: 64px,
+    desktop: 128px,
+    wide: 98px,
   ),
 );
 
