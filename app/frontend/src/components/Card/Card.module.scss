@@ -27,6 +27,9 @@
 }
 
 .team {
+  img {
+    background-color: v.$public-secondary;
+  }
   padding-bottom: 32px;
   gap: 32px;
   .title {
