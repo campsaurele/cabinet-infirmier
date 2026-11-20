@@ -1,0 +1,59 @@
+@use "../../styles/abstracts/mixins" as m;
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.previewCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  padding: 16px 0;
+}
+
+.previewAction {
+  display: flex;
+  justify-content: center;
+}
+
+@include m.respond-to(desktop) {
+  .preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .previewTitle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .previewAction {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .previewDescription {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .previewCards {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 128px;
+    padding: 16px 0 0;
+  }
+}

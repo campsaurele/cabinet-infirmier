@@ -1,0 +1,49 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+
+  box-sizing: border-box;
+  min-width: 0px;
+
+  background-color: v.$color-bg;
+  border-radius: 8px;
+  h3 {
+    @include m.typography(label);
+  }
+}
+.care {
+  padding: 32px 8px;
+}
+
+.subtitle {
+  @include m.typography(small);
+}
+
+.team {
+  padding-bottom: 32px;
+  gap: 32px;
+  .title {
+    height: 50%;
+  }
+}
+@include m.respond-to(desktop) {
+  .card {
+    padding: 64px 16px;
+  }
+
+  .team {
+    padding: 0;
+    padding-bottom: 32px;
+    gap: 32px;
+    img {
+      background-color: v.$public-secondary;
+    }
+  }
+}
