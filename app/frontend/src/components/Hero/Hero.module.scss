@@ -36,6 +36,7 @@
     align-self: center;
   }
 
+  // DESKTOP RESPONSIVE STYLE
   @include m.respond-to(desktop) {
     h1 {
       @include m.typography(h1);
@@ -53,7 +54,7 @@
     background-repeat: no-repeat;
     flex-wrap: wrap;
     justify-content: center;
-    height: calc(100dvh - 96px);
+    height: calc(100dvh - v.$desktopHeaderHeight);
     border-radius: 0;
     > * {
       width: 33%;

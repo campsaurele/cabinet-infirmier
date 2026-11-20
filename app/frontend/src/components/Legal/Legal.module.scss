@@ -38,6 +38,7 @@
   }
 }
 
+// DESKTOP RESPONSIVE STYLE
 @include m.respond-to(desktop) {
   .compact {
     gap: 6px;

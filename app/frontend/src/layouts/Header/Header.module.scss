@@ -28,6 +28,7 @@
   @include m.typography(body);
 }
 
+// DESKTOP RESPONSIVE STYLE
 @include m.respond-to(desktop) {
   .header {
     position: static;
@@ -35,7 +36,7 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     background-color: v.$color-white;
-    height: 96px;
+    height: v.$desktopHeaderHeight;
     padding: 0 32px;
     max-height: none;
   }

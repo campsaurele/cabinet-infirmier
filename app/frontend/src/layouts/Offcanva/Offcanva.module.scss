@@ -37,6 +37,7 @@
   margin-top: 64px;
 }
 
+// DESKTOP RESPONSIVE STYLE
 @include m.respond-to(desktop) {
   .offcanvas {
     display: none;
