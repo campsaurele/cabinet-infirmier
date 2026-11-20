@@ -129,6 +129,7 @@
 
   .footerContent {
     max-width: 1200px;
+    margin-inline: auto;
     display: grid;
     grid-template-columns:
       minmax(0, 304fr)
