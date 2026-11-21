@@ -12,7 +12,7 @@ export default function Hero() {
       </p>
       <div className={styles.button}>
         <Button
-          href="/contact"
+          to="/contact"
           variant="outline"
           icon={phoneIcon}
           ariaLabel="Contact"
