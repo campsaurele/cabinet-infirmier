@@ -1,0 +1,18 @@
+@use "../../styles/abstracts/mixins" as m;
+
+.careSection {
+  display: flex;
+  flex-direction: column;
+
+  gap: 32px;
+}
+
+.careItems {
+  display: grid;
+  gap: 16px;
+
+  @include m.respond-to(desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

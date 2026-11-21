@@ -1,0 +1,28 @@
+import styles from "./Care.module.scss";
+import CareItem from "../../components/CareItem/CareItem";
+import { careItems } from "../../data/temporaryDataTest/tempData";
+import ContactBanner from "../../layouts/ContactBanner/ContactBanner";
+
+export default function Care() {
+  return (
+    <section className={styles.careSection}>
+      <h1 className={styles.title}>Nos soins</h1>
+      <p className={styles.subtitle}>
+        Une prise en charge complète, adaptée à vos besoins, à domicile ou au
+        cabinet.
+      </p>
+      <div className={styles.careItems}>
+        {careItems.map((care) => (
+          <CareItem
+            id={care.id}
+            img={care.img}
+            title={care.title}
+            summary={care.summary}
+            href={care.href}
+          />
+        ))}
+      </div>
+      <ContactBanner />
+    </section>
+  );
+}

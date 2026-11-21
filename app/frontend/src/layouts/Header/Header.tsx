@@ -7,12 +7,16 @@ import Nav from "../../components/Nav/Nav.tsx";
 import Offcanva from "../Offcanva/Offcanva.tsx";
 import { useState } from "react";
 
-export default function Header() {
+interface HeaderProps {
+  overlay?: boolean;
+}
+
+export default function Header({ overlay = false }: HeaderProps) {
   // BURGER MENU BUTTON STATE
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${overlay ? styles.overlay : ""}`}>
       <Logo></Logo>
 
       <div className={styles.desktopNav}>

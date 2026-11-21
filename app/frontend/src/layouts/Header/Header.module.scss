@@ -10,7 +10,14 @@
   width: 100%;
   background-color: transparent;
 
+  position: relative;
+}
+
+// Handle HOME Header
+.overlay {
   position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .mobileActions {

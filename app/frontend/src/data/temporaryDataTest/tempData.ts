@@ -3,10 +3,12 @@ import clockIcon from "../../assets/images/icons/info/infoClock.svg";
 import phoneIcon from "../../assets/images/icons/info/infoPhone.svg";
 import teamIcon1 from "../../assets/images/photos/nurseProfile1.svg";
 import teamIcon2 from "../../assets/images/photos/nurseProfil2.svg";
-import careIcon1 from "../../assets/images/icons/care/careChronical.svg";
-import careIcon2 from "../../assets/images/icons/care/careBlood.svg";
-import careIcon3 from "../../assets/images/icons/care/careBandage.svg";
-import careIcon4 from "../../assets/images/icons/care/careDaily.svg";
+import careIconChronical from "../../assets/images/icons/care/careChronical.svg";
+import careIconBlood from "../../assets/images/icons/care/careBlood.svg";
+import careIconBandage from "../../assets/images/icons/care/careBandage.svg";
+import careIconDaily from "../../assets/images/icons/care/careDaily.svg";
+import careIconPalia from "../../assets/images/icons/care/carePalia.svg";
+import careIconPostOp from "../../assets/images/icons/care/carePostOp.svg";
 import type { CardInfo } from "../../components/Card/Card";
 
 export const practicalInfoItems = [
@@ -41,6 +43,7 @@ export const navItems = [
 export const careItems = [
   {
     id: 1,
+    img: careIconDaily,
     title: "Soins courants",
     subtitle: "Soins du quotidien",
     href: "/care/daily",
@@ -52,6 +55,7 @@ export const careItems = [
   },
   {
     id: 2,
+    img: careIconBlood,
     title: "Prises de sang",
     subtitle: "Prélèvements biologiques",
     href: "/care/blood",
@@ -63,6 +67,7 @@ export const careItems = [
   },
   {
     id: 3,
+    img: careIconBandage,
     title: "Pansements complexes",
     subtitle: "Soins et suivi des plaies",
     href: "/care/bandage",
@@ -74,6 +79,7 @@ export const careItems = [
   },
   {
     id: 4,
+    img: careIconChronical,
     title: "Maladies chroniques",
     subtitle: "Un accompagnement dans la durée",
     href: "/care/chronical",
@@ -85,6 +91,7 @@ export const careItems = [
   },
   {
     id: 5,
+    img: careIconPostOp,
     title: "Soins post-opératoires",
     subtitle: "Le suivi après une intervention",
     href: "/care/postop",
@@ -96,6 +103,7 @@ export const careItems = [
   },
   {
     id: 6,
+    img: careIconPalia,
     title: "Soins palliatifs",
     subtitle: "Présence, confort et écoute",
     href: "/care/palia",
@@ -139,8 +147,8 @@ export const teamCards: CardInfo[] = [
 ];
 
 export const careCards: CardInfo[] = [
-  { id: 1, img: careIcon1, title: "Soins courants" },
-  { id: 2, img: careIcon2, title: "Prise de sang" },
-  { id: 3, img: careIcon3, title: "Pansements" },
-  { id: 4, img: careIcon4, title: "Maladies chroniques" },
+  { id: 1, img: careIconDaily, title: "Soins courants" },
+  { id: 2, img: careIconBlood, title: "Prise de sang" },
+  { id: 3, img: careIconBandage, title: "Pansements" },
+  { id: 4, img: careIconChronical, title: "Maladies chroniques" },
 ];
