@@ -13,6 +13,11 @@ const compactNavItems = navItems
   .filter((item) => item.href !== "/contact")
   .map((item) => (item.href === "/team" ? { ...item, name: "Équipe" } : item));
 
+const careNavItems = careItems.map((item) => ({
+  name: item.title,
+  href: item.href,
+}));
+
 type FooterVariant = "full" | "compact";
 
 interface FooterProps {
@@ -69,7 +74,7 @@ export default function Footer({ variant = "full" }: FooterProps) {
           </div>
           <div>
             <h3>Nos soins</h3>
-            <Nav variant="footer" items={careItems}></Nav>
+            <Nav variant="footer" items={careNavItems}></Nav>
           </div>
         </div>
       </div>
