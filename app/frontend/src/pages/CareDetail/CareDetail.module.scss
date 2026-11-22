@@ -1,0 +1,147 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
+.careDetail {
+  padding: 0;
+  background-color: v.$color-white;
+  color: v.$public-text;
+}
+
+.carePartOne,
+.practicalDiv,
+.contact {
+  @include m.responsive-padding;
+}
+.careTop {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.careSubtitle {
+  @include m.typography(label);
+}
+
+.careTitle,
+.careSubtitle,
+.practicalTitle {
+  color: v.$public-primary;
+}
+
+.carePartOne {
+  padding: 24px;
+}
+
+.careTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+
+  > img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 8px;
+    background-color: v.$public-secondary;
+  }
+
+  > a {
+    @include m.typography(label);
+
+    min-height: 48px;
+    border-radius: 12px;
+  }
+}
+
+.careDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.careTitle,
+.careSubtitle,
+.practicalTitle,
+.contactTitle {
+  color: v.$public-primary;
+}
+
+.practicalDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+  background-color: v.$public-secondary;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  padding-bottom: 23px;
+}
+
+@include m.respond-to(desktop) {
+  .careDetail {
+    @include m.responsive-padding;
+
+    display: grid;
+    grid-template-columns: minmax(0, 620fr) minmax(0, 532fr);
+    column-gap: 48px;
+    row-gap: 40px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .carePartOne {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0;
+  }
+
+  .careTop {
+    margin-bottom: 0;
+  }
+
+  .careDiv {
+    gap: 48px;
+  }
+
+  .careDescription,
+  .practicalInfo,
+  .contact > p {
+    // Rôle body-large de Figma, absent de tes variables actuelles.
+    font-size: 1.125rem;
+    line-height: 1.5556;
+  }
+
+  .practicalDiv {
+    justify-content: center;
+    gap: 24px;
+    min-height: 320px;
+    padding: 40px;
+    border-radius: 16px;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+    min-height: 220px;
+    padding: 40px;
+    border-radius: 16px;
+    background-color: v.$public-secondary;
+
+    > p {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
