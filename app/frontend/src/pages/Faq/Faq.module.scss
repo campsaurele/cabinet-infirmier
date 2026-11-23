@@ -1,0 +1,27 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  color: v.$public-primary;
+}
+.subtitle {
+  color: v.$public-text;
+}
+.questionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@include m.respond-to(desktop) {
+  .questionsList {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+}
