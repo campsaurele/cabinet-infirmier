@@ -1,0 +1,31 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
+.call {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 24px;
+  background-color: v.$public-secondary;
+}
+
+.title,
+h2,
+h3 {
+  color: v.$public-primary;
+}
+.infoList {
+  list-style: none;
+  padding-top: 16px;
+  li {
+    padding-top: 8px;
+  }
+}
+
+.infoItemTitle {
+  @include m.typography(h3);
+}
+
+.infoItemDescription {
+}
