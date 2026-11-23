@@ -5,6 +5,7 @@ import Care from "./pages/Care/Care";
 import CareDetail from "./pages/CareDetail/CareDetail";
 import Faq from "./pages/Faq/Faq";
 import { Routes, Route, useLocation } from "react-router";
+import Contact from "./pages/Contact/Contact";
 
 function App() {
   const { pathname } = useLocation();
@@ -20,7 +21,7 @@ function App() {
           <Route path="/care/:slug" element={<CareDetail />} />
           <Route path="/team" element={<h1>Notre équipe</h1>} />
           <Route path="/faq" element={<Faq />} />
-          <Route path="/contact" element={<h1>Contact</h1>} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<h1>Page introuvable</h1>} />
         </Routes>
       </main>
