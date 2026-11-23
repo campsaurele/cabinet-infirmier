@@ -1,6 +1,27 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
 .contactBanner {
   display: flex;
   flex-direction: column;
-
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
   gap: 16px;
+}
+
+.title {
+  @include m.typography(small);
+  color: v.$public-primary;
+}
+
+@include m.respond-to(desktop) {
+  .contactBanner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: v.$public-secondary;
+    border-radius: 8px;
+    padding: 32px;
+  }
 }
