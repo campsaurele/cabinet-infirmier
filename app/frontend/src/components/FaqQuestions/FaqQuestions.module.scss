@@ -1,0 +1,57 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
+.fullBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 100%;
+
+  padding: 16px;
+  border-radius: 14px;
+
+  border: none;
+
+  background-color: v.$public-secondary;
+}
+.questionBlock {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.question {
+  @include m.typography(h3);
+  color: v.$public-primary;
+}
+
+.close {
+  .arrow {
+    transform: rotate(90deg);
+    transition: 0.2s ease;
+  }
+  .answerBlock {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    transition: 0.2s ease;
+
+    .answer {
+      color: v.$public-text;
+    }
+  }
+}
+
+.open {
+  .arrow {
+    transform: rotate(-90deg);
+    transition: 0.2s ease;
+  }
+  .answerBlock {
+    max-height: 300px;
+    opacity: 1;
+    padding-top: 12px;
+    transition: 0.2s ease;
+  }
+}
