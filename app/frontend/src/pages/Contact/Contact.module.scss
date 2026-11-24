@@ -27,5 +27,15 @@ h3 {
   @include m.typography(h3);
 }
 
-.infoItemDescription {
+.desktopBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@include m.respond-to(desktop) {
+  .desktopBlock {
+    flex-direction: row;
+    gap: 80px;
+  }
 }
