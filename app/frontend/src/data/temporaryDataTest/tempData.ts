@@ -146,6 +146,25 @@ export const teamCards: CardInfo[] = [
   },
 ];
 
+export const teamCommitments = [
+  {
+    id: 1,
+    title: "Ecoute et bienveillance",
+    description:
+      "Prendre le temps de vous écouter et de respecter vos besoins.",
+  },
+  {
+    id: 2,
+    title: "Professionnalisme",
+    description: "Vous accompagner avec attention et rigueur.",
+  },
+  {
+    id: 3,
+    title: "Accompagnement personnalisé",
+    description: "Adapter les échanges et le suivi à votre situation.",
+  },
+];
+
 export const careCards: CardInfo[] = [
   { id: 1, img: careIconDaily, title: "Soins courants" },
   { id: 2, img: careIconBlood, title: "Prise de sang" },
