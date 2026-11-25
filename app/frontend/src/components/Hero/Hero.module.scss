@@ -5,6 +5,7 @@
   color: v.$color-white;
   h1 {
     @include m.typography(h1);
+    color: v.$color-white;
   }
   p {
     @include m.typography(body);
