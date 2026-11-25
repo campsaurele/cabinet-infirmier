@@ -22,7 +22,7 @@ export default function Team() {
         ))}
       </div>
       <div className={styles.commitment}>
-        <h2>Nos engagement</h2>
+        <h2>Nos engagements</h2>
         <ul className={styles.commitment_List}>
           {teamCommitments.map((commitment) => (
             <li key={commitment.id}>
