@@ -10,8 +10,14 @@ const cardsByVariant = {
     info: careCards,
     button: "tous nos soins",
     title: "Nos principaux soins",
+    href: "/care",
   },
-  team: { info: teamCards, button: "notre équipe", title: "Notre équipe" },
+  team: {
+    info: teamCards,
+    button: "notre équipe",
+    title: "Notre équipe",
+    href: "/team",
+  },
 };
 
 interface HomePreviewProps {
@@ -21,6 +27,7 @@ export default function HomePreview({ variant = "care" }: HomePreviewProps) {
   const infos = cardsByVariant[variant].info;
   const buttons = cardsByVariant[variant].button;
   const title = cardsByVariant[variant].title;
+  const href = cardsByVariant[variant].href;
 
   return (
     <section className={styles.preview}>
@@ -36,7 +43,7 @@ export default function HomePreview({ variant = "care" }: HomePreviewProps) {
         ))}
       </div>
       <div className={styles.previewAction}>
-        <Button href="/care">Découvrir {buttons}</Button>
+        <Button href={href}>Découvrir {buttons}</Button>
       </div>
     </section>
   );
