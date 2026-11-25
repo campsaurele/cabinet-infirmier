@@ -10,10 +10,11 @@
   background-color: v.$public-secondary;
 }
 
-.title,
-h2,
-h3 {
-  color: v.$public-primary;
+.title {
+  h3,
+  h2 {
+    color: v.$public-primary;
+  }
 }
 .infoList {
   list-style: none;
