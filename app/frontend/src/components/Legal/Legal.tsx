@@ -13,7 +13,7 @@ export default function Legal({ variant = "full" }: LegalProps) {
         Espace professionnel
       </a>
       <div className={styles.row}>
-        <a href="">Mentions légales</a> - <a href="">Confidentialités</a>
+        <a href="/legal">Mentions légales et données personnelles</a>
       </div>
       <p>© 2026 Cabinet infirmier</p>
     </div>

@@ -7,6 +7,7 @@ import Faq from "./pages/Faq/Faq";
 import { Routes, Route, useLocation } from "react-router";
 import Contact from "./pages/Contact/Contact";
 import Team from "./pages/Team/Team";
+import Legal from "./pages/Legal/Legal";
 
 function App() {
   const { pathname } = useLocation();
@@ -23,6 +24,7 @@ function App() {
           <Route path="/team" element={<Team />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/legal" element={<Legal />} />
           <Route path="*" element={<h1>Page introuvable</h1>} />
         </Routes>
       </main>
