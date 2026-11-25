@@ -19,6 +19,7 @@ export default function Faq() {
       <div className={styles.questionsList}>
         {FaqQuestions.map((question) => (
           <FaqQuestion
+            key={question.id}
             id={question.id}
             question={question.question}
             answer={question.answer}
