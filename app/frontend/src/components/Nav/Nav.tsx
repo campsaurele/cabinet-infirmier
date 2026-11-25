@@ -11,11 +11,13 @@ interface NavItems {
 interface NavProps {
   variant?: NavVariant;
   items?: NavItems[];
+  onNavigate?: () => void;
 }
 
 export default function Nav({
   variant = "header",
   items = navItems,
+  onNavigate,
 }: NavProps) {
   return (
     <nav
@@ -29,7 +31,9 @@ export default function Nav({
       <ul>
         {items.map((item) => (
           <li key={item.href}>
-            <Link to={item.href}>{item.name}</Link>
+            <Link to={item.href} onClick={onNavigate}>
+              {item.name}
+            </Link>
           </li>
         ))}
       </ul>

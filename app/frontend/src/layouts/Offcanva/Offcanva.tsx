@@ -19,7 +19,7 @@ export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
       </div>
 
       <div className={styles.navigation}>
-        <Nav variant="mobile" />
+        <Nav variant="mobile" onNavigate={onClose} />
       </div>
     </div>
   );
