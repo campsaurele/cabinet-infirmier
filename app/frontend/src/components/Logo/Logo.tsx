@@ -19,12 +19,17 @@ const logoIcons: Record<logoVariant, string> = {
 export default function Logo({ href = "/", variant = "public" }: logoProps) {
   return (
     <a href={href} className={`${styles.logo} ${styles[variant]}`}>
-      <img src={logoIcons[variant]} alt="" className={styles.logoIcon} />
+      <span className={styles.logoRow}>
+        <img src={logoIcons[variant]} alt="" className={styles.logoIcon} />
 
-      <span className={styles.logoName}>
-        <span>Cabinet</span>
-        <span>Infirmier</span>
+        <span className={styles.logoName}>
+          <span>Cabinet</span>
+          <span>Infirmier</span>
+        </span>
       </span>
+      {variant === "admin" && (
+        <span className={styles.logoAdminSubtitle}>Administration</span>
+      )}
     </a>
   );
 }
