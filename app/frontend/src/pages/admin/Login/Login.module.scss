@@ -1,0 +1,27 @@
+@use "../../../styles/abstracts/variables" as v;
+@use "../../../styles/abstracts/mixins" as m;
+
+.loginSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: v.$color-bg;
+  min-height: calc(100dvh - var(--admin-header-height));
+  width: 100%;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  border-radius: 16px;
+  background-color: v.$color-white;
+}
+
+.title {
+  color: v.$admin-primary;
+}
+.subtitle {
+  @include m.typography(small);
+}
