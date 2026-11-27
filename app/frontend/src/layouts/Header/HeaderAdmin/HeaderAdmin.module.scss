@@ -1,0 +1,42 @@
+@use "../../../styles/abstracts/mixins" as m;
+@use "../../../styles/abstracts/variables" as v;
+
+.header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  width: 100%;
+  height: var(--admin-header-height);
+  background-color: v.$color-white;
+
+  position: relative;
+}
+
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.desktopButton {
+  display: none;
+}
+
+@include m.respond-to(desktop) {
+  .header {
+    padding: 32px;
+  }
+  .mobileActions {
+    display: none;
+  }
+
+  .desktopButton {
+    display: block;
+  }
+
+  .mobileButton {
+    display: none;
+  }
+}
