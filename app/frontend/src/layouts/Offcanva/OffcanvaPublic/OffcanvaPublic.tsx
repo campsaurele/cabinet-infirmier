@@ -1,15 +1,15 @@
-import Nav from "../../components/Nav/Nav.tsx";
-import Logo from "../../components/Logo/Logo.tsx";
-import styles from "./Offcanva.module.scss";
-import Button from "../../components/Button/Button.tsx";
-import closeIcon from "../../assets/images/icons/closeButton.svg";
+import Nav from "../../../components/Nav/Nav.tsx";
+import Logo from "../../../components/Logo/Logo.tsx";
+import styles from "./OffcanvaPublic.module.scss";
+import Button from "../../../components/Button/Button.tsx";
+import closeIcon from "../../../assets/images/icons/closeButton.svg";
 
 interface OffcanvasProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export default function Offcanvas({ isOpen, onClose }: OffcanvasProps) {
+export default function OffcanvaPublic({ isOpen, onClose }: OffcanvasProps) {
   return (
     <div className={`${styles.offcanvas} ${isOpen ? styles.open : ""}`}>
       <div className={styles.header}>

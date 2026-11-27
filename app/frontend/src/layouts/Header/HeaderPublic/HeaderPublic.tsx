@@ -1,17 +1,17 @@
-import styles from "./Header.module.scss";
-import Logo from "../../components/Logo/Logo";
-import Button from "../../components/Button/Button.tsx";
-import phoneIcon from "../../assets/images/icons/phone.svg";
-import burgerIcon from "../../assets/images/icons/burgerButton.svg";
-import Nav from "../../components/Nav/Nav.tsx";
-import Offcanva from "../Offcanva/Offcanva.tsx";
+import styles from "./HeaderPublic.module.scss";
+import Logo from "../../../components/Logo/Logo.tsx";
+import Button from "../../../components/Button/Button.tsx";
+import phoneIcon from "../../../assets/images/icons/phone.svg";
+import burgerIcon from "../../../assets/images/icons/burgerButton.svg";
+import Nav from "../../../components/Nav/Nav.tsx";
+import OffcanvaPublic from "../../Offcanva/OffcanvaPublic/OffcanvaPublic.tsx";
 import { useState } from "react";
 
 interface HeaderProps {
   overlay?: boolean;
 }
 
-export default function Header({ overlay = false }: HeaderProps) {
+export default function HeaderPublic({ overlay = false }: HeaderProps) {
   // BURGER MENU BUTTON STATE
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -40,7 +40,10 @@ export default function Header({ overlay = false }: HeaderProps) {
       <div className={styles.desktopActions}>
         <Button href="/contact">Nous contacter</Button>
       </div>
-      <Offcanva isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <OffcanvaPublic
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+      />
     </header>
   );
 }

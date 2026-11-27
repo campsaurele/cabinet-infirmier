@@ -9,7 +9,7 @@ export default function Legal({ variant = "full" }: LegalProps) {
     <div
       className={`${styles.legal} ${variant === "compact" ? styles.compact : ""}`}
     >
-      <a href="" className={styles.pro}>
+      <a href="/admin/login" className={styles.pro}>
         Espace professionnel
       </a>
       <div className={styles.row}>

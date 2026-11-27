@@ -55,7 +55,7 @@
     background-repeat: no-repeat;
     flex-wrap: wrap;
     justify-content: center;
-    height: calc(100dvh - v.$desktopHeaderHeight);
+    height: calc(100dvh - var(--public-header-height));
     border-radius: 0;
     > * {
       width: 33%;
