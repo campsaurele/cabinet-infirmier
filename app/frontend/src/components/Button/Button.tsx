@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import styles from "./Button.module.scss";
 import { Link } from "react-router";
 
-type ButtonVariant = "outline" | "filled";
+type ButtonVariant = "outline" | "filled" | "transparent";
 type ButtonTheme = "public" | "admin";
+type ButtonType = "button" | "submit";
 
 interface ButtonProps {
   children?: ReactNode;
@@ -12,6 +13,7 @@ interface ButtonProps {
   icon?: string;
   href?: string;
   to?: string;
+  type?: ButtonType;
   onClick?: () => void;
   ariaLabel?: string;
 }
@@ -23,6 +25,7 @@ export default function Button({
   icon = "",
   href,
   to,
+  type = "button",
   onClick,
   ariaLabel,
 }: ButtonProps) {
@@ -61,7 +64,7 @@ export default function Button({
 
   return (
     <button
-      type="button"
+      type={type}
       className={className}
       aria-label={ariaLabel}
       onClick={onClick}

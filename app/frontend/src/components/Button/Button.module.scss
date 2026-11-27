@@ -7,9 +7,9 @@
   box-sizing: border-box;
   padding: 10px 20px;
   border-radius: 8px;
-  cursor: pointer;
   text-decoration: none;
   gap: 8px;
+  cursor: pointer;
 }
 
 // ICON BUTTON
@@ -65,5 +65,13 @@
   &.filled {
     border: none;
     background-color: v.$admin-primary;
+    color: v.$color-white;
+  }
+
+  &.transparent {
+    border: none;
+    border-color: none;
+    background-color: none;
+    color: v.$admin-primary;
   }
 }
