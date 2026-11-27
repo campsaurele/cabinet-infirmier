@@ -1,6 +1,16 @@
 @use "./abstracts/mixins" as m;
 @use "./abstracts/variables" as v;
 
+//******************* HEADER HEIGHT
+
+:root {
+  --admin-header-height: 80px;
+  @include m.respond-to(desktop) {
+    --admin-header-height: 96px;
+    --public-header-height: 72px;
+  }
+}
+
 // RESET
 *,
 *::before,
