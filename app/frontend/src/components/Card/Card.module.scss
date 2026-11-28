@@ -18,6 +18,19 @@
     @include m.typography(label);
   }
 }
+
+.admin {
+  h2 {
+    color: v.$admin-primary;
+  }
+  p {
+    color: v.$admin-secondary-text;
+  }
+  span {
+    color: v.$admin-primary;
+  }
+}
+
 .care {
   padding: 32px 8px;
 }

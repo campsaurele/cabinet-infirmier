@@ -21,7 +21,6 @@ export default function Care() {
           {careItems.map((care) => (
             <CareItem
               key={care.id}
-              id={care.id}
               img={care.img}
               title={care.title}
               summary={care.summary}
