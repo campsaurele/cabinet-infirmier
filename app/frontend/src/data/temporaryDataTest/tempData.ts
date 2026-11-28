@@ -40,6 +40,37 @@ export const navItems = [
   { name: "Contact", href: "/contact" },
 ];
 
+export const contentChildren = [
+  { name: "Accueil", href: "/admin/content/home" },
+  { name: "Équipe", href: "/admin/content/team" },
+  { name: "Soins", href: "/admin/content/care" },
+  { name: "FAQ", href: "/admin/content/faq" },
+  { name: "Informations", href: "/admin/content/contact" },
+];
+
+export const activityChildren = [
+  { name: "Patients", href: "/admin/activity/patient" },
+  { name: "Tournées", href: "/admin/activity/visit" },
+];
+
+export const navAdmin = [
+  { name: "Tableau de bord", href: "/admin/dashboard" },
+  {
+    name: "Contenus du site",
+    href: "/admin/content",
+    description: "Accueil, équipe, soins, FAQ et informations du cabinet.",
+    linkLabel: "Gérer les contenus",
+    children: contentChildren,
+  },
+  {
+    name: "Activités du cabinet",
+    href: "/admin/activity",
+    description: "Consulter et gérer les fiches patientèles et les tournées.",
+    linkLabel: "Gérer les activités",
+    children: activityChildren,
+  },
+];
+
 export const careItems = [
   {
     id: 1,
