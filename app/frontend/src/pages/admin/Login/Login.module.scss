@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: center;
   background-color: v.$color-bg;
-  min-height: calc(100dvh - var(--admin-header-height));
+  height: calc(100dvh - var(--admin-header-height));
   width: 100%;
 }
 

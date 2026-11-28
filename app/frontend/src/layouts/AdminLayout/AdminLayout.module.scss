@@ -1,0 +1,50 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+.adminLayout {
+  min-height: 100dvh;
+}
+.desktopSidebar {
+  display: none;
+}
+
+.main {
+  background-color: v.$color-bg;
+  padding: 32px;
+}
+
+@include m.respond-to(desktop) {
+  .adminLayout {
+    display: grid;
+    grid-template-columns:
+      var(--admin-sidebar-width)
+      minmax(0, 1fr);
+
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .desktopSidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .mainColumn {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+
+    > header {
+      flex-shrink: 0;
+    }
+
+    > main {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+}

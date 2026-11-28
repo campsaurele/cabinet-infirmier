@@ -16,6 +16,11 @@ import Team from "./pages/public/Team/Team";
 import Legal from "./pages/public/Legal/Legal";
 // Admin Page
 import Login from "./pages/admin/Login/Login";
+import HomeAdmin from "./pages/admin/Home/Home";
+import Dashboard from "./pages/admin/Dashboard/Dashboard";
+import Activity from "./pages/admin/Activity/Activity";
+import Content from "./pages/admin/Content/Content";
+import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 
 function App() {
   // Get path from url to deal with contionnal header & footer
@@ -25,6 +30,24 @@ function App() {
   const isPublic = !isAdmin;
   const isLogin = pathname === "/admin/login";
 
+  const pageContent = (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/care" element={<Care />} />
+      <Route path="/care/:slug" element={<CareDetail />} />
+      <Route path="/team" element={<Team />} />
+      <Route path="/faq" element={<Faq />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/legal" element={<Legal />} />
+      <Route path="/admin/login" element={<Login />} />
+      <Route path="/admin" element={<HomeAdmin />} />
+      <Route path="/admin/dashboard" element={<Dashboard />} />
+      <Route path="/admin/content" element={<Content />} />
+      <Route path="/admin/activity" element={<Activity />} />
+      <Route path="*" element={<h1>Page introuvable</h1>} />
+    </Routes>
+  );
+
   return (
     <>
       <link
@@ -32,23 +55,19 @@ function App() {
         type="image/x-icon"
         href={isAdmin ? adminFavicon : publicFavicon}
       />
-      {isPublic && <HeaderPublic overlay={isHome} />}
-      {isAdmin && (isLogin ? <HeaderAdmin variant="login" /> : <HeaderAdmin />)}
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/care" element={<Care />} />
-          <Route path="/care/:slug" element={<CareDetail />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/faq" element={<Faq />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/legal" element={<Legal />} />
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="*" element={<h1>Page introuvable</h1>} />
-        </Routes>
-      </main>
 
-      {isPublic && <Footer variant={isHome ? "full" : "compact"}></Footer>}
+      {isAdmin && !isLogin ? (
+        <AdminLayout>{pageContent}</AdminLayout>
+      ) : (
+        <>
+          {isPublic && <HeaderPublic overlay={isHome} />}
+          {isAdmin &&
+            (isLogin ? <HeaderAdmin variant="login" /> : <HeaderAdmin />)}
+          <main>{pageContent}</main>
+
+          {isPublic && <Footer variant={isHome ? "full" : "compact"} />}
+        </>
+      )}
     </>
   );
 }

@@ -1,13 +1,14 @@
 @use "./abstracts/mixins" as m;
 @use "./abstracts/variables" as v;
 
-//******************* HEADER HEIGHT
+//******************* LAYOUT HEIGHT & WIDTH
 
 :root {
   --admin-header-height: 80px;
   @include m.respond-to(desktop) {
-    --admin-header-height: 96px;
+    --admin-header-height: 80px;
     --public-header-height: 72px;
+    --admin-sidebar-width: 260px;
   }
 }
 
