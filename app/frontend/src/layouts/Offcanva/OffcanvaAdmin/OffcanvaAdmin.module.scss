@@ -1,0 +1,43 @@
+@use "../../../styles/abstracts/variables" as v;
+
+.offcanvas {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+
+  padding: 24px 20px;
+  background-color: v.$color-white;
+
+  overflow-y: auto;
+
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

@@ -3,6 +3,7 @@ import Logo from "../../../components/Logo/Logo";
 import Button from "../../../components/Button/Button";
 import burgerIcon from "../../../assets/images/icons/burgerButton.svg";
 import backArrow from "../../../assets/images/icons/backArrow.svg";
+import OffcanvaAdmin from "../../Offcanva/OffcanvaAdmin/OffcanvaAdmin";
 import { useState } from "react";
 
 type HeaderAdminVariant = "admin" | "login";
@@ -16,9 +17,11 @@ export default function HeaderAdmin({ variant = "admin" }: HeaderAdminProps) {
 
   return (
     <header className={styles.header}>
-      <Logo variant="admin"></Logo>
       {variant === "login" && (
         <>
+          <div>
+            <Logo variant="admin"></Logo>
+          </div>
           <div className={styles.desktopButton}>
             <Button theme="admin" variant="outline" to="/">
               Retour au site publique
@@ -36,15 +39,28 @@ export default function HeaderAdmin({ variant = "admin" }: HeaderAdminProps) {
         </>
       )}
       {variant === "admin" && (
-        <div className={styles.mobileActions}>
-          <Button
-            ariaLabel={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            variant="filled"
-            theme="admin"
-            icon={burgerIcon}
-            onClick={() => setIsMenuOpen((previous) => !previous)}
-          ></Button>
-        </div>
+        <>
+          <div className={styles.mobileLogo}>
+            <Logo variant="admin"></Logo>
+          </div>
+          <div className={styles.mobileActions}>
+            <Button
+              ariaLabel={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              variant="filled"
+              theme="admin"
+              icon={burgerIcon}
+              onClick={() => setIsMenuOpen((previous) => !previous)}
+            ></Button>
+            <OffcanvaAdmin
+              isOpen={isMenuOpen}
+              onClose={() => setIsMenuOpen(false)}
+            ></OffcanvaAdmin>
+          </div>
+          <div className={styles.desktopHeader}>
+            <p>Espace d'administration et de gestion</p>
+            <p>Bonjour </p>
+          </div>
+        </>
       )}
     </header>
   );

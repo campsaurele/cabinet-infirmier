@@ -23,6 +23,13 @@
 .desktopButton {
   display: none;
 }
+.desktopNav {
+  display: none;
+}
+
+.desktopHeader {
+  display: none;
+}
 
 @include m.respond-to(desktop) {
   .header {
@@ -31,12 +38,28 @@
   .mobileActions {
     display: none;
   }
+  .mobileLogo {
+    display: none;
+  }
 
   .desktopButton {
     display: block;
   }
 
+  .desktopNav {
+    display: block;
+  }
+
   .mobileButton {
     display: none;
+  }
+
+  .desktopHeader {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+
+    color: v.$admin-secondary-text;
+    @include m.typography(small);
   }
 }
