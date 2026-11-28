@@ -1,0 +1,42 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
+.breadcrumb {
+  @include m.typography(small);
+  color: v.$admin-secondary-text;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  a {
+    color: v.$admin-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: v.$admin-primary-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid v.$admin-primary;
+      outline-offset: 3px;
+    }
+  }
+
+  [aria-current="page"] {
+    color: v.$admin-primary;
+    font-weight: v.$font-weight-semibold;
+  }
+}
