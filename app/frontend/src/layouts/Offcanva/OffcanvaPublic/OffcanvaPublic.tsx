@@ -13,7 +13,7 @@ export default function OffcanvaPublic({ isOpen, onClose }: OffcanvasProps) {
   return (
     <div className={`${styles.offcanvas} ${isOpen ? styles.open : ""}`}>
       <div className={styles.header}>
-        <Logo href="/" />
+        <Logo />
 
         <Button icon={closeIcon} ariaLabel="Fermer le menu" onClick={onClose} />
       </div>
