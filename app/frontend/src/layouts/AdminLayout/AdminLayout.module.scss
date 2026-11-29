@@ -3,6 +3,9 @@
 
 .adminLayout {
   min-height: 100dvh;
+  h1 {
+    color: v.$admin-primary;
+  }
 }
 .desktopSidebar {
   display: none;
