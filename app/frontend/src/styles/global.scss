@@ -92,6 +92,6 @@ select {
 }
 
 // LAYOUT
-main > section {
+.publicMain > section {
   @include m.responsive-padding;
 }

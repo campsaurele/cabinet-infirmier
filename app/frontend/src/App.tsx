@@ -63,7 +63,7 @@ function App() {
           {isPublic && <HeaderPublic overlay={isHome} />}
           {isAdmin &&
             (isLogin ? <HeaderAdmin variant="login" /> : <HeaderAdmin />)}
-          <main>{pageContent}</main>
+          <main className={isPublic ? "publicMain" : ""}>{pageContent}</main>
 
           {isPublic && <Footer variant={isHome ? "full" : "compact"} />}
         </>
