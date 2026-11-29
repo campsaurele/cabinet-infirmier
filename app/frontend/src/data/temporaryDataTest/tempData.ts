@@ -54,7 +54,13 @@ export const activityChildren = [
 ];
 
 export const navAdmin = [
-  { name: "Tableau de bord", href: "/admin/dashboard" },
+  {
+    name: "Tableau de bord",
+    href: "/admin/dashboard",
+    description:
+      "Consultez les indicateurs clés et suivez l'activité du cabinet.",
+    linkLabel: "Accéder au tableau de bord",
+  },
   {
     name: "Contenus du site",
     href: "/admin/content",

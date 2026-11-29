@@ -21,7 +21,7 @@ export default function CareItem({
   variant = "public",
 }: CareItemProps) {
   return (
-    <Link to={href} className={styles.careItem}>
+    <Link to={href} className={`${styles.careItem} ${styles[variant]}`}>
       {img && <img src={img} alt="" />}
       <div>
         <h2 className={styles.title}>{title}</h2>

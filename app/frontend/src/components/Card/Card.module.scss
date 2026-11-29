@@ -20,6 +20,12 @@
 }
 
 .admin {
+  align-items: start;
+  padding: 20px;
+  text-align: start;
+  border: 1px solid v.$admin-secondary-text;
+  text-decoration: none;
+
   h2 {
     color: v.$admin-primary;
   }
@@ -52,6 +58,11 @@
 @include m.respond-to(desktop) {
   .card {
     padding: 64px 16px;
+  }
+
+  .admin {
+    padding: 32px 16px;
+    max-width: 40%;
   }
 
   .team {

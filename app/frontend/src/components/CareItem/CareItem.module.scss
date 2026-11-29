@@ -47,8 +47,19 @@
   }
 }
 
+.admin {
+  background-color: v.$admin-secondary;
+  min-height: 60px;
+  .title {
+    color: v.$admin-primary;
+  }
+  @include m.respond-to(desktop) {
+    width: 45%;
+  }
+}
+
 .title {
-  color: #163f35;
+  color: v.$public-primary;
   @include m.typography(smallStrong);
 
   @include m.respond-to(desktop) {
@@ -57,7 +68,7 @@
 }
 
 .summary {
-  color: #49655c;
+  color: v.$public-text;
   @include m.typography(small);
 
   @include m.respond-to(desktop) {

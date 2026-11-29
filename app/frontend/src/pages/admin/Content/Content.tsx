@@ -6,7 +6,7 @@ export default function Content() {
   return (
     <section className={styles.content}>
       <h1>Contenus du site</h1>
-      <AdminNavCard cardInfo={contentChildren}></AdminNavCard>
+      <AdminNavCard variant="item" cardInfo={contentChildren}></AdminNavCard>
     </section>
   );
 }

@@ -24,20 +24,18 @@ export default function Card({
   cardInfo,
   showDescription = false,
 }: CardProps) {
-  const classCard = `${styles.card} ${styles[variant]}`;
-
   if (variant === "admin" && cardInfo.href) {
     return (
-      <Link to={cardInfo.href} className={classCard}>
+      <Link to={cardInfo.href} className={`${styles.card} ${styles.admin}`}>
         <h2>{cardInfo.title}</h2>
-        <p className={styles.description}>{cardInfo.description}</p>
+        <p>{cardInfo.description}</p>
         <span>{cardInfo.linkLabel} →</span>
       </Link>
     );
   }
 
   return (
-    <div className={classCard}>
+    <div className={styles.card}>
       {cardInfo.img && <img src={cardInfo.img} alt="" />}
       <div className={styles.title}>
         <h3>{cardInfo.title}</h3>

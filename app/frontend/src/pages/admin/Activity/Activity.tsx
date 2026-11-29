@@ -6,7 +6,7 @@ export default function Activity() {
   return (
     <section className={styles.activity}>
       <h1>Activités du cabinet</h1>
-      <AdminNavCard cardInfo={activityChildren}></AdminNavCard>
+      <AdminNavCard variant="item" cardInfo={activityChildren}></AdminNavCard>
     </section>
   );
 }

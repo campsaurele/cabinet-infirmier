@@ -5,7 +5,7 @@ import { navAdmin } from "../../../data/temporaryDataTest/tempData";
 export default function Home() {
   return (
     <section className={styles.home}>
-      <h1>Espace d'administration et de gestion</h1>
+      <h1>Administration et Gestion</h1>
       <AdminNavCard cardInfo={navAdmin}></AdminNavCard>
     </section>
   );

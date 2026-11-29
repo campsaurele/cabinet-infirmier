@@ -1,0 +1,16 @@
+@use "../../styles/abstracts/mixins" as m;
+@use "../../styles/abstracts/variables" as v;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+@include m.respond-to(desktop) {
+  .list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
