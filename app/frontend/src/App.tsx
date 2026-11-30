@@ -44,7 +44,7 @@ function App() {
       <Route path="/admin/dashboard" element={<Dashboard />} />
       <Route path="/admin/content" element={<Content />} />
       <Route path="/admin/activity" element={<Activity />} />
-      <Route path="*" element={<h1>Page introuvable</h1>} />
+      <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>
   );
 
