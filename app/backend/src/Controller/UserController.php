@@ -6,13 +6,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class HelloController extends AbstractController
+final class UserController extends AbstractController
 {
-    #[Route('/api/hello', name: 'api_hello', methods: ['GET'])]
+    #[Route('/user', name: 'app_user')]
     public function index(): JsonResponse
     {
         return $this->json([
-            'message' => 'Coucou depuis Symfony API !',
+            'message' => 'Welcome to your new controller!',
+            'path' => 'src/Controller/UserController.php',
         ]);
     }
 }
