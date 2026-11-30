@@ -2,3 +2,4 @@ app/.DS_Store
 AGENTS.md
 /Plugin
 FEATURES.md
+app/backend/.env
