@@ -9,14 +9,14 @@ use App\Repository\TeamRepository;
 
 final class TeamController extends AbstractController
 {
-    #[Route('/team', name: 'app_team', methods: ['GET'])]
+    #[Route('/api/public/team', name: 'app_team', methods: ['GET'])]
     public function index(TeamRepository $teamRepository): JsonResponse
     {
         $team = $teamRepository->findAll();
         $data = [];
 
         foreach($team as $member) {
-            $data = [
+            $data[] = [
                 'id' => $member->getId(),
                 'name' => $member->getName(),
                 'jobTitle' => $member->getJobTitle(),
