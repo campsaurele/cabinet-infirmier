@@ -12,7 +12,7 @@ final class CarePublicController extends AbstractController
     #[Route('/api/public/care', name: 'app_care_public', methods: ['GET'])]
     public function index(CarePublicRepository $careRepository): JsonResponse
     {
-        $care = $careRepository->findBy(['isVisible' => true], ['displayOrder' => 'ASC']);
+        $care = $careRepository->findBy(['isVisible' => true], ['display_order' => 'ASC']);
         $data = [];
 
         foreach($care as $item)
