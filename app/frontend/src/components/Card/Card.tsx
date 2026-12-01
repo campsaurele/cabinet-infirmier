@@ -3,9 +3,11 @@ import { Link } from "react-router";
 
 type CardVariant = "team" | "care" | "admin";
 
+
 export interface CardInfo {
   id?: number;
   img?: string;
+  imgAlt?: string;
   title: string;
   href?: string;
   subtitle?: string;
@@ -36,7 +38,8 @@ export default function Card({
 
   return (
     <div className={styles.card}>
-      {cardInfo.img && <img src={cardInfo.img} alt="" />}
+      {cardInfo.img && <img src={ cardInfo.img } alt={cardInfo.imgAlt} />}
+      
       <div className={styles.title}>
         <h3>{cardInfo.title}</h3>
         {cardInfo.subtitle && (
