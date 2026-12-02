@@ -15,18 +15,17 @@ final class HomeController extends AbstractController
         $data = [];
 
         foreach ($homeRepository->findAll() as $item) {
-        $data[] = [
-        'title' => $item->getTitle(),
-        'subtitle' => $item->getSubtitle(),
-        'careTitle' => $item->getCareTitle(),
-        'careSubtitle' => $item->getCareSubtitle(),
-        'teamTitle' => $item->getTeamTitle(),
-        'teamSubtitle' => $item->getTeamSubtitle(),
+            $data[] = [
+            'title' => $item->getTitle(),
+            'subtitle' => $item->getSubtitle(),
+            'careTitle' => $item->getCareTitle(),
+            'careSubtitle' => $item->getCareSubtitle(),
+            'teamTitle' => $item->getTeamTitle(),
+            'teamSubtitle' => $item->getTeamSubtitle(),
     ];
-}
+        }
 
-return $this->json($data);
+        return $this->json($data);
 
-        return $this->json($home);
     }
 }
