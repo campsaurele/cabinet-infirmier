@@ -16,6 +16,9 @@ class CarePublic
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
+    #[ORM\Column(length: 190, unique: true)]
+    private ?string $slug = null;
+
     #[ORM\Column(length: 255)]
     private ?string $icon = null;
 
@@ -50,6 +53,18 @@ class CarePublic
     public function setTitle(string $title): static
     {
         $this->title = $title;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
