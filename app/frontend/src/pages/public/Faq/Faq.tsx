@@ -1,54 +1,23 @@
 import FaqQuestion from "../../../components/FaqQuestions/FaqQuestions";
 import styles from "./Faq.module.scss";
 import ContactBanner from "../../../layouts/ContactBanner/ContactBanner";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useData } from "../../../hooks/useData";
 
 type FaqItem = {
   id: number;
   question: string;
   answer: string;
-}
+};
 
 export default function Faq() {
   const [openQuestionById, setOpenQuestionById] = useState<number | null>(null);
+
   function toggleQuestion(id: number) {
     setOpenQuestionById((previousId) => (previousId === id ? null : id));
   }
 
-  const [question, setQuestion] = useState<FaqItem[]>([]);
-  const [isLoading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
- useEffect(() => {
-  const controller = new AbortController();
-
-  async function fetchData() {
-    try {
-      const response = await fetch("/api/public/faq", {
-        signal: controller.signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Erreur HTTP ${response.status}`);
-      }
-
-      const data: FaqItem[] = await response.json();
-      setQuestion(data);
-    } catch {
-      if (!controller.signal.aborted) {
-        setError("Erreur lors du chargement des questions.");
-      }
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoading(false);
-      }
-    }
-  }
-
-  void fetchData();
-
-  return () => controller.abort();
-}, []);
+  const { data: question, isLoading, error } = useData<FaqItem[]>("faq");
 
   return (
     <>
@@ -65,11 +34,11 @@ export default function Faq() {
         </p>
         {isLoading && <p role="status">Chargement des questions...</p>}
         {error && <p role="error">{error}</p>}
-        {question.length === 0 && !isLoading && !error && (
+        {question?.length === 0 && !isLoading && !error && (
           <p role="status">Aucune question disponible pour le moment.</p>
         )}
         <div className={styles.questionsList}>
-          {question.map((question) => (
+          {question?.map((question) => (
             <FaqQuestion
               key={question.id}
               id={question.id}
