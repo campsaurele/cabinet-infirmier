@@ -14,8 +14,8 @@ final class ContactInfoController extends AbstractController
     {
         $contactInfo = $contactInfoRepository->findAll();
         $data = [];
-        foreach($contactInfo as $contact) {
-            $date = [
+        foreach ($contactInfo as $contact) {
+            $data [] = [
                 'id' => $contact->getId(),
                 'title' => $contact ->getTitle(),
                 'icon' => $contact ->getIcon(),
