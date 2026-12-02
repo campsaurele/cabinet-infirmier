@@ -15,18 +15,45 @@ final class CarePublicController extends AbstractController
         $care = $careRepository->findBy(['isVisible' => true], ['display_order' => 'ASC']);
         $data = [];
 
-        foreach($care as $item)
-            {
-                $data[] = [
-                    'id' => $item->getId(),
-                    'title' => $item->getTitle(),
-                    'icon' => $item->getIcon(),
-                    'subtitle' => $item->getSubtitle(),
-                    'summary' => $item->getSummary(),
-                    'description' => $item->getDescription(),
-                    'practical_information' => $item->getPracticalInformation()
-                ];
-            }
+        foreach ($care as $item) {
+            $data[] = [
+                'id' => $item->getId(),
+                'title' => $item->getTitle(),
+                'slug' => $item->getSlug(),
+                'icon' => $item->getIcon(),
+                'subtitle' => $item->getSubtitle(),
+                'summary' => $item->getSummary(),
+                'description' => $item->getDescription(),
+                'practical_information' => $item->getPracticalInformation()
+            ];
+        }
         return $this->json($data);
+    }
+
+    #[Route('/api/public/care/{id}', name: 'app_care_public_detail', methods: ['GET'], requirements: ['id' => '\d+'])]
+    public function showById(CarePublicRepository $careRepository, int $id)
+    {
+        $care = $careRepository->findOneBy([
+            'id' => $id,
+            'isVisible' => true,
+        ]);
+
+        if ($care === null) {
+            return $this->json([
+                'message' => 'Soin introuvable',
+            ], 404);
+        }
+
+        return $this->json([
+                        'id' => $care->getId(),
+                        'title' => $care->getTitle(),
+                        'slug' => $care->getSlug(),
+                        'icon' => $care->getIcon(),
+                        'subtitle' => $care->getSubtitle(),
+                        'summary' => $care->getSummary(),
+                        'description' => $care->getDescription(),
+                        'practical_information' => $care->getPracticalInformation(),
+
+        ]);
     }
 }
