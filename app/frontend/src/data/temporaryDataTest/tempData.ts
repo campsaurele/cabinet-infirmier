@@ -3,13 +3,14 @@ import clockIcon from "../../assets/images/icons/info/infoClock.svg";
 import phoneIcon from "../../assets/images/icons/info/infoPhone.svg";
 import teamIcon1 from "../../assets/images/photos/nurseProfil1.svg";
 import teamIcon2 from "../../assets/images/photos/nurseProfil2.svg";
-import careIconChronical from "../../assets/images/icons/care/careChronical.svg";
-import careIconBlood from "../../assets/images/icons/care/careBlood.svg";
-import careIconBandage from "../../assets/images/icons/care/careBandage.svg";
-import careIconDaily from "../../assets/images/icons/care/careDaily.svg";
-import careIconPalia from "../../assets/images/icons/care/carePalia.svg";
-import careIconPostOp from "../../assets/images/icons/care/carePostOp.svg";
 import type { CardInfo } from "../../components/Card/Card";
+
+const careIconChronical = "/images/icons/care/careChronical.svg";
+const careIconBlood = "/images/icons/care/careBlood.svg";
+const careIconBandage = "/images/icons/care/careBandage.svg";
+const careIconDaily = "/images/icons/care/careDaily.svg";
+const careIconPalia = "/images/icons/care/carePalia.svg";
+const careIconPostOp = "/images/icons/care/carePostOp.svg";
 
 export const practicalInfoItems = [
   {
@@ -202,13 +203,6 @@ export const teamCommitments = [
   },
 ];
 
-export const careCards: CardInfo[] = [
-  { id: 1, img: careIconDaily, title: "Soins courants" },
-  { id: 2, img: careIconBlood, title: "Prise de sang" },
-  { id: 3, img: careIconBandage, title: "Pansements" },
-  { id: 4, img: careIconChronical, title: "Maladies chroniques" },
-];
-
 type FaqItem = {
   id: number;
   question: string;
@@ -218,18 +212,53 @@ type FaqItem = {
 };
 
 export const FaqQuestions: FaqItem[] = [
-  { id: 1, question: "Question 1", answer: "Answer 1",     displayOrder: 1,
-    isVisible: false, },
-  { id: 2, question: "Question 2", answer: "Answer 2",     displayOrder: 3,
-    isVisible: true, },
-  { id: 3, question: "Question 3", answer: "Answer 3",     displayOrder: 2,
-    isVisible: true, },
-  { id: 4, question: "Question 4", answer: "Answer 4",     displayOrder: 7,
-    isVisible: true, },
-  { id: 5, question: "Question 5", answer: "Answer 5",     displayOrder: 5,
-    isVisible: true, },
-  { id: 6, question: "Question 6", answer: "Answer 6",     displayOrder: 6,
-    isVisible: true, },
-  { id: 7, question: "Question 7", answer: "Answer 7",    displayOrder: 4, 
-    isVisible: true,},
+  {
+    id: 1,
+    question: "Question 1",
+    answer: "Answer 1",
+    displayOrder: 1,
+    isVisible: false,
+  },
+  {
+    id: 2,
+    question: "Question 2",
+    answer: "Answer 2",
+    displayOrder: 3,
+    isVisible: true,
+  },
+  {
+    id: 3,
+    question: "Question 3",
+    answer: "Answer 3",
+    displayOrder: 2,
+    isVisible: true,
+  },
+  {
+    id: 4,
+    question: "Question 4",
+    answer: "Answer 4",
+    displayOrder: 7,
+    isVisible: true,
+  },
+  {
+    id: 5,
+    question: "Question 5",
+    answer: "Answer 5",
+    displayOrder: 5,
+    isVisible: true,
+  },
+  {
+    id: 6,
+    question: "Question 6",
+    answer: "Answer 6",
+    displayOrder: 6,
+    isVisible: true,
+  },
+  {
+    id: 7,
+    question: "Question 7",
+    answer: "Answer 7",
+    displayOrder: 4,
+    isVisible: true,
+  },
 ];
