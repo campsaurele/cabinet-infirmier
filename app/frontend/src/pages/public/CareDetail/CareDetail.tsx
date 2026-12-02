@@ -1,13 +1,35 @@
 import styles from "./CareDetail.module.scss";
 import { useParams } from "react-router";
+import { useData } from "../../../hooks/useData";
 import Button from "../../../components/Button/Button";
 import backArrow from "../../../assets/images/icons/backArrow.svg";
-import { careItems } from "../../../data/temporaryDataTest/tempData";
+
+type CareData = {
+  id: number;
+  title: string;
+  slug: string;
+  icon: string;
+  subtitle: string;
+  summary: string;
+  description: string;
+  practical_information: string;
+};
 
 export default function CareDetail() {
-  const { slug } = useParams<{ slug: string }>();
+  const { id } = useParams<{ id: string }>();
+  const {
+    data: care,
+    isLoading,
+    error,
+  } = useData<CareData>("care", Number(id));
 
-  const care = careItems.find((item) => item.href === `/care/${slug}`);
+  if (isLoading) {
+    return <p role="status">Chargement du soin...</p>;
+  }
+
+  if (error) {
+    return <p role="alert">{error}</p>;
+  }
 
   if (!care) {
     return <h1>Soin introuvable</h1>;
@@ -20,7 +42,7 @@ export default function CareDetail() {
       <section className={styles.careDetail}>
         <div className={styles.carePartOne}>
           <div className={styles.careTop}>
-            <img src={care.img} alt="" />
+            <img src={`/images/icons/care/${care.icon}`} alt="" />
             <Button icon={backArrow} to="/care">
               Tous les soins
             </Button>
@@ -35,7 +57,7 @@ export default function CareDetail() {
           <h2 className={styles.practicalTitle}>
             Comment se déroule la prise en charge ?
           </h2>
-          <p className={styles.practicalInfo}>{care.information}</p>
+          <p className={styles.practicalInfo}>{care.practical_information}</p>
         </div>
         <div className={styles.contact}>
           <h2 className={styles.contactTitle}>Besoin de renseignements ?</h2>
