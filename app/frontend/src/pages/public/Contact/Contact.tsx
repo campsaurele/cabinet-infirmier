@@ -1,9 +1,19 @@
 import styles from "./Contact.module.scss";
 import Button from "../../../components/Button/Button";
 import phoneIcon from "../../../assets/images/icons/phone.svg";
-import { practicalInfoItems } from "../../../data/temporaryDataTest/tempData";
+import { useData } from "../../../hooks/useData";
+
+type ContactType = {
+  id: number,
+  title: string,
+  description: string,
+}
 
 export default function Contact() {
+
+  const { data: contact, isLoading, error } = useData<ContactType[]>("contact");
+
+
   return (
     <>
       <title>Contact et horaires - Cabinet infirmier à La Réole</title>
@@ -30,8 +40,10 @@ export default function Contact() {
           </div>
           <div>
             <h2 className={styles.practicalTitle}>Informations pratiques</h2>
+            {isLoading && <p role="status">Chargement du contenus...</p>}
+            {error && <p role="error">{error}</p>}
             <ul className={styles.infoList}>
-              {practicalInfoItems.map((infoItem) => (
+              {contact?.map((infoItem) => (
                 <li key={infoItem.id}>
                   <h3 className={styles.infoItemTitle}>{infoItem.title}</h3>
                   <p className={styles.infoItemDescription}>
