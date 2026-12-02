@@ -3,20 +3,21 @@ import Logo from "../../components/Logo/Logo.tsx";
 import PracticalInfo from "../../components/PracticalInfo/PracticalInfo.tsx";
 import Nav from "../../components/Nav/Nav.tsx";
 import { practicalInfoItems } from "../../data/temporaryDataTest/tempData.ts";
-import { careItems } from "../../data/temporaryDataTest/tempData.ts";
 import Legal from "../../components/Legal/Legal.tsx";
 import Button from "../../components/Button/Button.tsx";
 import phoneIcon from "../../assets/images/icons/phone.svg";
 import { navItems } from "../../data/temporaryDataTest/tempData.ts";
+import { useEffect, useState } from "react";
+
+type FooterCare = {
+  id: number;
+  title: string;
+  slug: string;
+};
 
 const compactNavItems = navItems
   .filter((item) => item.href !== "/contact")
   .map((item) => (item.href === "/team" ? { ...item, name: "Équipe" } : item));
-
-const careNavItems = careItems.map((item) => ({
-  name: item.title,
-  href: item.href,
-}));
 
 type FooterVariant = "full" | "compact";
 
@@ -35,6 +36,44 @@ export default function Footer({ variant = "full" }: FooterProps) {
 
   // Clean phone description to get only phone number with regex - used for href
   const phoneNumber = phone?.description.replace(/[^\d+]/g, "");
+
+  const [care, setCare] = useState<FooterCare[]>([]);
+  const [careError, setCareError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadCare() {
+      try {
+        const response = await fetch("/api/public/care", {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Erreur HTTP ${response.status}`);
+        }
+
+        const data: FooterCare[] = await response.json();
+
+        if (!controller.signal.aborted) {
+          setCare(data);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setCareError("Impossible de charger la liste des soins.");
+        }
+      }
+    }
+
+    void loadCare();
+
+    return () => controller.abort();
+  }, []);
+
+  const careNavItems = care.map((item) => ({
+    name: item.title,
+    href: `/care/${item.id}/${item.slug}`,
+  }));
 
   return (
     <footer className={`${styles.footer} ${styles[variant]}`}>
@@ -74,7 +113,12 @@ export default function Footer({ variant = "full" }: FooterProps) {
           </div>
           <div>
             <h3>Nos soins</h3>
-            <Nav variant="footer" items={careNavItems}></Nav>
+
+            {careError ? (
+              <p role="alert">{careError}</p>
+            ) : (
+              <Nav variant="footer" items={careNavItems} />
+            )}
           </div>
         </div>
       </div>
