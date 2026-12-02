@@ -8,7 +8,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-class User
+class User implements PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -78,5 +78,10 @@ class User
         $this->isActive = $isActive;
 
         return $this;
+    }
+
+    public function getPassword(): ?string
+    {
+        return $this->password_hashed;
     }
 }

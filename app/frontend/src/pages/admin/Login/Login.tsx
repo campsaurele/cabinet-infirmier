@@ -1,5 +1,7 @@
 import LoginForm from "../../../layouts/LoginForm/LoginForm";
 import styles from "./Login.module.scss";
+import Button from "../../../components/Button/Button";
+import FlashMessages from "../../../components/FlashMessages/FlashMessages";
 
 export default function Login() {
   return (
@@ -16,7 +18,13 @@ export default function Login() {
             Accès réservé aux membres du cabinet.
           </small>
           <LoginForm></LoginForm>
+          <form action="/api/admin/login/createAdmin" method="POST">
+            <Button type="submit" theme="admin" variant="filled">
+              Créer Admin
+            </Button>
+          </form>
         </div>
+        <FlashMessages />
       </section>
     </>
   );
