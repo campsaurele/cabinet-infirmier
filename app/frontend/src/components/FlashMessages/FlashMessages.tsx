@@ -1,8 +1,12 @@
-import useFlash from "../../hooks/useFlash";
 import styles from "./FlashMessages.module.scss";
+import { type TypeFlash } from "../../data/type";
 
-export default function FlashMessages() {
-  const flash = useFlash();
+interface FlashMessageProps  {
+  flash: TypeFlash | null
+
+}
+
+export default function FlashMessages({flash}: FlashMessageProps) {
 
   return (
     <div role="status">

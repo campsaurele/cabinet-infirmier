@@ -10,7 +10,6 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 use Symfony\Component\HttpFoundation\Response;
 
 final class UserController extends AbstractController
@@ -25,20 +24,21 @@ final class UserController extends AbstractController
     }
 
     #[Route('/api/admin/login/createAdmin', name: 'app_user_create', methods: ['POST'], env: 'dev')]
-    public function createAdmin(Request $request, EntityManagerInterface $em, UserPasswordHasherInterface $passwordHasher, UserRepository $userRepository): Response
+    public function createAdmin(EntityManagerInterface $em, UserPasswordHasherInterface $passwordHasher, UserRepository $userRepository): Response
     {
-        $flashBag = $request->getSession()->getBag('flashes');
 
-        if (!$flashBag instanceof FlashBagInterface) {
-            throw new \LogicException('Le stockage des messages flash est indisponible.');
-        }
 
-        $flashBag->clear();
+
 
         if ($userRepository->findOneBy(['login' => 'admin']) !== null) {
-            $flashBag->add('error', 'Cet administrateur existe déjà.');
+            $flash = [
+                        'type' => 'error',
+                        'message' => 'Cet administrateur existe déjà.',
+                    ];
 
-            return $this->redirect('/admin/login');
+            return $this->json([
+                'flash' => $flash,
+            ], Response::HTTP_CONFLICT);
 
         }
 
@@ -55,9 +55,15 @@ final class UserController extends AbstractController
         $em->flush();
 
 
-        $flashBag->add('success', 'Administrateur créé.');
+        $flash = [
+            'type' => 'success', 
+            'message' => 'Administrateur créé.'
+            ];
 
-        return $this->redirect('/admin/login');
+            return $this->json([
+                'flash' => $flash,
+                'redirectTo' => '/admin',
+            ], Response::HTTP_CREATED);
     }
 
 

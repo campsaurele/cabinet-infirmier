@@ -1,38 +1,36 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import type { TypeFlash } from "../data/type";
 
-interface Flash {
-  type: string;
-  message: string;
-}
-
-interface FlashResponse {
-  flash: Flash | null;
-}
+type ActionResponse = {
+  flash: TypeFlash; // Message Flash
+  redirectTo?: string; // If needed to change page, redirect.
+};
 
 export default function useFlash() {
-  const [flash, setFlash] = useState<Flash | null>(null);
+  const [flash, setFlash] = useState<TypeFlash | null>(null);
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    async function fetchFlash() {
-      try {
-        const response = await fetch("/api/flash");
+  async function runAction(url: string, options: RequestInit) {
+    try {
+      const response = await fetch(url, options);
+      const data: ActionResponse = await response.json();
 
-        if (!response.ok) {
-          throw new Error("Impossible de récupérer les messages flash.");
-        }
-
-        const data: FlashResponse = await response.json();
-
-        if (data.flash !== null) {
-          setFlash(data.flash);
-        }
-      } catch (error) {
-        console.error(error);
+      if (response.ok && data.redirectTo) {
+        navigate(data.redirectTo, { state: { flash: data.flash } });
+      } else {
+        setFlash(data.flash);
       }
+
+      return response.ok;
+    } catch {
+      setFlash({
+        type: "error",
+        message: "Impossible de récupérer le résultat de l’action.",
+      });
+      return false;
     }
+  }
 
-    fetchFlash();
-  }, []);
-
-  return flash;
+  return { flash, runAction };
 }
