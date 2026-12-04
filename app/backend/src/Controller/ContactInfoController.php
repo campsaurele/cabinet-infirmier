@@ -10,7 +10,7 @@ use App\Repository\ContactInfoRepository;
 final class ContactInfoController extends AbstractController
 {
     #[Route('/api/public/contact', name: 'app_contact_info', methods: ['GET'])]
-    public function index(ContactInfoRepository $contactInfoRepository): JsonResponse
+    public function read(ContactInfoRepository $contactInfoRepository): JsonResponse
     {
         $contactInfo = $contactInfoRepository->findAll();
         $data = [];

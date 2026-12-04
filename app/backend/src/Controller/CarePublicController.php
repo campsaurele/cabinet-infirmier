@@ -1,16 +1,19 @@
 <?php
 
 namespace App\Controller;
-
+use App\Entity\CarePublic;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\CarePublicRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
+
 
 final class CarePublicController extends AbstractController
 {
     #[Route('/api/public/care', name: 'app_care_public', methods: ['GET'])]
-    public function index(CarePublicRepository $careRepository): JsonResponse
+    public function read(CarePublicRepository $careRepository): JsonResponse
     {
         $care = $careRepository->findBy(['isVisible' => true], ['display_order' => 'ASC']);
         $data = [];
@@ -31,7 +34,7 @@ final class CarePublicController extends AbstractController
     }
 
     #[Route('/api/public/care/{id}', name: 'app_care_public_detail', methods: ['GET'], requirements: ['id' => '\d+'])]
-    public function showById(CarePublicRepository $careRepository, int $id)
+    public function readById(CarePublicRepository $careRepository, int $id)
     {
         $care = $careRepository->findOneBy([
             'id' => $id,
@@ -55,5 +58,10 @@ final class CarePublicController extends AbstractController
                         'practical_information' => $care->getPracticalInformation(),
 
         ]);
+    }
+
+    #[Route('/api/admin/care/add', name: 'app_add_care', methods: ['POST'])]
+    public function addCare(CarePublicRepository $careRepository, Request $request, EntityManagerInterface $em) {
+        $care = new CarePublic();
     }
 }

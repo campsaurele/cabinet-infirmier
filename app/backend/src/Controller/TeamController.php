@@ -10,7 +10,7 @@ use App\Repository\TeamRepository;
 final class TeamController extends AbstractController
 {
     #[Route('/api/public/team', name: 'app_team', methods: ['GET'])]
-    public function index(TeamRepository $teamRepository): JsonResponse
+    public function read(TeamRepository $teamRepository): JsonResponse
     {
         $team = $teamRepository->findAll();
         $data = [];

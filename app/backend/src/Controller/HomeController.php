@@ -10,7 +10,7 @@ use App\Repository\HomeRepository;
 final class HomeController extends AbstractController
 {
     #[Route('/api/public/home', name: 'app_home', methods: ['GET'])]
-    public function index(HomeRepository $homeRepository): JsonResponse
+    public function read(HomeRepository $homeRepository): JsonResponse
     {
         $data = [];
 

@@ -11,7 +11,7 @@ final class FaqController extends AbstractController
 {
 
     #[Route('/api/public/faq', name: 'api_public_faq', methods: ['GET'])]
-    public function index(FaqRepository $faqRepository): JsonResponse
+    public function read(FaqRepository $faqRepository): JsonResponse
     {
         $question = $faqRepository->findBy(['isVisible' => true], ['displayOrder' => 'ASC']);
         
