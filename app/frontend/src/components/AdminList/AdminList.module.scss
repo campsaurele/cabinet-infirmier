@@ -1,0 +1,13 @@
+.adminList,
+.buttonBlock {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.adminList {
+  flex-direction: column;
+}
+
+.buttonBlock {
+  flex-wrap: wrap;
+}

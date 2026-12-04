@@ -3,7 +3,7 @@ import styles from "./Button.module.scss";
 import { Link } from "react-router";
 
 type ButtonVariant = "outline" | "filled" | "transparent";
-type ButtonTheme = "public" | "admin";
+type ButtonTheme = "public" | "admin" | "danger";
 type ButtonType = "button" | "submit";
 
 interface ButtonProps {
@@ -38,7 +38,7 @@ export default function Button({
 
   if (to !== undefined) {
     return (
-      <Link to={to} className={className}>
+      <Link to={to} className={className} aria-label={ariaLabel}>
         {icon && (
           <span className={styles.iconBackground}>
             <img src={icon} alt="" />

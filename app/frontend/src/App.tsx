@@ -21,6 +21,7 @@ import Dashboard from "./pages/admin/Dashboard/Dashboard";
 import Activity from "./pages/admin/Activity/Activity";
 import Content from "./pages/admin/Content/Content";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
+import ContentList from "./pages/admin/Content/ContentList/ContentList";
 
 function App() {
   // Get path from url to deal with contionnal header & footer
@@ -43,6 +44,17 @@ function App() {
       <Route path="/admin" element={<HomeAdmin />} />
       <Route path="/admin/dashboard" element={<Dashboard />} />
       <Route path="/admin/content" element={<Content />} />
+      <Route
+  path="/admin/content/care"
+  element={
+    <ContentList
+      title="Soins"
+      resource="care_publics"
+      basePath="/admin/content/care"
+      addLabel="Ajouter un soin"
+    />
+  }
+/>
       <Route path="/admin/activity" element={<Activity />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>

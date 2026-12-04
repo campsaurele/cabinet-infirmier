@@ -75,3 +75,11 @@
     color: v.$admin-primary;
   }
 }
+
+.danger {
+    &.filled {
+    border: none;
+    background-color: v.$danger;
+    color: v.$admin-primary-text;
+  }
+}
