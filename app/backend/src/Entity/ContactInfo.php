@@ -4,8 +4,11 @@ namespace App\Entity;
 
 use App\Repository\ContactInfoRepository;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Metadata\ApiResource;
+
 
 #[ORM\Entity(repositoryClass: ContactInfoRepository::class)]
+#[ApiResource]
 class ContactInfo
 {
     #[ORM\Id]

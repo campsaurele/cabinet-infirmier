@@ -17,7 +17,7 @@ export default function Faq() {
     setOpenQuestionById((previousId) => (previousId === id ? null : id));
   }
 
-  const { data: question, isLoading, error } = useData<FaqItem[]>("faq");
+  const { data: question, isLoading, error } = useData<FaqItem[]>("faqs");
 
   return (
     <>

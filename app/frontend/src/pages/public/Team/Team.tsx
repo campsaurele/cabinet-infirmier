@@ -13,7 +13,7 @@ export type TeamMember = {
 };
 
 export default function Team() {
-  const { data: team, isLoading, error } = useData<TeamMember[]>("team");
+  const { data: team, isLoading, error } = useData<TeamMember[]>("teams");
 
   return (
     <>

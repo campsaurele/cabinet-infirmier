@@ -12,7 +12,7 @@ type CareListItem = {
 };
 
 export default function Care() {
-  const { data: care, isLoading, error } = useData<CareListItem[]>("care");
+  const { data: care, isLoading, error } = useData<CareListItem[]>("care_publics");
 
   return (
     <>

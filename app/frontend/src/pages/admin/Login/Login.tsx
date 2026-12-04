@@ -2,8 +2,18 @@ import LoginForm from "../../../layouts/LoginForm/LoginForm";
 import styles from "./Login.module.scss";
 import Button from "../../../components/Button/Button";
 import FlashMessages from "../../../components/FlashMessages/FlashMessages";
+import useFlash from "../../../hooks/useFlash";
+import type { SubmitEvent } from "react";
 
 export default function Login() {
+
+const {flash, runAction} = useFlash();
+
+function handleCreateAdmin(event: SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
+  void runAction("/api/admin/login/createAdmin", { method: "POST" });
+}
+
   return (
     <>
       <title>Connexion à l'espace professionnel - Cabinet infirmier</title>
@@ -18,13 +28,13 @@ export default function Login() {
             Accès réservé aux membres du cabinet.
           </small>
           <LoginForm></LoginForm>
-          <form action="/api/admin/login/createAdmin" method="POST">
+          <form onSubmit={handleCreateAdmin} method="POST">
             <Button type="submit" theme="admin" variant="filled">
               Créer Admin
             </Button>
           </form>
         </div>
-        <FlashMessages />
+        <FlashMessages flash={flash}/>
       </section>
     </>
   );

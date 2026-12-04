@@ -33,15 +33,12 @@ interface FooterProps {
 
 export default function Footer({ variant = "full" }: FooterProps) {
   
-  
-  const careRequest = useData<FooterCare[]>("care");
-  const contactRequest = useData<FooterContact[]>("contact");
+  const careRequest = useData<FooterCare[]>("care_publics");
+  const contactRequest = useData<FooterContact[]>("contact_infos");
 
   const care = careRequest.data ?? []; 
   const contact = contactRequest.data ?? [];
 
-  
-  
   const careNavItems = care?.map((item) => ({
     name: item.title,
     href: `/care/${item.id}/${item.slug}`,

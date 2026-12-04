@@ -4,8 +4,11 @@ namespace App\Entity;
 
 use App\Repository\CarePublicRepository;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Metadata\ApiResource;
+
 
 #[ORM\Entity(repositoryClass: CarePublicRepository::class)]
+#[ApiResource]
 class CarePublic
 {
     #[ORM\Id]

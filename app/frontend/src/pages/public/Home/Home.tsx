@@ -20,9 +20,9 @@ type CarePreviewType = {
 };
 
 export default function Home() {
-  const homeRequest = useData<HomeType[]>("home");
-  const teamRequest = useData<TeamMember[]>("team");
-  const careRequest = useData<CarePreviewType[]>("care");
+  const homeRequest = useData<HomeType[]>("homes");
+  const teamRequest = useData<TeamMember[]>("teams");
+  const careRequest = useData<CarePreviewType[]>("care_publics");
 
   const home = homeRequest.data?.[0];
   const team = teamRequest.data ?? [];

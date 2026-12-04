@@ -11,7 +11,7 @@ type ContactType = {
 
 export default function Contact() {
 
-  const { data: contact, isLoading, error } = useData<ContactType[]>("contact");
+  const { data: contact, isLoading, error } = useData<ContactType[]>("contact_infos");
 
 
   return (

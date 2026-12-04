@@ -4,8 +4,11 @@ namespace App\Entity;
 
 use App\Repository\TeamRepository;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Metadata\ApiResource;
+
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
+#[ApiResource]
 class Team
 {
     #[ORM\Id]

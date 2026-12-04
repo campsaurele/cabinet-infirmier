@@ -21,7 +21,7 @@ export default function CareDetail() {
     data: care,
     isLoading,
     error,
-  } = useData<CareData>("care", Number(id));
+  } = useData<CareData>("care_publics", Number(id));
 
   if (isLoading) {
     return <p role="status">Chargement du soin...</p>;
