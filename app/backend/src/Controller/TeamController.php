@@ -15,7 +15,7 @@ final class TeamController extends AbstractController
         $team = $teamRepository->findAll();
         $data = [];
 
-        foreach($team as $member) {
+        foreach ($team as $member) {
             $data[] = [
                 'id' => $member->getId(),
                 'name' => $member->getName(),
