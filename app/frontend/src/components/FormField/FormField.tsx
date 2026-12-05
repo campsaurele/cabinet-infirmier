@@ -10,6 +10,7 @@ interface FormFieldProps {
   placeholder?: string;
   autoComplete?: string;
   required?: boolean;
+  defaultValue?: string;
 }
 
 export default function FormField({
@@ -20,6 +21,7 @@ export default function FormField({
   placeholder,
   autoComplete,
   required = false,
+  defaultValue,
 }: FormFieldProps) {
   return (
     <div className={styles.block}>
@@ -32,6 +34,7 @@ export default function FormField({
         autoComplete={autoComplete}
         required={required}
         className={styles.input}
+        defaultValue={defaultValue}
       />
     </div>
   );

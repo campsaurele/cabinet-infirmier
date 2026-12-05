@@ -23,6 +23,11 @@ import Content from "./pages/admin/Content/Content";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import ContentList from "./pages/admin/Content/ContentList/ContentList";
 
+// Admin Form
+import HomeEdit from "./pages/admin/Content/HomeEdit/HomeEdit";
+// Admin conditionning page
+import RequireAdmin from "./components/RequireAdmin/RequireAdmin";
+
 function App() {
   // Get path from url to deal with contionnal header & footer
   const { pathname } = useLocation();
@@ -55,6 +60,7 @@ function App() {
           />
         }
       />
+      <Route path="/admin/content/home" element={<HomeEdit />} />
       <Route path="/admin/activity" element={<Activity />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>
@@ -67,9 +73,11 @@ function App() {
         type="image/x-icon"
         href={isAdmin ? adminFavicon : publicFavicon}
       />
-      
+
       {isAdmin && !isLogin ? (
-        <AdminLayout>{pageContent}</AdminLayout>
+        <RequireAdmin>
+          <AdminLayout>{pageContent}</AdminLayout>
+        </RequireAdmin>
       ) : (
         <>
           {isPublic && <HeaderPublic overlay={isHome} />}
