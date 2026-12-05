@@ -77,9 +77,9 @@
 }
 
 .danger {
-    &.filled {
+  &.filled {
     border: none;
     background-color: v.$danger;
-    color: v.$admin-primary-text;
+    color: v.$color-bg;
   }
 }

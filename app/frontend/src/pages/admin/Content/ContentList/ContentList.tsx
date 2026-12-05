@@ -1,3 +1,4 @@
+import styles from "./ContentList.module.scss";
 import { useData } from "../../../../hooks/useData";
 import AdminList from "../../../../components/AdminList/AdminList";
 import Button from "../../../../components/Button/Button";
@@ -9,8 +10,6 @@ type ContentItem = {
   name?: string;
   question?: string;
 };
-
-
 
 type ContentListProps = {
   title: string;
@@ -37,24 +36,24 @@ export default function ContentList({
   }
 
   return (
+    <section>
+      <h1>{title}</h1>
+      <div className={styles.addBtn}>
+        <Button theme="admin" to={`${basePath}/new`}>
+          {addLabel}
+        </Button>
+      </div>
 
-      <section>
-        <h1>{title}</h1>
+      {isLoading && <p role="status">Chargement…</p>}
+      {error && <p role="alert">{error}</p>}
 
-         <Button theme="admin" to={`${basePath}/new`}>
-           {addLabel}
-          </Button>
-
-            {isLoading && <p role="status">Chargement…</p>}
-            {error && <p role="alert">{error}</p>}
-
-            {!isLoading && !error && (
-            <AdminList
-            list={list}
-            editBasePath={basePath}
-            onDelete={demanderConfirmation}
-            />
-             )}
+      {!isLoading && !error && (
+        <AdminList
+          list={list}
+          editBasePath={basePath}
+          onDelete={demanderConfirmation}
+        />
+      )}
     </section>
-); 
+  );
 }
