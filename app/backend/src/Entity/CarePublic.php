@@ -5,11 +5,31 @@ namespace App\Entity;
 use App\Repository\CarePublicRepository;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
-
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Delete;
 
 #[ORM\Entity(repositoryClass: CarePublicRepository::class)]
-#[ApiResource]
-class CarePublic
+#[ApiResource(
+    operations: [
+        new GetCollection(),
+        new Get(),
+        new Post(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas ajouter ce soin."
+        ),
+        new Patch(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas modifier ce soin."
+        ),
+        new Delete(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas supprimer ce soin."
+        ),
+    ]
+)]class CarePublic
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

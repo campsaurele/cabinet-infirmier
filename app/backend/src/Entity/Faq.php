@@ -5,10 +5,31 @@ namespace App\Entity;
 use App\Repository\FaqRepository;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
-
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Delete;
 
 #[ORM\Entity(repositoryClass: FaqRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        new GetCollection(),
+        new Get(),
+        new Post(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas ajouter cette question de la FAQ."
+        ),
+        new Patch(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas modifier cette question de la FAQ."
+        ),
+        new Delete(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas supprimer cette question de la FAQ."
+        ),
+    ]
+)]
 class Faq
 {
     #[ORM\Id]

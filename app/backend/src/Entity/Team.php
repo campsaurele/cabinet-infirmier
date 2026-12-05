@@ -5,11 +5,31 @@ namespace App\Entity;
 use App\Repository\TeamRepository;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
-
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Delete;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
-#[ApiResource]
-class Team
+#[ApiResource(
+    operations: [
+        new GetCollection(),
+        new Get(),
+        new Post(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas ajouter ce membre de l'équipe."
+        ),
+        new Patch(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas modifier ce membre de l'équipe."
+        ),
+        new Delete(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: "Vous ne pouvez pas supprimer ce membre de l'équipe."
+        ),
+    ]
+)]class Team
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

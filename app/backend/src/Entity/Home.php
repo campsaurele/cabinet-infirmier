@@ -5,10 +5,15 @@ namespace App\Entity;
 use App\Repository\HomeRepository;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
-
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
 
 #[ORM\Entity(repositoryClass: HomeRepository::class)]
-#[ApiResource]
+#[ApiResource(operations: [new GetCollection(), new Get(), new Patch(
+    security: "is_granted('ROLE_ADMIN')",
+    securityMessage: "Vous ne pouvez pas modifier ce contenu."
+),])]
 class Home
 {
     #[ORM\Id]
