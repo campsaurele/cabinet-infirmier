@@ -9,7 +9,6 @@ use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 final class UserController extends AbstractController
@@ -26,20 +25,8 @@ final class UserController extends AbstractController
     #[Route('/api/admin/login/createAdmin', name: 'app_user_create', methods: ['POST'], env: 'dev')]
     public function createAdmin(EntityManagerInterface $em, UserPasswordHasherInterface $passwordHasher, UserRepository $userRepository): Response
     {
-
-
-
-
         if ($userRepository->findOneBy(['login' => 'admin']) !== null) {
-            $flash = [
-                        'type' => 'error',
-                        'message' => 'Cet administrateur existe déjà.',
-                    ];
-
-            return $this->json([
-                'flash' => $flash,
-            ], Response::HTTP_CONFLICT);
-
+            return new Response("Impossible de créer le compte", Response::HTTP_CONFLICT);
         }
 
         $user = new User();
@@ -50,20 +37,10 @@ final class UserController extends AbstractController
         $hashedPassword = $passwordHasher->hashPassword($user, 'admin');
         $user->setPasswordHashed($hashedPassword);
 
-
         $em->persist($user);
         $em->flush();
 
-
-        $flash = [
-            'type' => 'success', 
-            'message' => 'Administrateur créé.'
-            ];
-
-            return $this->json([
-                'flash' => $flash,
-                'redirectTo' => '/admin',
-            ], Response::HTTP_CREATED);
+        return new Response("Le compte administrateur à bien été crée", Response::HTTP_CREATED);
     }
 
 

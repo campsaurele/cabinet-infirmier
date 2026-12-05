@@ -1,18 +1,46 @@
 import LoginForm from "../../../layouts/LoginForm/LoginForm";
 import styles from "./Login.module.scss";
 import Button from "../../../components/Button/Button";
-import FlashMessages from "../../../components/FlashMessages/FlashMessages";
-import useFlash from "../../../hooks/useFlash";
+
 import type { SubmitEvent } from "react";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 export default function Login() {
+  const navigate = useNavigate();
 
-const {flash, runAction} = useFlash();
+  async function handleCreateAdmin(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-function handleCreateAdmin(event: SubmitEvent<HTMLFormElement>) {
-  event.preventDefault();
-  void runAction("/api/admin/login/createAdmin", { method: "POST" });
-}
+    const toastId = toast.loading("Création du compte en cours…");
+
+    try {
+      const response = await fetch("/api/admin/login/createAdmin", {
+        method: "POST",
+      });
+
+      const message = await response.text();
+
+      toast.update(toastId, {
+        render: message || "Une réponse inattendue a été reçue.",
+        type: response.ok ? "success" : "error",
+        isLoading: false,
+        autoClose: 4000,
+        closeButton: true,
+      });
+      if (response.ok) {
+        navigate("/admin");
+      }
+    } catch {
+      toast.update(toastId, {
+        render: "Impossible de contacter le serveur.",
+        type: "error",
+        isLoading: false,
+        autoClose: 4000,
+        closeButton: true,
+      });
+    }
+  }
 
   return (
     <>
@@ -34,7 +62,6 @@ function handleCreateAdmin(event: SubmitEvent<HTMLFormElement>) {
             </Button>
           </form>
         </div>
-        <FlashMessages flash={flash}/>
       </section>
     </>
   );
