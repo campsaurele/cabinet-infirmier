@@ -2,8 +2,29 @@ import styles from "./Sidebar.module.scss";
 import Logo from "../Logo/Logo";
 import Button from "../Button/Button";
 import { navAdmin } from "../../data/temporaryDataTest/tempData";
+import { useContext } from "react";
+import { Link, useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import { AuthContext } from "../../contexts/AuthContext";
 
 export default function Sidebar() {
+  const auth = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    if (auth === undefined) {
+      throw new Error("Sidebar doit être placé dans AuthProvider.");
+    }
+
+    try {
+      await auth.logout();
+      navigate("/admin/login", { replace: true });
+      toast.success("Déconnexion réussie");
+    } catch {
+      toast.error("Impossible de vous déconnecter.");
+    }
+  }
+
   return (
     <div className={styles.sidebar}>
       <div className={styles.nav}>
@@ -16,12 +37,12 @@ export default function Sidebar() {
               key={item.href}
               className={item.children ? styles.hasChildren : undefined}
             >
-              <a href={item.href}>{item.name}</a>
+              <Link to={item.href}>{item.name}</Link>
               {item.children && (
                 <ul className={styles.childrenList}>
                   {item.children.map((child) => (
                     <li key={child.href}>
-                      <a href={child.href}>{child.name}</a>
+                      <Link to={child.href}>{child.name}</Link>
                     </li>
                   ))}
                 </ul>
@@ -34,7 +55,7 @@ export default function Sidebar() {
         <Button theme="admin" variant="outline" to="/">
           Retour au site
         </Button>
-        <Button theme="admin" variant="filled">
+        <Button theme="admin" variant="filled" onClick={handleLogout}>
           Se déconnecter
         </Button>
       </div>

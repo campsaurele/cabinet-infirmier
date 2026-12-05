@@ -1,5 +1,6 @@
 import { useLocation } from "react-router";
 import { navAdmin } from "../../data/temporaryDataTest/tempData";
+import { Link } from "react-router";
 import styles from "./Breadcrumb.module.scss";
 
 export default function Breadcrumb() {
@@ -38,7 +39,7 @@ export default function Breadcrumb() {
               {isCurrentPage ? (
                 <span aria-current="page">{item.name}</span>
               ) : (
-                <a href={item.href}>{item.name}</a>
+                <Link to={item.href}>{item.name}</Link>
               )}
             </li>
           );
