@@ -45,16 +45,16 @@ function App() {
       <Route path="/admin/dashboard" element={<Dashboard />} />
       <Route path="/admin/content" element={<Content />} />
       <Route
-  path="/admin/content/care"
-  element={
-    <ContentList
-      title="Soins"
-      resource="care_publics"
-      basePath="/admin/content/care"
-      addLabel="Ajouter un soin"
-    />
-  }
-/>
+        path="/admin/content/care"
+        element={
+          <ContentList
+            title="Soins"
+            resource="care_publics"
+            basePath="/admin/content/care"
+            addLabel="Ajouter un soin"
+          />
+        }
+      />
       <Route path="/admin/activity" element={<Activity />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>
@@ -67,7 +67,7 @@ function App() {
         type="image/x-icon"
         href={isAdmin ? adminFavicon : publicFavicon}
       />
-
+      
       {isAdmin && !isLogin ? (
         <AdminLayout>{pageContent}</AdminLayout>
       ) : (
