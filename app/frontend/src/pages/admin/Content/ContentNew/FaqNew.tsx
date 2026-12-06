@@ -3,7 +3,7 @@ import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import Button from "../../../../components/Button/Button";
-import styles from "./New.module.scss";
+import styles from "../Content.module.scss";
 
 export default function FaqNew() {
   const navigate = useNavigate();
@@ -14,6 +14,8 @@ export default function FaqNew() {
     const newCare = {
       question: formData.get("question"),
       answer: formData.get("answer"),
+      displayOrder: 6,
+      isVisible: true,
     };
 
     try {

@@ -29,6 +29,7 @@ import InfoEdit from "./pages/admin/Content/InfoEdit/InfoEdit";
 import TeamNew from "./pages/admin/Content/ContentNew/TeamNew";
 import CareNew from "./pages/admin/Content/ContentNew/CareNew";
 import FaqNew from "./pages/admin/Content/ContentNew/FaqNew";
+import ContentEdit from "./pages/admin/Content/ContentEdit/ContentEdit";
 // Admin conditionning page
 import RequireAdmin from "./components/RequireAdmin/RequireAdmin";
 
@@ -91,6 +92,18 @@ function App() {
       <Route path="/admin/content/faq/new" element={<FaqNew />} />
       <Route path="/admin/content/home" element={<HomeEdit />} />
       <Route path="/admin/content/contact" element={<InfoEdit />} />
+      <Route
+        path="/admin/content/care/edit/:id"
+        element={<ContentEdit variant="care" />}
+      />
+      <Route
+        path="/admin/content/team/edit/:id"
+        element={<ContentEdit variant="team" />}
+      />
+      <Route
+        path="/admin/content/faq/edit/:id"
+        element={<ContentEdit variant="faq" />}
+      />
       <Route path="/admin/activity" element={<Activity />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>

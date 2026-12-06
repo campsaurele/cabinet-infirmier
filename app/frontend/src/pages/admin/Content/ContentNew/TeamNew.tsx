@@ -2,7 +2,8 @@ import FormField from "../../../../components/FormField/FormField";
 import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
-import styles from "./New.module.scss";
+
+import styles from "../Content.module.scss";
 import Button from "../../../../components/Button/Button";
 
 export default function TeamNew() {
@@ -44,7 +45,7 @@ export default function TeamNew() {
   return (
     <section>
       <h1>Ajouter un membre</h1>
-      <form className={styles.newForm} onSubmit={handleSubmit}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <FormField id="team-name" name="name" label="Prénom Nom" required />
 
         <FormField
@@ -83,7 +84,7 @@ export default function TeamNew() {
           </div>
         </fieldset>
 
-        <div className={styles.btnAdd}>
+        <div className={styles.formBtn}>
           <Button type="submit" theme="admin">
             Ajouter le membre
           </Button>

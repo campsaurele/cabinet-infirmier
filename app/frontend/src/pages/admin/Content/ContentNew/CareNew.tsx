@@ -3,7 +3,8 @@ import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import Button from "../../../../components/Button/Button";
-import styles from "./New.module.scss";
+import styles from "../Content.module.scss";
+import { slugify } from "../../../../functions/slugify";
 
 export default function CareNew() {
   const navigate = useNavigate();
@@ -11,13 +12,26 @@ export default function CareNew() {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
+
+    const title = formData.get("title");
+
+    if (typeof title !== "string" || title.trim() === "") {
+      toast.error("Veuillez renseigner le titre du soin.");
+      return;
+    }
+
+    const slug = slugify(title);
+
     const newCare = {
-      title: formData.get("title"),
+      title: title,
       subtitle: formData.get("subtitle"),
       summary: formData.get("summary"),
-      practicalInfo: formData.get("practicalInfo"),
+      slug: slug,
+      practicalInformation: formData.get("practicalInfo"),
       icon: "careDaily.svg",
       description: formData.get("description"),
+      isVisible: true,
+      displayOrder: 6,
     };
 
     try {

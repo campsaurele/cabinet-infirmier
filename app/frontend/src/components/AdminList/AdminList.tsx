@@ -25,7 +25,7 @@ export default function AdminList({
           <div className={styles.buttonBlock}>
             <Button
               theme="admin"
-              to={`${editBasePath}/${item.id}/edit`}
+              to={`${editBasePath}/edit/${item.id}`}
               ariaLabel={`Modifier ${item.title}`}
             >
               Modifier
