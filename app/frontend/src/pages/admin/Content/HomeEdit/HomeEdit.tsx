@@ -1,4 +1,7 @@
 import { useData } from "../../../../hooks/useData";
+import type { SubmitEvent } from "react";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 import styles from "./HomeEdit.module.scss";
 import FormField from "../../../../components/FormField/FormField";
 import Button from "../../../../components/Button/Button";
@@ -15,8 +18,47 @@ type HomeData = {
 
 export default function HomeEdit() {
   const { data, isLoading, error } = useData<HomeData[]>("homes");
-
   const home = data?.[0];
+  const navigate = useNavigate();
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!home) {
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+
+    const updatedHome = {
+      title: formData.get("title"),
+      subtitle: formData.get("subtitle"),
+      careTitle: formData.get("careTitle"),
+      careSubtitle: formData.get("careSubtitle"),
+      teamTitle: formData.get("teamTitle"),
+      teamSubtitle: formData.get("teamSubtitle"),
+    };
+
+    try {
+      const response = await fetch(`/api/homes/${home?.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/merge-patch+json",
+        },
+        body: JSON.stringify(updatedHome),
+      });
+
+      if (response.ok) {
+        navigate("/admin/content");
+        toast.success("Le contenu de l'accueil a été modifié.");
+      } else if (response.status === 401 || response.status === 403) {
+        toast.error("Vous n'avez pas l'autorisation de modifier ce contenu.");
+      } else {
+        toast.error("Impossible de modifier le contenu de l'accueil.");
+      }
+    } catch {
+      toast.error("Impossible de contacter le serveur.");
+    }
+  }
 
   if (isLoading) {
     return <p role="status">Chargement du contenu…</p>;
@@ -33,7 +75,7 @@ export default function HomeEdit() {
   return (
     <section>
       <h1>Éditer l'accueil</h1>
-      <form className={styles.homeForm} action="">
+      <form className={styles.homeForm} onSubmit={handleSubmit}>
         <div>
           <h2>Introduction</h2>
           <FormField
@@ -86,7 +128,9 @@ export default function HomeEdit() {
           ></FormField>
         </div>
         <div className={styles.patchBtn}>
-          <Button theme="admin">Modifier l'accueil</Button>
+          <Button type="submit" theme="admin">
+            Modifier l'accueil
+          </Button>
         </div>
       </form>
     </section>
