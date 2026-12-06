@@ -39,7 +39,7 @@ use ApiPlatform\Metadata\Delete;
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(length: 190, unique: true)]
+    #[ORM\Column(length: 190)]
     private ?string $slug = null;
 
     #[ORM\Column(length: 255)]
