@@ -25,6 +25,10 @@ import ContentList from "./pages/admin/Content/ContentList/ContentList";
 
 // Admin Form
 import HomeEdit from "./pages/admin/Content/HomeEdit/HomeEdit";
+import InfoEdit from "./pages/admin/Content/InfoEdit/InfoEdit";
+import TeamNew from "./pages/admin/Content/ContentNew/TeamNew";
+import CareNew from "./pages/admin/Content/ContentNew/CareNew";
+import FaqNew from "./pages/admin/Content/ContentNew/FaqNew";
 // Admin conditionning page
 import RequireAdmin from "./components/RequireAdmin/RequireAdmin";
 
@@ -60,7 +64,33 @@ function App() {
           />
         }
       />
+      <Route
+        path="/admin/content/team"
+        element={
+          <ContentList
+            title="Équipe"
+            resource="teams"
+            basePath="/admin/content/team"
+            addLabel="Ajouter un membre"
+          />
+        }
+      />
+      <Route
+        path="/admin/content/faq"
+        element={
+          <ContentList
+            title="FAQ"
+            resource="faqs"
+            basePath="/admin/content/faq"
+            addLabel="Ajouter un question"
+          />
+        }
+      />
+      <Route path="/admin/content/team/new" element={<TeamNew />} />
+      <Route path="/admin/content/care/new" element={<CareNew />} />
+      <Route path="/admin/content/faq/new" element={<FaqNew />} />
       <Route path="/admin/content/home" element={<HomeEdit />} />
+      <Route path="/admin/content/contact" element={<InfoEdit />} />
       <Route path="/admin/activity" element={<Activity />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>
