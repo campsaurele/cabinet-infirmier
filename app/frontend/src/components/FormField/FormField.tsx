@@ -1,6 +1,13 @@
 import styles from "./FormField.module.scss";
 
-type FormFieldType = "text" | "email" | "password" | "file";
+type FormFieldType =
+  | "text"
+  | "email"
+  | "password"
+  | "file"
+  | "textarea"
+  | "hidden"
+  | "radio";
 
 interface FormFieldProps {
   id: string;
