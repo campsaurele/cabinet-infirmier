@@ -1,0 +1,37 @@
+.photoField {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.photoOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.photoOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  img {
+    width: 6rem;
+    height: 6rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+
+.newForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btnAdd {
+  align-self: self-end;
+}
