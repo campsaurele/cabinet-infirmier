@@ -130,6 +130,50 @@ function CareRoundPage({ id }: { id: string | undefined }) {
     }
   }
 
+  function renderFixedControl(visit: Visit) {
+    return (
+      <input
+        type="checkbox"
+        aria-label={`Fixer la position du passage ${visit.position}`}
+        checked={visit.positionMode === "fixed"}
+        disabled={isSavingMode}
+        onChange={(event) => void updatePositionMode(
+          visit.id,
+          event.target.checked ? "fixed" : "flexible",
+        )}
+      />
+    );
+  }
+
+  function renderVisitActions(visit: Visit, index: number, lastIndex: number) {
+    return (
+      <div className={`${tableStyles.buttonBlock} ${styles.moveActions}`}>
+        <Button
+          theme="admin"
+          icon={arrowIcon}
+          disabled={isChangingOrder || isAddingVisit || index === 0}
+          ariaLabel={`Monter le passage ${visit.position}`}
+          onClick={() => void moveVisit(visit, "up")}
+        />
+        <Button
+          theme="admin"
+          icon={arrowIcon}
+          disabled={isChangingOrder || isAddingVisit || index === lastIndex}
+          ariaLabel={`Descendre le passage ${visit.position}`}
+          onClick={() => void moveVisit(visit, "down")}
+        />
+        <Button
+          theme="danger"
+          disabled={isChangingOrder || isAddingVisit}
+          ariaLabel={`Retirer le passage ${visit.position}`}
+          onClick={() => void removeVisit(visit)}
+        >
+          Retirer
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <section className={styles.detail}>
       <h1>Tournée</h1>
@@ -148,14 +192,35 @@ function CareRoundPage({ id }: { id: string | undefined }) {
             <p>Aucun passage prévu.</p>
           ) : (
             <div className={styles.visits} role="region" aria-labelledby="care-round-visits" tabIndex={0}>
-              <table className={tableStyles.adminTable}>
+              <ol className={styles.visitCards} role="list">
+                {round.visits.map((visit, index) => (
+                  <li key={visit.id} className={styles.visitCard}>
+                    <h3>N° {visit.position} · {visit.patient.firstName} {visit.patient.lastName}</h3>
+                    <dl>
+                      <dt>Adresse d’intervention</dt>
+                      <dd>{addressLabel(visit.address)}</dd>
+                      <dt>Soins prévus</dt>
+                      <dd><VisitCares visit={visit} /></dd>
+                      <dt>Durée sur place</dt>
+                      <dd>{visitDuration(visit)}</dd>
+                    </dl>
+                    <label className={styles.fixedLabel}>
+                      {renderFixedControl(visit)}
+                      Fixe
+                    </label>
+                    {renderVisitActions(visit, index, round.visits.length - 1)}
+                  </li>
+                ))}
+              </ol>
+              <table className={`${tableStyles.adminTable} ${styles.visitTable}`}>
                 <thead>
                   <tr>
-                    <th scope="col">Ordre</th>
+                    <th scope="col" aria-label="Numéro d’ordre">N°</th>
                     <th scope="col">Nom</th>
                     <th scope="col">Prénom</th>
                     <th scope="col" className={styles.addressColumn}>Adresse d’intervention</th>
                     <th scope="col">Soins prévus</th>
+                    <th scope="col">Durée sur place</th>
                     <th scope="col" className={styles.fixedColumn}>Fixe</th>
                     <th scope="col">Actions</th>
                   </tr>
@@ -168,51 +233,16 @@ function CareRoundPage({ id }: { id: string | undefined }) {
                       <td>{visit.patient.firstName}</td>
                       <td className={styles.addressColumn}>{addressLabel(visit.address)}</td>
                       <td>
-                        {visit.cares.length === 0 ? "—" : (
-                          <ul role="list">
-                            {visit.cares.map((care) => (
-                              <li key={care.careId}>{care.name} · {care.plannedDurationMinutes} min</li>
-                            ))}
-                          </ul>
-                        )}
-                      </td>
-                      <td className={styles.fixedColumn}>
-                        <input
-                          type="checkbox"
-                          aria-label={`Fixer la position du passage ${visit.position}`}
-                          checked={visit.positionMode === "fixed"}
-                          disabled={isSavingMode}
-                          onChange={(event) => void updatePositionMode(
-                            visit.id,
-                            event.target.checked ? "fixed" : "flexible",
-                          )}
-                        />
+                        <VisitCares visit={visit} />
                       </td>
                       <td>
-                        <div className={`${tableStyles.buttonBlock} ${styles.moveActions}`}>
-                          <Button
-                            theme="admin"
-                            icon={arrowIcon}
-                            disabled={isChangingOrder || isAddingVisit || index === 0}
-                            ariaLabel={`Monter le passage ${visit.position}`}
-                            onClick={() => void moveVisit(visit, "up")}
-                          />
-                          <Button
-                            theme="admin"
-                            icon={arrowIcon}
-                            disabled={isChangingOrder || isAddingVisit || index === round.visits.length - 1}
-                            ariaLabel={`Descendre le passage ${visit.position}`}
-                            onClick={() => void moveVisit(visit, "down")}
-                          />
-                          <Button
-                            theme="danger"
-                            disabled={isChangingOrder || isAddingVisit}
-                            ariaLabel={`Retirer le passage ${visit.position}`}
-                            onClick={() => void removeVisit(visit)}
-                          >
-                            Retirer
-                          </Button>
-                        </div>
+                        {visitDuration(visit)}
+                      </td>
+                      <td className={styles.fixedColumn}>
+                        {renderFixedControl(visit)}
+                      </td>
+                      <td>
+                        {renderVisitActions(visit, index, round.visits.length - 1)}
                       </td>
                     </tr>
                   ))}
@@ -237,6 +267,25 @@ function CareRoundPage({ id }: { id: string | undefined }) {
       )}
     </section>
   );
+}
+
+function VisitCares({ visit }: { visit: Visit }) {
+  if (visit.cares.length === 0) return "Non renseigné";
+
+  return (
+    <ul role="list">
+      {visit.cares.map((care) => (
+        <li key={care.careId}>{care.name} · {care.plannedDurationMinutes} min</li>
+      ))}
+    </ul>
+  );
+}
+
+function visitDuration(visit: Visit) {
+  if (visit.cares.length === 0) return "Non renseigné";
+
+  const minutes = visit.cares.reduce((total, care) => total + care.plannedDurationMinutes, 0);
+  return `${minutes} min`;
 }
 
 function VisitForm({

@@ -7,7 +7,11 @@ import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { AuthContext } from "../../contexts/AuthContext";
 
-export default function Sidebar() {
+interface SidebarProps {
+  onNavigate?: () => void;
+}
+
+export default function Sidebar({ onNavigate }: SidebarProps) {
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -37,12 +41,12 @@ export default function Sidebar() {
               key={item.href}
               className={item.children ? styles.hasChildren : undefined}
             >
-              <Link to={item.href}>{item.name}</Link>
+              <Link to={item.href} onClick={onNavigate}>{item.name}</Link>
               {item.children && (
                 <ul className={styles.childrenList}>
                   {item.children.map((child) => (
                     <li key={child.href}>
-                      <Link to={child.href}>{child.name}</Link>
+                      <Link to={child.href} onClick={onNavigate}>{child.name}</Link>
                     </li>
                   ))}
                 </ul>

@@ -1,4 +1,5 @@
 @use "../../../../styles/abstracts/variables" as v;
+@use "../../../../styles/abstracts/mixins" as m;
 
 .detail,
 .carePanel,
@@ -46,13 +47,63 @@
   }
 }
 
+.visitCards,
+.visitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.visitCard {
+  padding: 1rem;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+  background-color: v.$color-white;
+  overflow-wrap: anywhere;
+
+  h3,
+  dt {
+    color: v.$admin-primary;
+  }
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd + dt {
+    margin-block-start: 0.5rem;
+  }
+
+  .moveActions {
+    justify-content: flex-start;
+  }
+}
+
+.fixedLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+}
+
+.fixedLabel input,
+.fixedColumn input {
+  accent-color: v.$admin-primary;
+}
+
 .visits {
   width: 100%;
-  max-height: min(20rem, 35dvh);
+  max-height: min(32rem, 55dvh);
   overflow: auto;
   isolation: isolate;
 
-  table {
+  .visitTable {
+    display: none;
     border-collapse: separate;
     border-spacing: 0;
   }
@@ -72,12 +123,24 @@
     text-align: end;
   }
 
-  .fixedColumn {
-    text-align: center;
-
-    input {
-      accent-color: v.$admin-primary;
-    }
+  thead th.fixedColumn {
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
+  .fixedColumn {
+    text-align: center;
+  }
+
+  @include m.respond-to(desktop) {
+    max-height: min(20rem, 35dvh);
+
+    .visitCards {
+      display: none;
+    }
+
+    .visitTable {
+      display: table;
+    }
+  }
 }

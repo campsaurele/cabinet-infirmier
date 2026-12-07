@@ -40,7 +40,7 @@ export default function CareRoundList() {
           <thead>
             <tr>
               <th scope="col">Date</th>
-              <th scope="col">Premier passage</th>
+              <th scope="col">Heure début</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>

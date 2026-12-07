@@ -23,7 +23,7 @@ export default function OffcanvaAdmin({ isOpen, onClose }: OffcanvasProps) {
         />
       </div>
       <div className={styles.sidebar}>
-        <Sidebar></Sidebar>
+        <Sidebar onNavigate={onClose} />
       </div>
     </div>
   );
