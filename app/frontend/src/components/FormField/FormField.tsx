@@ -2,6 +2,9 @@ import styles from "./FormField.module.scss";
 
 type FormFieldType =
   | "text"
+  | "number"
+  | "date"
+  | "time"
   | "email"
   | "password"
   | "file"
@@ -18,6 +21,8 @@ interface FormFieldProps {
   autoComplete?: string;
   required?: boolean;
   defaultValue?: string;
+  min?: number;
+  max?: number;
 }
 
 export default function FormField({
@@ -29,6 +34,8 @@ export default function FormField({
   autoComplete,
   required = false,
   defaultValue,
+  min,
+  max,
 }: FormFieldProps) {
   return (
     <div className={styles.block}>
@@ -42,6 +49,8 @@ export default function FormField({
         required={required}
         className={styles.input}
         defaultValue={defaultValue}
+        min={min}
+        max={max}
       />
     </div>
   );

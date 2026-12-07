@@ -1,0 +1,83 @@
+@use "../../../../styles/abstracts/variables" as v;
+
+.detail,
+.carePanel,
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.field {
+  width: 100%;
+
+  select {
+    max-width: 100%;
+  }
+}
+
+.detail > form,
+.carePanel,
+.carePanel form {
+  width: 100%;
+}
+
+.detail h2 {
+  color: v.$admin-primary;
+}
+
+.moveActions {
+  img {
+    filter: brightness(0) invert(1);
+  }
+
+  button:first-child img {
+    transform: rotate(-90deg);
+  }
+
+  button:nth-child(2) img {
+    transform: rotate(90deg);
+  }
+
+  button:disabled:has(img) {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.visits {
+  width: 100%;
+  max-height: min(20rem, 35dvh);
+  overflow: auto;
+  isolation: isolate;
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: v.$color-bg;
+    color: v.$admin-primary;
+    text-align: start;
+    white-space: normal;
+  }
+
+  thead th:last-child,
+  .addressColumn {
+    text-align: end;
+  }
+
+  .fixedColumn {
+    text-align: center;
+
+    input {
+      accent-color: v.$admin-primary;
+    }
+  }
+
+}

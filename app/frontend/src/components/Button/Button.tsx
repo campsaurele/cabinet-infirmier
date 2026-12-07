@@ -16,6 +16,7 @@ interface ButtonProps {
   type?: ButtonType;
   onClick?: () => void;
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
 export default function Button({
@@ -28,6 +29,7 @@ export default function Button({
   type = "button",
   onClick,
   ariaLabel,
+  disabled = false,
 }: ButtonProps) {
   const className = `
     ${styles.button}
@@ -65,6 +67,7 @@ export default function Button({
   return (
     <button
       type={type}
+      disabled={disabled}
       className={className}
       aria-label={ariaLabel}
       onClick={onClick}

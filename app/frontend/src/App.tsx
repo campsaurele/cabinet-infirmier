@@ -19,6 +19,14 @@ import Login from "./pages/admin/Login/Login";
 import HomeAdmin from "./pages/admin/Home/Home";
 import Dashboard from "./pages/admin/Dashboard/Dashboard";
 import Activity from "./pages/admin/Activity/Activity";
+import CareCatalog from "./pages/admin/Activity/CareCatalog/CareCatalog";
+import CareRoundList from "./pages/admin/Activity/CareRound/CareRoundList";
+import CareRoundDetail from "./pages/admin/Activity/CareRound/CareRoundDetail";
+import CareRoundNew from "./pages/admin/Activity/CareRound/CareRoundNew";
+import { careRoundPath } from "./pages/admin/Activity/CareRound/careRoundApi";
+import PatientEdit from "./pages/admin/Activity/Patient/PatientEdit";
+import PatientList from "./pages/admin/Activity/Patient/PatientList";
+import PatientNew from "./pages/admin/Activity/Patient/PatientNew";
 import Content from "./pages/admin/Content/Content";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import ContentList from "./pages/admin/Content/ContentList/ContentList";
@@ -105,6 +113,13 @@ function App() {
         element={<ContentEdit variant="faq" />}
       />
       <Route path="/admin/activity" element={<Activity />} />
+      <Route path="/admin/activity/care" element={<CareCatalog />} />
+      <Route path={careRoundPath} element={<CareRoundList />} />
+      <Route path={`${careRoundPath}/new`} element={<CareRoundNew />} />
+      <Route path={`${careRoundPath}/:id`} element={<CareRoundDetail />} />
+      <Route path="/admin/activity/patient" element={<PatientList />} />
+      <Route path="/admin/activity/patient/new" element={<PatientNew />} />
+      <Route path="/admin/activity/patient/edit/:id" element={<PatientEdit />} />
       <Route path="*" element={<h1>Page en cours de construction</h1>} />
     </Routes>
   );

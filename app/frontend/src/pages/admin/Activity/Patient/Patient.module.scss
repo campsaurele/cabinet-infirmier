@@ -1,0 +1,24 @@
+.patientPage,
+.patientList,
+.addressChoice {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.patientList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.addressRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.addressChoice select {
+  max-width: 100%;
+}

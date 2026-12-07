@@ -81,5 +81,11 @@
     border: none;
     background-color: v.$danger;
     color: v.$color-bg;
+
+    &:disabled {
+      background-color: v.$danger-muted;
+      color: v.$danger-text-muted;
+      cursor: default;
+    }
   }
 }

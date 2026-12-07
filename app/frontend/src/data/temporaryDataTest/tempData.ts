@@ -18,6 +18,7 @@ export const contentChildren = [
 export const activityChildren = [
   { name: "Patients", href: "/admin/activity/patient" },
   { name: "Tournées", href: "/admin/activity/visit" },
+  { name: "Catalogue de soins", href: "/admin/activity/care" },
 ];
 
 export const navAdmin = [
