@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import styles from "./Legal.module.scss";
 
 interface LegalProps {
@@ -9,9 +10,9 @@ export default function Legal({ variant = "full" }: LegalProps) {
     <div
       className={`${styles.legal} ${variant === "compact" ? styles.compact : ""}`}
     >
-      <a href="/admin/login" className={styles.pro}>
+      <Link to="/admin" className={styles.pro}>
         Espace professionnel
-      </a>
+      </Link>
       <div className={styles.row}>
         <a href="/legal">Mentions légales et données personnelles</a>
       </div>
