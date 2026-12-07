@@ -4,7 +4,12 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import AdminList from "../../../../components/AdminList/AdminList";
 import Button from "../../../../components/Button/Button";
-import type { PublicResource } from "../../../../functions/getPublicData";
+
+const columnLabels = {
+  care_publics: "Soin",
+  teams: "Nom",
+  faqs: "Question",
+};
 
 type ContentItem = {
   id: number;
@@ -15,7 +20,7 @@ type ContentItem = {
 
 type ContentListProps = {
   title: string;
-  resource: PublicResource;
+  resource: keyof typeof columnLabels;
   basePath: string;
   addLabel: string;
 };
@@ -80,9 +85,10 @@ export default function ContentList({
       {isLoading && <p role="status">Chargement…</p>}
       {error && <p role="alert">{error}</p>}
 
-      {!isLoading && !error && (
+      {!error && (
         <AdminList
           list={list}
+          columnLabel={columnLabels[resource]}
           editBasePath={basePath}
           onDelete={confirmDelete}
         />
