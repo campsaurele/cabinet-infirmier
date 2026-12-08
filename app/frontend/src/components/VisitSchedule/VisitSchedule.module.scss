@@ -1,0 +1,77 @@
+@use "../../styles/abstracts/variables" as v;
+@use "../../styles/abstracts/mixins" as m;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 60px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background-color: v.$admin-secondary;
+  @include m.typography(small);
+
+  p {
+    margin: 0;
+  }
+}
+
+.number {
+  color: v.$admin-primary;
+  font-weight: 700;
+}
+
+.details {
+  flex: 1;
+  min-width: min(100%, 10rem);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: v.$admin-primary;
+  font-weight: 600;
+}
+
+.arrival {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  text-align: end;
+
+  time {
+    color: v.$admin-primary;
+    font-weight: 700;
+  }
+}
+
+.durations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  dt::after {
+    content: " :";
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}

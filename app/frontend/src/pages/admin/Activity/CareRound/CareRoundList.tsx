@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import Button from "../../../../components/Button/Button";
 import AdminList from "../../../../components/AdminList/AdminList";
 import styles from "../../Content/ContentList/ContentList.module.scss";
-import { careRoundEndpoint, careRoundPath, formatCareRoundDate, type CareRound } from "./careRoundApi";
+import { careRoundEndpoint, careRoundPath, type CareRound } from "./careRoundApi";
 
 export default function CareRoundList() {
   const [rounds, setRounds] = useState<CareRound[]>();
@@ -31,8 +31,7 @@ export default function CareRoundList() {
   async function deleteRound(round: CareRound) {
     if (deletingId !== null) return;
 
-    const date = formatCareRoundDate(round.date);
-    if (!window.confirm(`Supprimer la tournée du ${date} à ${round.firstVisitTime} et tous ses passages ?`)) return;
+    if (!window.confirm(`Supprimer « ${round.name} » à ${round.firstVisitTime} et tous ses passages ?`)) return;
 
     setDeletingId(round.id);
     try {
@@ -64,7 +63,7 @@ export default function CareRoundList() {
         <AdminList
           list={rounds}
           columns={[
-            { label: "Date", render: (round) => <time dateTime={round.date}>{formatCareRoundDate(round.date)}</time> },
+            { label: "Nom", render: (round) => round.name },
             { label: "Heure début", render: (round) => <time dateTime={round.firstVisitTime}>{round.firstVisitTime}</time> },
           ]}
           renderActions={(round) => (
@@ -72,14 +71,14 @@ export default function CareRoundList() {
               <Button
                 theme="admin"
                 to={`${careRoundPath}/${round.id}`}
-                ariaLabel={`Ouvrir la tournée du ${formatCareRoundDate(round.date)} à ${round.firstVisitTime}`}
+                ariaLabel={`Ouvrir ${round.name} à ${round.firstVisitTime}`}
               >
                 Ouvrir
               </Button>
               <Button
                 theme="danger"
                 disabled={deletingId !== null}
-                ariaLabel={`Supprimer la tournée du ${formatCareRoundDate(round.date)} à ${round.firstVisitTime}`}
+                ariaLabel={`Supprimer ${round.name} à ${round.firstVisitTime}`}
                 onClick={() => void deleteRound(round)}
               >
                 {deletingId === round.id ? "Suppression…" : "Supprimer"}

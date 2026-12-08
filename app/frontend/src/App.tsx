@@ -22,6 +22,7 @@ import Activity from "./pages/admin/Activity/Activity";
 import CareCatalog from "./pages/admin/Activity/CareCatalog/CareCatalog";
 import CareRoundList from "./pages/admin/Activity/CareRound/CareRoundList";
 import CareRoundDetail from "./pages/admin/Activity/CareRound/CareRoundDetail";
+import CareRoundMap from "./pages/admin/Activity/CareRound/CareRoundMap";
 import CareRoundNew from "./pages/admin/Activity/CareRound/CareRoundNew";
 import { careRoundPath } from "./pages/admin/Activity/CareRound/careRoundApi";
 import PatientEdit from "./pages/admin/Activity/Patient/PatientEdit";
@@ -117,6 +118,7 @@ function App() {
       <Route path={careRoundPath} element={<CareRoundList />} />
       <Route path={`${careRoundPath}/new`} element={<CareRoundNew />} />
       <Route path={`${careRoundPath}/:id`} element={<CareRoundDetail />} />
+      <Route path={`${careRoundPath}/:id/map`} element={<CareRoundMap />} />
       <Route path="/admin/activity/patient" element={<PatientList />} />
       <Route path="/admin/activity/patient/new" element={<PatientNew />} />
       <Route path="/admin/activity/patient/edit/:id" element={<PatientEdit />} />

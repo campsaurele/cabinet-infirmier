@@ -1,6 +1,14 @@
 @use "../../../../styles/abstracts/variables" as v;
 @use "../../../../styles/abstracts/mixins" as m;
 
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
 .detail,
 .carePanel,
 .field {

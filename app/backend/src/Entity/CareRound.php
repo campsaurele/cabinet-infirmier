@@ -16,8 +16,8 @@ class CareRound
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    private ?\DateTimeImmutable $date = null;
+    #[ORM\Column(type: Types::TEXT, length: 65535)]
+    private ?string $name = null;
 
     #[ORM\Column(type: Types::TIME_IMMUTABLE)]
     private ?\DateTimeImmutable $firstVisitTime = null;
@@ -38,14 +38,14 @@ class CareRound
         return $this->id;
     }
 
-    public function getDate(): ?\DateTimeImmutable
+    public function getName(): ?string
     {
-        return $this->date;
+        return $this->name;
     }
 
-    public function setDate(\DateTimeImmutable $date): static
+    public function setName(string $name): static
     {
-        $this->date = $date;
+        $this->name = $name;
 
         return $this;
     }

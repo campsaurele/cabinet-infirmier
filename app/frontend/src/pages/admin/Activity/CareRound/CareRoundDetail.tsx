@@ -11,7 +11,7 @@ import usePatientData from "../Patient/usePatientData";
 import VisitCareForm from "./VisitCareForm";
 import {
   careRoundEndpoint,
-  formatCareRoundDate,
+  careRoundPath,
   type CareRoundDetails,
   type PlannedCare,
   type Visit,
@@ -176,14 +176,20 @@ function CareRoundPage({ id }: { id: string | undefined }) {
 
   return (
     <section className={styles.detail}>
-      <h1>Tournée</h1>
+      <div className={styles.heading}>
+        <h1>Tournée</h1>
+        {round && (
+          <Button theme="admin" to={`${careRoundPath}/${round.id}/map`}>
+            Visualiser
+          </Button>
+        )}
+      </div>
       {error && <p role="alert">Impossible de charger cette tournée.</p>}
       {!error && !round && <p role="status">Chargement de la tournée…</p>}
       {round && (
         <>
           <p>
-            {"Du "}
-            <time dateTime={round.date}>{formatCareRoundDate(round.date)}</time>
+            {round.name}
             {", début à "}
             <time dateTime={round.firstVisitTime}>{round.firstVisitTime}</time>
           </p>

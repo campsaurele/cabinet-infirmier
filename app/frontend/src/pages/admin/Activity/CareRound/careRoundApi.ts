@@ -1,11 +1,12 @@
 import type { Address, Patient } from "../Patient/patientApi";
+import type { FeatureCollection, LineString } from "geojson";
 
 export const careRoundPath = "/admin/activity/visit";
 export const careRoundEndpoint = "/api/admin/care-rounds";
 
 export type CareRound = {
   id: number;
-  date: string;
+  name: string;
   firstVisitTime: string;
 };
 
@@ -32,8 +33,23 @@ export type Visit = {
 
 export type CareRoundDetails = CareRound & { visits: Visit[] };
 
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeZone: "UTC" });
+export type MapVisit = Visit & {
+  address: Address & { latitude: number; longitude: number };
+};
 
-export function formatCareRoundDate(date: string) {
-  return dateFormat.format(new Date(date));
-}
+export type CareRoundRoute = {
+  name: string;
+  firstVisitTime: string;
+  route: FeatureCollection<LineString, { segments?: { duration: number | null }[] }>;
+  visits: MapVisit[];
+};
+
+export type OptimizationProposal = {
+  token: string;
+  before: CareRoundRoute;
+  after: CareRoundRoute;
+  originalTravelSeconds: number;
+  optimizedTravelSeconds: number;
+  improved: boolean;
+};
+

@@ -1,0 +1,98 @@
+@use "../../../../styles/abstracts/variables" as v;
+@use "../../../../styles/abstracts/mixins" as m;
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.comparison {
+  display: grid;
+  gap: 1.5rem;
+
+  @include m.respond-to(desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stopList {
+  padding-left: 1.5rem;
+  list-style: decimal;
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.map {
+  width: 100%;
+  height: clamp(20rem, 65dvh, 45rem);
+  isolation: isolate;
+}
+
+.route {
+  stroke: v.$admin-primary;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  border: 2px solid v.$color-white;
+  border-radius: 50% 50% 50% 0;
+  background: v.$admin-primary;
+  color: v.$color-white;
+  transform-origin: center;
+  box-shadow: 0 2px 6px #0004;
+
+  &:focus-visible {
+    outline: 3px solid v.$admin-primary;
+    outline-offset: 3px;
+  }
+}
+
+.pinLabel {
+  padding: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.popup {
+  section + section {
+    border-top: 1px solid v.$color-border;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+    color: v.$admin-primary;
+  }
+
+  ul {
+    padding-left: 1rem;
+    list-style: disc;
+  }
+}
+
+.mapBackBtn {
+  margin-left: auto;
+  justify-content: end;
+}

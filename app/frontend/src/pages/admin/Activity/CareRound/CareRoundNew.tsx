@@ -22,7 +22,7 @@ export default function CareRoundNew() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          date: formData.get("date"),
+          name: formData.get("name"),
           firstVisitTime: formData.get("firstVisitTime"),
         }),
       });
@@ -31,7 +31,7 @@ export default function CareRoundNew() {
         if (response.status === 401 || response.status === 403) {
           toast.error("Vous n’avez pas l’autorisation d’ajouter une tournée.");
         } else if (response.status === 422) {
-          toast.error("Renseignez une date et une heure valides.");
+          toast.error("Renseignez un nom de 1 à 255 caractères et une heure valide.");
         } else {
           toast.error("Impossible d’ajouter la tournée.");
         }
@@ -51,7 +51,7 @@ export default function CareRoundNew() {
     <section>
       <h1>Ajouter une tournée</h1>
       <form className={styles.form} onSubmit={handleSubmit}>
-        <FormField id="care-round-date" name="date" label="Date" type="date" required />
+        <FormField id="care-round-name" name="name" label="Nom de la tournée" placeholder="Tournée du matin" required />
         <FormField
           id="care-round-first-visit-time"
           name="firstVisitTime"

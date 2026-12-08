@@ -9,6 +9,8 @@ use App\Entity\Visit;
 use App\Entity\VisitCare;
 use App\Repository\CareRoundRepository;
 use App\Repository\VisitRepository;
+use App\Service\OpenRouteService;
+use App\Service\CareRoundOptimizer;
 use DateTimeImmutable;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,6 +21,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
 #[Route('/api/admin/care-rounds')]
 #[IsGranted('ROLE_ADMIN')]
@@ -27,11 +30,11 @@ final class CareRoundController extends AbstractController
     #[Route('', methods: ['GET'])]
     public function list(CareRoundRepository $rounds): JsonResponse
     {
-        $items = $rounds->findBy([], ['date' => 'ASC', 'firstVisitTime' => 'ASC', 'id' => 'ASC']);
+        $items = $rounds->findBy([], ['name' => 'ASC', 'firstVisitTime' => 'ASC', 'id' => 'ASC']);
 
         return $this->json(array_map(static fn (CareRound $round) => [
             'id' => $round->getId(),
-            'date' => $round->getDate()->format('Y-m-d'),
+            'name' => $round->getName(),
             'firstVisitTime' => $round->getFirstVisitTime()->format('H:i'),
         ], $items));
     }
@@ -44,17 +47,17 @@ final class CareRoundController extends AbstractController
             return $data;
         }
 
-        $date = $this->parseDateTime($data['date'] ?? null, 'Y-m-d');
+        $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
         $time = $this->parseDateTime($data['firstVisitTime'] ?? null, 'H:i');
 
-        if ($date === null || (int) $date->format('Y') < 1000 || $time === null) {
+        if ($name === '' || mb_strlen($name) > 255 || $time === null) {
             return $this->json(
-                ['message' => 'Renseignez une date et une heure de premier passage valides.'],
+                ['message' => 'Renseignez un nom de 1 à 255 caractères et une heure de premier passage valide.'],
                 Response::HTTP_UNPROCESSABLE_ENTITY
             );
         }
 
-        $round = (new CareRound())->setDate($date)->setFirstVisitTime($time);
+        $round = (new CareRound())->setName($name)->setFirstVisitTime($time);
         $entityManager->persist($round);
         $entityManager->flush();
 
@@ -71,7 +74,7 @@ final class CareRoundController extends AbstractController
 
         return $this->json([
             'id' => $round->getId(),
-            'date' => $round->getDate()->format('Y-m-d'),
+            'name' => $round->getName(),
             'firstVisitTime' => $round->getFirstVisitTime()->format('H:i'),
             'visits' => array_map($this->visitData(...), $visits->findWithCares($round)),
         ]);
@@ -272,6 +275,207 @@ final class CareRoundController extends AbstractController
 
             return $this->json($positions);
         });
+    }
+
+    #[Route('/{id}/route', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function route(
+        int $id,
+        CareRoundRepository $rounds,
+        VisitRepository $visits,
+        OpenRouteService $openRouteService,
+    ): JsonResponse {
+        $round = $rounds->find($id);
+        if ($round === null) {
+            return $this->json(['message' => 'Tournée introuvable.'], Response::HTTP_NOT_FOUND);
+        }
+
+        $ordered = $visits->findWithCares($round);
+        if (count($ordered) < 2) {
+            return $this->json(
+                ['message' => 'Au moins deux passages sont nécessaires pour afficher un itinéraire.'],
+                Response::HTTP_UNPROCESSABLE_ENTITY
+            );
+        }
+
+        $coordinates = [];
+        $missingCoordinates = [];
+        foreach ($ordered as $visit) {
+            $address = $visit->getAddress();
+            if ($address->getLatitude() === null || $address->getLongitude() === null) {
+                $missingCoordinates[] = [
+                    'visitId' => $visit->getId(),
+                    'position' => $visit->getPosition(),
+                    'addressId' => $address->getId(),
+                ];
+                continue;
+            }
+
+            $coordinates[] = [$address->getLongitude(), $address->getLatitude()];
+        }
+
+        if ($missingCoordinates !== []) {
+            return $this->json([
+                'message' => 'Certaines adresses ne possèdent pas de coordonnées GPS.',
+                'visits' => $missingCoordinates,
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        try {
+            $route = $openRouteService->getDirections($coordinates);
+        } catch (ExceptionInterface $exception) {
+            return $this->json(
+                ['message' => 'Impossible de récupérer l\'itinéraire. Veuillez réessayer plus tard.'],
+                Response::HTTP_BAD_GATEWAY
+            );
+        }
+
+        return $this->json([
+            'route' => $route,
+            'name' => $round->getName(),
+            'firstVisitTime' => $round->getFirstVisitTime()->format('H:i'),
+            'visits' => array_map(function (Visit $visit): array {
+                $data = $this->visitData($visit);
+                $data['address']['latitude'] = $visit->getAddress()->getLatitude();
+                $data['address']['longitude'] = $visit->getAddress()->getLongitude();
+
+                return $data;
+            }, $ordered),
+        ]);
+    }
+
+    #[Route('/{id}/optimization', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function proposeOptimization(
+        int $id,
+        Request $request,
+        CareRoundRepository $rounds,
+        VisitRepository $visits,
+        CareRoundOptimizer $optimizer,
+        OpenRouteService $openRouteService,
+    ): JsonResponse {
+        $round = $rounds->find($id);
+        if ($round === null) {
+            return $this->json(['message' => 'Tournée introuvable.'], Response::HTTP_NOT_FOUND);
+        }
+        $ordered = $visits->findWithCares($round);
+        if (count($ordered) < 2) {
+            return $this->json(['message' => 'Au moins deux passages sont nécessaires.'], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $snapshot = $this->roundSnapshot($round, $ordered);
+        try {
+            $result = $optimizer->optimize($ordered);
+            $before = $this->mapData($round, $ordered, $openRouteService);
+            $improved = $result['optimizedTravelSeconds'] < $result['originalTravelSeconds'];
+            $after = $improved ? $this->mapData($round, $result['visits'], $openRouteService) : $before;
+        } catch (\InvalidArgumentException $exception) {
+            return $this->json(['message' => $exception->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+        } catch (ExceptionInterface $exception) {
+            return $this->json(['message' => 'Impossible de contacter le service de parcours. Réessayez plus tard.'], Response::HTTP_BAD_GATEWAY);
+        } catch (\RuntimeException $exception) {
+            return $this->json(['message' => $exception->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        // La proposition reste côté serveur jusqu'à sa validation explicite.
+        $token = bin2hex(random_bytes(24));
+        $request->getSession()->set('round_optimization_'.$id, [
+            'token' => $token,
+            'snapshot' => $snapshot,
+            'visitIds' => array_map(static fn (Visit $visit): int => $visit->getId(), $result['visits']),
+            'improved' => $improved,
+        ]);
+
+        return $this->json([
+            'token' => $token,
+            'before' => $before,
+            'after' => $after,
+            'originalTravelSeconds' => $result['originalTravelSeconds'],
+            'optimizedTravelSeconds' => $result['optimizedTravelSeconds'],
+            'improved' => $improved,
+        ]);
+    }
+
+    #[Route('/{id}/optimization', requirements: ['id' => '\d+'], methods: ['PATCH'])]
+    public function applyOptimization(int $id, Request $request, EntityManagerInterface $entityManager, VisitRepository $visits): JsonResponse
+    {
+        $data = $this->readJson($request);
+        if ($data instanceof JsonResponse) {
+            return $data;
+        }
+        $proposal = $request->getSession()->get('round_optimization_'.$id);
+        if (!is_array($proposal) || !is_string($data['token'] ?? null)
+            || !hash_equals($proposal['token'], $data['token']) || !$proposal['improved']) {
+            return $this->json(['message' => 'Proposition indisponible. Relancez l’optimisation.'], Response::HTTP_CONFLICT);
+        }
+
+        $response = $entityManager->wrapInTransaction(function () use ($id, $proposal, $entityManager, $visits): JsonResponse {
+            $round = $entityManager->find(CareRound::class, $id, LockMode::PESSIMISTIC_WRITE);
+            if ($round === null) {
+                return $this->json(['message' => 'Tournée introuvable.'], Response::HTTP_NOT_FOUND);
+            }
+            $ordered = $visits->findWithCares($round);
+            if (!hash_equals($proposal['snapshot'], $this->roundSnapshot($round, $ordered))) {
+                return $this->json(['message' => 'La tournée a changé. Relancez l’optimisation avant de valider.'], Response::HTTP_CONFLICT);
+            }
+
+            $byId = [];
+            $temporaryPosition = max(array_map(static fn (Visit $visit): int => $visit->getPosition(), $ordered)) + 1;
+            foreach ($ordered as $offset => $visit) {
+                $byId[$visit->getId()] = $visit;
+                $visit->setPosition($temporaryPosition + $offset);
+            }
+            // Libérer tous les rangs avant de réécrire l'ordre, pour respecter l'index unique.
+            $entityManager->flush();
+            foreach ($proposal['visitIds'] as $index => $visitId) {
+                $byId[$visitId]->setPosition($index + 1);
+            }
+
+            return $this->json(['message' => 'Nouvel ordre enregistré.']);
+        });
+        if ($response->isSuccessful()) {
+            $request->getSession()->remove('round_optimization_'.$id);
+        }
+
+        return $response;
+    }
+
+    /** @param list<Visit> $visits */
+    private function mapData(CareRound $round, array $visits, OpenRouteService $openRouteService): array
+    {
+        $coordinates = [];
+        $items = [];
+        foreach ($visits as $index => $visit) {
+            $data = $this->visitData($visit);
+            $data['position'] = $index + 1;
+            $data['address']['latitude'] = $visit->getAddress()->getLatitude();
+            $data['address']['longitude'] = $visit->getAddress()->getLongitude();
+            $items[] = $data;
+            $coordinates[] = [$data['address']['longitude'], $data['address']['latitude']];
+        }
+
+        return [
+            'route' => $openRouteService->getDirections($coordinates),
+            'visits' => $items,
+            'name' => $round->getName(),
+            'firstVisitTime' => $round->getFirstVisitTime()->format('H:i'),
+        ];
+    }
+
+    /** @param list<Visit> $visits */
+    private function roundSnapshot(CareRound $round, array $visits): string
+    {
+        $items = [];
+        foreach ($visits as $visit) {
+            $data = $this->visitData($visit);
+            $data['address']['latitude'] = $visit->getAddress()->getLatitude();
+            $data['address']['longitude'] = $visit->getAddress()->getLongitude();
+            $items[] = $data;
+        }
+
+        return hash('sha256', json_encode([
+            $round->getName(),
+            $round->getFirstVisitTime()->format('H:i:s'),
+            $items,
+        ], JSON_THROW_ON_ERROR));
     }
 
     private function visitData(Visit $visit): array
