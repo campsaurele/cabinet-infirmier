@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import Button from "../../../../components/Button/Button";
-import tableStyles from "../../../../components/AdminList/AdminList.module.scss";
+import AdminList from "../../../../components/AdminList/AdminList";
 import styles from "../../Content/ContentList/ContentList.module.scss";
 import { careRoundEndpoint, careRoundPath, formatCareRoundDate, type CareRound } from "./careRoundApi";
 
 export default function CareRoundList() {
   const [rounds, setRounds] = useState<CareRound[]>();
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -26,6 +28,29 @@ export default function CareRoundList() {
     return () => controller.abort();
   }, []);
 
+  async function deleteRound(round: CareRound) {
+    if (deletingId !== null) return;
+
+    const date = formatCareRoundDate(round.date);
+    if (!window.confirm(`Supprimer la tournée du ${date} à ${round.firstVisitTime} et tous ses passages ?`)) return;
+
+    setDeletingId(round.id);
+    try {
+      const response = await fetch(`${careRoundEndpoint}/${round.id}`, { method: "DELETE" });
+      if (!response.ok) {
+        toast.error("Impossible de supprimer la tournée.");
+        return;
+      }
+
+      setRounds((current) => current?.filter(({ id }) => id !== round.id));
+      toast.success("Tournée supprimée.");
+    } catch {
+      toast.error("Impossible de contacter le serveur.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return (
     <section>
       <h1>Tournées</h1>
@@ -36,36 +61,32 @@ export default function CareRoundList() {
       {!error && !rounds && <p role="status">Chargement…</p>}
       {rounds?.length === 0 && <p>Aucune tournée enregistrée.</p>}
       {rounds && rounds.length > 0 && (
-        <table className={tableStyles.adminTable}>
-          <thead>
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Heure début</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rounds.map((round) => (
-              <tr key={round.id}>
-                <td><time dateTime={round.date}>{formatCareRoundDate(round.date)}</time></td>
-                <td>
-                  <time dateTime={round.firstVisitTime}>{round.firstVisitTime}</time>
-                </td>
-                <td>
-                  <div className={tableStyles.buttonBlock}>
-                    <Button
-                      theme="admin"
-                      to={`${careRoundPath}/${round.id}`}
-                      ariaLabel={`Ouvrir la tournée du ${formatCareRoundDate(round.date)} à ${round.firstVisitTime}`}
-                    >
-                      Ouvrir
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <AdminList
+          list={rounds}
+          columns={[
+            { label: "Date", render: (round) => <time dateTime={round.date}>{formatCareRoundDate(round.date)}</time> },
+            { label: "Heure début", render: (round) => <time dateTime={round.firstVisitTime}>{round.firstVisitTime}</time> },
+          ]}
+          renderActions={(round) => (
+            <>
+              <Button
+                theme="admin"
+                to={`${careRoundPath}/${round.id}`}
+                ariaLabel={`Ouvrir la tournée du ${formatCareRoundDate(round.date)} à ${round.firstVisitTime}`}
+              >
+                Ouvrir
+              </Button>
+              <Button
+                theme="danger"
+                disabled={deletingId !== null}
+                ariaLabel={`Supprimer la tournée du ${formatCareRoundDate(round.date)} à ${round.firstVisitTime}`}
+                onClick={() => void deleteRound(round)}
+              >
+                {deletingId === round.id ? "Suppression…" : "Supprimer"}
+              </Button>
+            </>
+          )}
+        />
       )}
     </section>
   );

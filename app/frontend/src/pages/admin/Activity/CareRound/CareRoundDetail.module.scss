@@ -47,43 +47,6 @@
   }
 }
 
-.visitCards,
-.visitCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.visitCard {
-  padding: 1rem;
-  border: 1px solid v.$color-border;
-  border-radius: 8px;
-  background-color: v.$color-white;
-  overflow-wrap: anywhere;
-
-  h3,
-  dt {
-    color: v.$admin-primary;
-  }
-
-  dl,
-  dd {
-    margin: 0;
-  }
-
-  dt {
-    font-weight: 600;
-  }
-
-  dd + dt {
-    margin-block-start: 0.5rem;
-  }
-
-  .moveActions {
-    justify-content: flex-start;
-  }
-}
-
 .fixedLabel {
   display: flex;
   align-items: center;

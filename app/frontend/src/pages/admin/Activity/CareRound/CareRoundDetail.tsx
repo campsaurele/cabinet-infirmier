@@ -192,9 +192,9 @@ function CareRoundPage({ id }: { id: string | undefined }) {
             <p>Aucun passage prévu.</p>
           ) : (
             <div className={styles.visits} role="region" aria-labelledby="care-round-visits" tabIndex={0}>
-              <ol className={styles.visitCards} role="list">
+              <ol className={`${tableStyles.cardList} ${styles.visitCards}`} role="list">
                 {round.visits.map((visit, index) => (
-                  <li key={visit.id} className={styles.visitCard}>
+                  <li key={visit.id} className={tableStyles.card}>
                     <h3>N° {visit.position} · {visit.patient.firstName} {visit.patient.lastName}</h3>
                     <dl>
                       <dt>Adresse d’intervention</dt>

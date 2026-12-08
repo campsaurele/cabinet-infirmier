@@ -1,59 +1,62 @@
+import type { ReactNode } from "react";
 import styles from "./AdminList.module.scss";
-import Button from "../Button/Button";
 
-type AdminListItem = {
-  id: number;
-  title: string;
+type AdminListColumn<Item> = {
+  label: string;
+  render: (item: Item) => ReactNode;
 };
 
-type AdminListProps = {
-  list: AdminListItem[];
-  columnLabel: string;
-  editBasePath: string;
-  onDelete?: (id: number) => void;
+type AdminListProps<Item> = {
+  list: Item[];
+  columns: [AdminListColumn<Item>, ...AdminListColumn<Item>[]];
+  renderActions: (item: Item) => ReactNode;
 };
 
-export default function AdminList({
+export default function AdminList<Item extends { id: number }>({
   list,
-  columnLabel,
-  editBasePath,
-  onDelete,
-}: AdminListProps) {
+  columns,
+  renderActions,
+}: AdminListProps<Item>) {
+  const [title, ...details] = columns;
+
   return (
-    <table className={styles.adminTable}>
-      <thead>
-        <tr>
-          <th scope="col">{columnLabel}</th>
-          <th scope="col">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {list.map((item) => (
-          <tr key={item.id}>
-            <td>{item.title}</td>
-            <td>
-              <div className={styles.buttonBlock}>
-                <Button
-                  theme="admin"
-                  to={`${editBasePath}/edit/${item.id}`}
-                  ariaLabel={`Modifier ${item.title}`}
-                >
-                  Modifier
-                </Button>
-                {onDelete && (
-                  <Button
-                    theme="danger"
-                    ariaLabel={`Supprimer ${item.title}`}
-                    onClick={() => onDelete(item.id)}
-                  >
-                    Supprimer
-                  </Button>
-                )}
-              </div>
-            </td>
+    <>
+      {list.length > 0 && (
+        <ul className={`${styles.cardList} ${styles.mobileList}`} role="list">
+          {list.map((item) => (
+            <li className={styles.card} key={item.id}>
+              <h2>{title.render(item)}</h2>
+              {details.length > 0 && (
+                <dl>
+                  {details.map((column) => (
+                    <div key={column.label}>
+                      <dt>{column.label}</dt>
+                      <dd>{column.render(item)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <div className={styles.buttonBlock}>{renderActions(item)}</div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <table className={`${styles.adminTable} ${styles.desktopTable}`}>
+        <thead>
+          <tr>
+            {columns.map(({ label }) => <th key={label} scope="col">{label}</th>)}
+            <th scope="col">Actions</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {list.map((item) => (
+            <tr key={item.id}>
+              {columns.map(({ label, render }) => <td key={label}>{render(item)}</td>)}
+              <td><div className={styles.buttonBlock}>{renderActions(item)}</div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

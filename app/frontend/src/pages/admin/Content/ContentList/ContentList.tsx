@@ -88,9 +88,17 @@ export default function ContentList({
       {!error && (
         <AdminList
           list={list}
-          columnLabel={columnLabels[resource]}
-          editBasePath={basePath}
-          onDelete={confirmDelete}
+          columns={[{ label: columnLabels[resource], render: (item) => item.title }]}
+          renderActions={(item) => (
+            <>
+              <Button theme="admin" to={`${basePath}/edit/${item.id}`} ariaLabel={`Modifier ${item.title}`}>
+                Modifier
+              </Button>
+              <Button theme="danger" ariaLabel={`Supprimer ${item.title}`} onClick={() => void confirmDelete(item.id)}>
+                Supprimer
+              </Button>
+            </>
+          )}
         />
       )}
     </section>

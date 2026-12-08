@@ -4,10 +4,12 @@ import Button from "../../../../components/Button/Button";
 import { patientPath, patientRequest, type Patient } from "./patientApi";
 import usePatientData from "./usePatientData";
 import contentStyles from "../../Content/ContentList/ContentList.module.scss";
-import styles from "../../../../components/AdminList/AdminList.module.scss";
+import AdminList from "../../../../components/AdminList/AdminList";
+
+type PatientListItem = Patient & { city: string | null };
 
 export default function PatientList() {
-  const { data: patients, error, setData: setPatients } = usePatientData<Patient[]>("patients");
+  const { data: patients, error, setData: setPatients } = usePatientData<PatientListItem[]>("patients");
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
   async function deletePatient(patient: Patient) {
@@ -38,42 +40,32 @@ export default function PatientList() {
       {!error && !patients && <p role="status">Chargement…</p>}
       {patients?.length === 0 && <p>Aucun patient enregistré.</p>}
       {patients && patients.length > 0 && (
-        <table className={styles.adminTable}>
-          <thead>
-            <tr>
-              <th scope="col">Nom</th>
-              <th scope="col">Prénom</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {patients.map((patient) => (
-              <tr key={patient.id}>
-                <td>{patient.lastName}</td>
-                <td>{patient.firstName}</td>
-                <td>
-                  <div className={styles.buttonBlock}>
-                    <Button
-                      theme="admin"
-                      to={`${patientPath}/edit/${patient.id}`}
-                      ariaLabel={`Modifier ${patient.firstName} ${patient.lastName}`}
-                    >
-                      Modifier
-                    </Button>
-                    <Button
-                      theme="danger"
-                      disabled={deletingId !== null}
-                      ariaLabel={`Supprimer ${patient.firstName} ${patient.lastName}`}
-                      onClick={() => void deletePatient(patient)}
-                    >
-                      {deletingId === patient.id ? "Suppression…" : "Supprimer"}
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <AdminList
+          list={patients}
+          columns={[
+            { label: "Nom", render: (patient) => `${patient.lastName.toLocaleUpperCase("fr-FR")} ${patient.firstName}` },
+            { label: "Localisation", render: (patient) => patient.city ?? "Non renseignée" },
+          ]}
+          renderActions={(patient) => (
+            <>
+              <Button
+                theme="admin"
+                to={`${patientPath}/edit/${patient.id}`}
+                ariaLabel={`Modifier ${patient.firstName} ${patient.lastName}`}
+              >
+                Modifier
+              </Button>
+              <Button
+                theme="danger"
+                disabled={deletingId !== null}
+                ariaLabel={`Supprimer ${patient.firstName} ${patient.lastName}`}
+                onClick={() => void deletePatient(patient)}
+              >
+                {deletingId === patient.id ? "Suppression…" : "Supprimer"}
+              </Button>
+            </>
+          )}
+        />
       )}
     </section>
   );

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { toast } from "react-toastify";
 import Button from "../../../../components/Button/Button";
 import FormField from "../../../../components/FormField/FormField";
+import AdminList from "../../../../components/AdminList/AdminList";
 import tableStyles from "../../../../components/AdminList/AdminList.module.scss";
 import formStyles from "../../Content/Content.module.scss";
 import { patientJson } from "../Patient/patientApi";
@@ -85,43 +86,33 @@ export default function CareCatalog() {
       {!error && !cares && <p role="status">Chargement des soins…</p>}
       {cares?.length === 0 && <p>Aucun soin dans le catalogue.</p>}
       {cares && cares.length > 0 && (
-        <table className={tableStyles.adminTable}>
-          <thead>
-            <tr>
-              <th scope="col">Nom</th>
-              <th scope="col">Durée</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {cares.map((care) => (
-              <tr key={care.id}>
-                <td>{care.name}</td>
-                <td>{care.defaultDurationMinutes} min</td>
-                <td>
-                  <div className={tableStyles.buttonBlock}>
-                    <Button
-                      theme="admin"
-                      disabled={isSaving}
-                      ariaLabel={`Modifier ${care.name}`}
-                      onClick={() => setEditing(care)}
-                    >
-                      Modifier
-                    </Button>
-                    <Button
-                      theme="danger"
-                      disabled={isSaving}
-                      ariaLabel={`Supprimer ${care.name}`}
-                      onClick={() => void deleteCare(care)}
-                    >
-                      Supprimer
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <AdminList
+          list={cares}
+          columns={[
+            { label: "Nom", render: (care) => care.name },
+            { label: "Durée", render: (care) => `${care.defaultDurationMinutes} min` },
+          ]}
+          renderActions={(care) => (
+            <>
+              <Button
+                theme="admin"
+                disabled={isSaving}
+                ariaLabel={`Modifier ${care.name}`}
+                onClick={() => setEditing(care)}
+              >
+                Modifier
+              </Button>
+              <Button
+                theme="danger"
+                disabled={isSaving}
+                ariaLabel={`Supprimer ${care.name}`}
+                onClick={() => void deleteCare(care)}
+              >
+                Supprimer
+              </Button>
+            </>
+          )}
+        />
       )}
       <h2 ref={formHeading} tabIndex={-1}>
         {editing ? `Modifier « ${editing.name} »` : "Créer un soin"}
