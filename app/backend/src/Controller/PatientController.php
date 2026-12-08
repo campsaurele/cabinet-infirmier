@@ -17,11 +17,18 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use App\Service\OpenRouteService;
 
 #[Route('/api/admin')]
 #[IsGranted('ROLE_ADMIN')]
 final class PatientController extends AbstractController
 {
+    public function __construct(
+        private OpenRouteService $openRouteService
+    ) {
+    }
+
     #[Route('/patients', methods: ['GET'])]
     public function list(PatientRepository $patients): JsonResponse
     {
@@ -61,8 +68,7 @@ final class PatientController extends AbstractController
         #[MapEntity(id: 'id')] Patient $patient,
         Request $request,
         EntityManagerInterface $entityManager,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $this->setNames($patient, $this->readJson($request));
         $entityManager->flush();
 
@@ -143,8 +149,19 @@ final class PatientController extends AbstractController
             ->setAdressLine($this->requiredText($addressData, 'addressLine'))
             ->setZipCode($this->requiredText($addressData, 'zipCode'))
             ->setCity($this->requiredText($addressData, 'city'));
-        $entityManager->persist($address);
 
+        try {
+            $coordinates = $this->openRouteService->geocode($address);
+
+            if ($coordinates !== null) {
+                $address->setLatitude($coordinates['latitude']);
+                $address->setLongitude($coordinates['longitude']);
+            }
+        } catch (ExceptionInterface $exception) {
+            // Couldn't reach Geocode data
+        }
+
+        $entityManager->persist($address);
         return $address;
     }
 
