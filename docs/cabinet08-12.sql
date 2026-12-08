@@ -2,10 +2,10 @@
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Hôte : localhost:8889
--- Généré le : lun. 07 déc. 2026 à 14:19
--- Version du serveur : 8.0.46
--- Version de PHP : 8.3.36
+-- Hôte : 127.0.0.1:3306
+-- Généré le : mar. 08 déc. 2026 à 21:58
+-- Version du serveur : 8.4.7
+-- Version de PHP : 8.4.15
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -27,28 +27,32 @@ SET time_zone = "+00:00";
 -- Structure de la table `address`
 --
 
-CREATE TABLE `address` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `address`;
+CREATE TABLE IF NOT EXISTS `address` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `adress_line` varchar(255) NOT NULL,
   `zip_code` varchar(255) NOT NULL,
   `city` varchar(255) NOT NULL,
   `latitude` double DEFAULT NULL,
-  `longitude` double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `longitude` double DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `address`
 --
 
 INSERT INTO `address` (`id`, `adress_line`, `zip_code`, `city`, `latitude`, `longitude`) VALUES
-(1, '12 rue du marais', '33124', 'Auros', NULL, NULL),
-(2, '13 rue de l\'églisesss', '33230', 'Langon', NULL, NULL),
-(3, '3 rue st Catherine', '33000', 'Bordo', NULL, NULL),
-(4, '4 rue Bopilote', '33421', 'Bopilote', NULL, NULL),
-(5, '12 rue des Lilas Fictifs', '31480', 'Laréole', NULL, NULL),
-(6, '8 allée des Érables Fictifs', '31480', 'Cadours', NULL, NULL),
-(7, '25 chemin des Jardins Fictifs', '31480', 'Cox', NULL, NULL),
-(8, '3 impasse des Sources Fictives', '31480', 'Puysségur', NULL, NULL);
+(22, '1, esplanade Charles de Gaulle', '33190', 'La Réole', 44.581175, -0.030912),
+(23, '11, rue des Menuts', '33190', 'La Réole', 44.584686, -0.03784),
+(24, '46, avenue du Général-de-Gaulle', '33190', 'Gironde-sur-Dropt', 44.583991, -0.093195),
+(25, '38, rue de la Mairie', '33190', 'Lamothe-Landerron', 44.558539, 0.059411),
+(26, '263, route de l\'École', '33190', 'Saint-Hilaire-de-la-Noaille', 44.60369, 0.00035),
+(27, '603, route du Pont-Doré', '33190', 'Pondaurat', 44.53802, -0.08691),
+(28, '414, rue Jean Gaston Dumeste', '33190', 'Loupiac-de-la-Réole', 44.54028, -0.03577),
+(29, '87, rue de la Mairie', '33190', 'Fontet', 44.55941, -0.03077),
+(30, '27, route de l\'Église', '33190', 'Floudès', 44.57289, -0.06737),
+(31, 'Le Bourg', '33190', 'Fossès-et-Baleyssac', 44.58333, 0.05);
 
 -- --------------------------------------------------------
 
@@ -56,18 +60,20 @@ INSERT INTO `address` (`id`, `adress_line`, `zip_code`, `city`, `latitude`, `lon
 -- Structure de la table `care`
 --
 
-CREATE TABLE `care` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `care`;
+CREATE TABLE IF NOT EXISTS `care` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
-  `default_duration_minutes` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `default_duration_minutes` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `care`
 --
 
 INSERT INTO `care` (`id`, `name`, `default_duration_minutes`) VALUES
-(1, 'BSI', 35),
+(1, 'Aide à la toilette', 35),
 (2, 'Pansement', 15),
 (3, 'Pansement complexe', 50),
 (4, 'Distribution de médicament', 10),
@@ -83,8 +89,9 @@ INSERT INTO `care` (`id`, `name`, `default_duration_minutes`) VALUES
 -- Structure de la table `care_public`
 --
 
-CREATE TABLE `care_public` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `care_public`;
+CREATE TABLE IF NOT EXISTS `care_public` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
   `icon` varchar(255) NOT NULL,
   `subtitle` varchar(255) NOT NULL,
@@ -93,8 +100,9 @@ CREATE TABLE `care_public` (
   `practical_information` varchar(255) NOT NULL,
   `display_order` int NOT NULL,
   `is_visible` tinyint NOT NULL,
-  `slug` varchar(190) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `slug` varchar(190) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `care_public`
@@ -114,19 +122,20 @@ INSERT INTO `care_public` (`id`, `title`, `icon`, `subtitle`, `summary`, `descri
 -- Structure de la table `care_round`
 --
 
-CREATE TABLE `care_round` (
-  `id` int NOT NULL,
-  `date` date NOT NULL,
-  `first_visit_time` time NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+DROP TABLE IF EXISTS `care_round`;
+CREATE TABLE IF NOT EXISTS `care_round` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` text NOT NULL,
+  `first_visit_time` time NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `care_round`
 --
 
-INSERT INTO `care_round` (`id`, `date`, `first_visit_time`) VALUES
-(1, '2026-12-14', '06:30:00'),
-(2, '2026-12-16', '06:00:00');
+INSERT INTO `care_round` (`id`, `name`, `first_visit_time`) VALUES
+(3, 'Tournée du matin', '06:20:00');
 
 -- --------------------------------------------------------
 
@@ -134,12 +143,14 @@ INSERT INTO `care_round` (`id`, `date`, `first_visit_time`) VALUES
 -- Structure de la table `contact_info`
 --
 
-CREATE TABLE `contact_info` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `contact_info`;
+CREATE TABLE IF NOT EXISTS `contact_info` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
   `icon` varchar(255) NOT NULL,
-  `description` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `description` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `contact_info`
@@ -156,10 +167,12 @@ INSERT INTO `contact_info` (`id`, `title`, `icon`, `description`) VALUES
 -- Structure de la table `doctrine_migration_versions`
 --
 
-CREATE TABLE `doctrine_migration_versions` (
+DROP TABLE IF EXISTS `doctrine_migration_versions`;
+CREATE TABLE IF NOT EXISTS `doctrine_migration_versions` (
   `version` varchar(191) NOT NULL,
   `executed_at` datetime DEFAULT NULL,
-  `execution_time` int DEFAULT NULL
+  `execution_time` int DEFAULT NULL,
+  PRIMARY KEY (`version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -184,13 +197,15 @@ INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_
 -- Structure de la table `faq`
 --
 
-CREATE TABLE `faq` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `faq`;
+CREATE TABLE IF NOT EXISTS `faq` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `question` varchar(255) NOT NULL,
   `answer` varchar(255) NOT NULL,
   `display_order` int NOT NULL,
-  `is_visible` tinyint NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `is_visible` tinyint NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `faq`
@@ -209,15 +224,17 @@ INSERT INTO `faq` (`id`, `question`, `answer`, `display_order`, `is_visible`) VA
 -- Structure de la table `home`
 --
 
-CREATE TABLE `home` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `home`;
+CREATE TABLE IF NOT EXISTS `home` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
   `subtitle` varchar(255) NOT NULL,
   `care_title` varchar(255) NOT NULL,
   `team_title` varchar(255) NOT NULL,
   `care_subtitle` varchar(255) NOT NULL,
-  `team_subtitle` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `team_subtitle` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `home`
@@ -232,26 +249,27 @@ INSERT INTO `home` (`id`, `title`, `subtitle`, `care_title`, `team_title`, `care
 -- Structure de la table `patient`
 --
 
-CREATE TABLE `patient` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `patient`;
+CREATE TABLE IF NOT EXISTS `patient` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `first_name` varchar(255) NOT NULL,
-  `last_name` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `last_name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `patient`
 --
 
 INSERT INTO `patient` (`id`, `first_name`, `last_name`) VALUES
-(2, 'Tim', 'Bard'),
-(3, 'Jean', 'Bern'),
-(4, 'John', 'Durand'),
-(5, 'Johnatan', 'Doe'),
-(6, 'Camille', 'Exemple'),
-(7, 'Noa', 'Exemple'),
-(8, 'Lina', 'Test'),
-(9, 'Sacha', 'Test'),
-(10, 'Lou', 'Démo');
+(14, 'Bob', 'Ricoleur'),
+(15, 'Stéphane', 'Plagiat'),
+(16, 'Alain', 'Térieur'),
+(17, 'Alex', 'Térieur'),
+(18, 'Jean', 'Bon'),
+(19, 'Annie', 'Versaire'),
+(20, 'Sarah', 'Croche'),
+(21, 'Test', 'Geocode');
 
 -- --------------------------------------------------------
 
@@ -259,9 +277,13 @@ INSERT INTO `patient` (`id`, `first_name`, `last_name`) VALUES
 -- Structure de la table `patient_address`
 --
 
-CREATE TABLE `patient_address` (
+DROP TABLE IF EXISTS `patient_address`;
+CREATE TABLE IF NOT EXISTS `patient_address` (
   `patient_id` int NOT NULL,
-  `address_id` int NOT NULL
+  `address_id` int NOT NULL,
+  PRIMARY KEY (`patient_id`,`address_id`),
+  KEY `IDX_502D3A6A6B899279` (`patient_id`),
+  KEY `IDX_502D3A6AF5B7AF75` (`address_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -269,19 +291,17 @@ CREATE TABLE `patient_address` (
 --
 
 INSERT INTO `patient_address` (`patient_id`, `address_id`) VALUES
-(2, 1),
-(2, 2),
-(3, 1),
-(4, 1),
-(4, 3),
-(4, 4),
-(5, 2),
-(6, 5),
-(6, 6),
-(7, 5),
-(8, 6),
-(9, 7),
-(10, 8);
+(14, 23),
+(15, 24),
+(15, 25),
+(16, 25),
+(17, 26),
+(18, 27),
+(19, 28),
+(19, 29),
+(20, 25),
+(20, 30),
+(21, 29);
 
 -- --------------------------------------------------------
 
@@ -289,14 +309,16 @@ INSERT INTO `patient_address` (`patient_id`, `address_id`) VALUES
 -- Structure de la table `team`
 --
 
-CREATE TABLE `team` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `team`;
+CREATE TABLE IF NOT EXISTS `team` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `job_title` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,
   `image` varchar(255) NOT NULL,
-  `image_alt` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `image_alt` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `team`
@@ -314,12 +336,15 @@ INSERT INTO `team` (`id`, `name`, `job_title`, `description`, `image`, `image_al
 -- Structure de la table `user`
 --
 
-CREATE TABLE `user` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(180) NOT NULL,
   `roles` json NOT NULL,
-  `password` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `password` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UNIQ_IDENTIFIER_USERNAME` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `user`
@@ -334,25 +359,33 @@ INSERT INTO `user` (`id`, `username`, `roles`, `password`) VALUES
 -- Structure de la table `visit`
 --
 
-CREATE TABLE `visit` (
-  `id` int NOT NULL,
+DROP TABLE IF EXISTS `visit`;
+CREATE TABLE IF NOT EXISTS `visit` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `position` int NOT NULL,
   `position_mode` varchar(16) NOT NULL,
   `care_round_id` int NOT NULL,
   `patient_id` int NOT NULL,
-  `address_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `address_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_visit_round_position` (`care_round_id`,`position`),
+  KEY `IDX_437EE939F0F3F91D` (`care_round_id`),
+  KEY `IDX_437EE9396B899279` (`patient_id`),
+  KEY `IDX_437EE939F5B7AF75` (`address_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `visit`
 --
 
 INSERT INTO `visit` (`id`, `position`, `position_mode`, `care_round_id`, `patient_id`, `address_id`) VALUES
-(2, 1, 'fixed', 1, 3, 1),
-(3, 2, 'fixed', 1, 2, 1),
-(5, 4, 'flexible', 1, 2, 1),
-(6, 5, 'flexible', 1, 4, 3),
-(8, 3, 'flexible', 1, 4, 3);
+(10, 1, 'fixed', 3, 18, 27),
+(11, 2, 'fixed', 3, 20, 30),
+(12, 5, 'flexible', 3, 21, 29),
+(13, 6, 'flexible', 3, 14, 23),
+(14, 3, 'flexible', 3, 15, 24),
+(15, 7, 'fixed', 3, 19, 28),
+(20, 4, 'flexible', 3, 16, 25);
 
 -- --------------------------------------------------------
 
@@ -360,10 +393,14 @@ INSERT INTO `visit` (`id`, `position`, `position_mode`, `care_round_id`, `patien
 -- Structure de la table `visit_care`
 --
 
-CREATE TABLE `visit_care` (
+DROP TABLE IF EXISTS `visit_care`;
+CREATE TABLE IF NOT EXISTS `visit_care` (
   `planned_duration_minutes` int NOT NULL,
   `visit_id` int NOT NULL,
-  `care_id` int NOT NULL
+  `care_id` int NOT NULL,
+  PRIMARY KEY (`visit_id`,`care_id`),
+  KEY `IDX_BE4B558775FA0FF2` (`visit_id`),
+  KEY `IDX_BE4B5587F270FD45` (`care_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -371,176 +408,17 @@ CREATE TABLE `visit_care` (
 --
 
 INSERT INTO `visit_care` (`planned_duration_minutes`, `visit_id`, `care_id`) VALUES
-(10, 6, 5),
-(10, 8, 4),
-(10, 8, 5);
-
---
--- Index pour les tables déchargées
---
-
---
--- Index pour la table `address`
---
-ALTER TABLE `address`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `care`
---
-ALTER TABLE `care`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `care_public`
---
-ALTER TABLE `care_public`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `care_round`
---
-ALTER TABLE `care_round`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `contact_info`
---
-ALTER TABLE `contact_info`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `doctrine_migration_versions`
---
-ALTER TABLE `doctrine_migration_versions`
-  ADD PRIMARY KEY (`version`);
-
---
--- Index pour la table `faq`
---
-ALTER TABLE `faq`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `home`
---
-ALTER TABLE `home`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `patient`
---
-ALTER TABLE `patient`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `patient_address`
---
-ALTER TABLE `patient_address`
-  ADD PRIMARY KEY (`patient_id`,`address_id`),
-  ADD KEY `IDX_502D3A6A6B899279` (`patient_id`),
-  ADD KEY `IDX_502D3A6AF5B7AF75` (`address_id`);
-
---
--- Index pour la table `team`
---
-ALTER TABLE `team`
-  ADD PRIMARY KEY (`id`);
-
---
--- Index pour la table `user`
---
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `UNIQ_IDENTIFIER_USERNAME` (`username`);
-
---
--- Index pour la table `visit`
---
-ALTER TABLE `visit`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uniq_visit_round_position` (`care_round_id`,`position`),
-  ADD KEY `IDX_437EE939F0F3F91D` (`care_round_id`),
-  ADD KEY `IDX_437EE9396B899279` (`patient_id`),
-  ADD KEY `IDX_437EE939F5B7AF75` (`address_id`);
-
---
--- Index pour la table `visit_care`
---
-ALTER TABLE `visit_care`
-  ADD PRIMARY KEY (`visit_id`,`care_id`),
-  ADD KEY `IDX_BE4B558775FA0FF2` (`visit_id`),
-  ADD KEY `IDX_BE4B5587F270FD45` (`care_id`);
-
---
--- AUTO_INCREMENT pour les tables déchargées
---
-
---
--- AUTO_INCREMENT pour la table `address`
---
-ALTER TABLE `address`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT pour la table `care`
---
-ALTER TABLE `care`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
-
---
--- AUTO_INCREMENT pour la table `care_public`
---
-ALTER TABLE `care_public`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT pour la table `care_round`
---
-ALTER TABLE `care_round`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT pour la table `contact_info`
---
-ALTER TABLE `contact_info`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT pour la table `faq`
---
-ALTER TABLE `faq`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
-
---
--- AUTO_INCREMENT pour la table `home`
---
-ALTER TABLE `home`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT pour la table `patient`
---
-ALTER TABLE `patient`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
--- AUTO_INCREMENT pour la table `team`
---
-ALTER TABLE `team`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT pour la table `user`
---
-ALTER TABLE `user`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT pour la table `visit`
---
-ALTER TABLE `visit`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+(35, 10, 1),
+(15, 10, 2),
+(10, 11, 11),
+(15, 12, 2),
+(15, 13, 2),
+(50, 14, 3),
+(10, 14, 9),
+(25, 14, 10),
+(10, 14, 11),
+(10, 15, 4),
+(25, 20, 10);
 
 --
 -- Contraintes pour les tables déchargées
