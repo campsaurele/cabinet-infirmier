@@ -4,27 +4,43 @@ Projet réalisé dans le cadre de mon stage de formation **Développeur Web et W
 
 ## Présentation
 
-Je développe un site web pour un cabinet infirmier libéral, avec une partie publique et, à terme, un espace d'administration.
+Je développe un site web pour un cabinet infirmier libéral, avec une partie publique et un espace d’administration.
 
 Le cabinet utilise déjà **Albus** pour ses activités quotidiennes. Mon objectif n'est pas de remplacer ce logiciel, mais de proposer un site d'information et quelques outils complémentaires, notamment autour de l'organisation des tournées.
 
 Les besoins décrits dans ce dépôt sont issus de premiers échanges avec le cabinet et restent à confirmer pour certaines fonctionnalités.
 
+L’administration comprend deux espaces. **Contenus** permet de gérer les informations du site public, les soins présentés, les membres de l’équipe et la FAQ. **Activités du cabinet** regroupe les patients et leurs adresses, les tournées et leurs passages, ainsi que le catalogue de soins utilisé pour la planification.
+
 ## Technologies
 
-- **Frontend :** React, TypeScript, Vite
-- **Backend :** Symfony (API REST en JSON, sans API Platform)
-- **Base de données prévue :** MySQL avec Doctrine et migrations Symfony
-- **Maquettes :** Figma, avec une approche mobile-first
-- **Styles :** choix de l'organisation SCSS en cours
+- **Frontend** · React, TypeScript, React Router et Vite
+- **Backend** · Symfony, API Platform et contrôleurs JSON Symfony
+- **Base de données** · MySQL, Doctrine ORM et migrations Doctrine
+- **Styles** · SCSS et CSS Modules, avec une approche mobile-first
+- **Notifications** · React Toastify
+- **Maquettes** · Figma
+
+### API et accès aux données
+
+Les contenus administrables sont exposés par **API Platform**. Les entités déclarent leurs opérations avec l’attribut `ApiResource`. Par exemple, la FAQ expose ses opérations de lecture et de modification sous `/api/faqs`. React lit les collections JSON-LD d’API Platform via le champ `member`. [Ressource FAQ](app/backend/src/Entity/Faq.php) · [Lecture des contenus côté React](app/frontend/src/functions/getPublicData.ts)
+
+Les patients, les tournées et le catalogue métier passent par des **contrôleurs Symfony** sous `/api/admin`. Ils renvoient du JSON et vérifient le rôle `ROLE_ADMIN`. Ils appliquent aussi les règles métier, comme vérifier qu’une adresse appartient au patient avant d’ajouter un passage, puis calculer sa position dans la tournée. [Contrôleur des tournées](app/backend/src/Controller/CareRoundController.php)
+
+### Styles et notifications
+
+Le SCSS est écrit dans le projet sans framework CSS. Les fichiers `*.module.scss` limitent les styles à leurs composants, `global.scss` contient les règles communes et `styles/abstracts` regroupe les variables et mixins, notamment les breakpoints. Dans l’administration, les listes s’affichent en cartes par défaut et passent en tableau au breakpoint desktop. [Styles globaux](app/frontend/src/styles/global.scss) · [Styles des listes d’administration](app/frontend/src/components/AdminList/AdminList.module.scss)
+
+**React Toastify** affiche les notifications avec un `ToastContainer` monté à la racine de l’application. Les formulaires appellent notamment `toast.success()` après une opération réussie et `toast.error()` en cas d’erreur. [Point d’entrée React](app/frontend/src/main.tsx) · [Exemple de création d’un patient](app/frontend/src/pages/admin/Activity/Patient/PatientNew.tsx)
 
 ## Organisation du projet
 
 ```text
-app/
-├── backend/         # API Symfony
-├── frontend/        # Interface React
-└── docs/            # Documents du projet
+.
+├── app/
+│   ├── backend/    # API Symfony
+│   └── frontend/   # Interface React
+└── docs/           # Documents du projet
 ```
 
 ## Installation du système de développement local
@@ -59,7 +75,7 @@ cd app/backend
 composer install
 ```
 
-Cette étape installe notamment Symfony et Doctrine dans le dossier `vendor`. Elle est nécessaire après la récupération du projet, avant de lancer les commandes Symfony.
+`composer install` installe Symfony, Doctrine et **API Platform** dans `vendor`, à partir de `composer.lock`. Lance cette commande après avoir récupéré le projet, avant d’utiliser les commandes Symfony.
 
 ### 2. Préparer la base de données
 
@@ -67,7 +83,7 @@ Cette étape installe notamment Symfony et Doctrine dans le dossier `vendor`. El
 2. Créer une base vide nommée `cabinet`, avec la collation `utf8mb4_0900_ai_ci` (MySQL 8).
 3. Sélectionner cette base, puis importer le fichier [docs/cabinet.sql](docs/cabinet.sql) depuis l'onglet **Importer**, avec l'encodage UTF-8.
 
-Le fichier SQL contient les tables, les données de développement et l'historique des deux migrations actuelles. Il ne crée pas lui-même la base de données. Après cet import, il n'est pas nécessaire de rejouer ces deux migrations.
+Le fichier SQL contient les tables, des données de développement et l’historique des migrations incluses dans l’export. La base doit être créée avant l’import. Doctrine peut ensuite appliquer les migrations ajoutées depuis cet export.
 
 Dans `app/backend/.env.local`, ajouter une seule variable `DATABASE_URL`, adaptée à son environnement.
 
@@ -87,6 +103,13 @@ MAMP utilise par défaut le [port MySQL 8889](https://documentation.mamp.info/en
 
 Sur les deux systèmes, adapter le port, l'utilisateur, le mot de passe et `serverVersion` aux valeurs réelles affichées dans la configuration du serveur et dans phpMyAdmin. Ces différences dépendent de l'installation MySQL, et pas uniquement du système d'exploitation. Les identifiants restent dans `.env.local` et ne doivent pas être publiés dans Git.
 
+Depuis `app/backend`, vérifier les migrations après l’import et appliquer celles qui sont en attente.
+
+```bash
+php bin/console doctrine:migrations:status
+php bin/console doctrine:migrations:migrate
+```
+
 ### 3. Installer les dépendances du frontend
 
 Depuis un autre terminal ouvert à la racine du dépôt :
@@ -95,6 +118,8 @@ Depuis un autre terminal ouvert à la racine du dépôt :
 cd app/frontend
 npm install
 ```
+
+`npm install` installe les dépendances du frontend dans `node_modules`, dont **React Toastify** pour les notifications et **Sass** pour compiler le SCSS. Les dépendances sont déjà déclarées dans `package.json` et leurs versions sont enregistrées dans `package-lock.json`.
 
 ## Lancer le projet en local
 
@@ -120,7 +145,6 @@ Pour vérifier l'accès aux données, ouvrir `http://127.0.0.1:8000/api/public/h
 
 ## Documentation
 
-- [Fonctionnalités](docs/FONCTIONNALITES.md)
 - [Conception technique](docs/CONCEPTION.md)
 - [Conventions de commit](docs/CONTRIBUTING.md)
 
