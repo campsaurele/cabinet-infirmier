@@ -25,10 +25,7 @@ final class PatientController extends AbstractController
     #[Route('/patients', methods: ['GET'])]
     public function list(PatientRepository $patients): JsonResponse
     {
-        return $this->json(array_map(
-            $this->patientData(...),
-            $patients->findBy([], ['lastName' => 'ASC', 'firstName' => 'ASC', 'id' => 'ASC'])
-        ));
+        return $this->json($patients->findListWithCity());
     }
 
     #[Route('/addresses', methods: ['GET'])]

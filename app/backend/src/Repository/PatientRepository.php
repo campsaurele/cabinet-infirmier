@@ -16,6 +16,26 @@ class PatientRepository extends ServiceEntityRepository
         parent::__construct($registry, Patient::class);
     }
 
+    /** @return list<array{id: int, firstName: string, lastName: string, city: ?string}> */
+    public function findListWithCity(): array
+    {
+        $firstAddressId = $this->createQueryBuilder('owner')
+            ->select('MIN(linkedAddress.id)')
+            ->innerJoin('owner.adresses', 'linkedAddress')
+            ->where('owner.id = patient.id')
+            ->getDQL();
+
+        return $this->createQueryBuilder('patient')
+            ->select('patient.id', 'patient.firstName', 'patient.lastName', 'MAX(address.city) AS city')
+            ->leftJoin('patient.adresses', 'address', 'WITH', 'address.id = (' . $firstAddressId . ')')
+            ->groupBy('patient.id, patient.firstName, patient.lastName')
+            ->orderBy('patient.lastName', 'ASC')
+            ->addOrderBy('patient.firstName', 'ASC')
+            ->addOrderBy('patient.id', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+    }
+
 //    /**
 //     * @return Patient[] Returns an array of Patient objects
 //     */

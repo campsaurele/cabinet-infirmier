@@ -77,6 +77,24 @@ final class CareRoundController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    public function delete(int $id, EntityManagerInterface $entityManager): Response
+    {
+        return $entityManager->wrapInTransaction(function () use ($id, $entityManager): Response {
+            $round = $entityManager->find(CareRound::class, $id, LockMode::PESSIMISTIC_WRITE);
+            if ($round === null) {
+                return $this->json(['message' => 'Tournée introuvable.'], Response::HTTP_NOT_FOUND);
+            }
+
+            foreach ($round->getVisits() as $visit) {
+                $entityManager->remove($visit);
+            }
+            $entityManager->remove($round);
+
+            return new Response(status: Response::HTTP_NO_CONTENT);
+        });
+    }
+
     #[Route('/{id}/visits', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function addVisit(
         int $id,
