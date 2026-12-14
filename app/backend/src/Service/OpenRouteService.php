@@ -17,40 +17,23 @@ class OpenRouteService
 
     public function geocode(Address $address): ?array
     {
-        $fullAddress = sprintf(
-            '%s, %s %s, France',
-            $address->getAdressLine(),
-            $address->getZipCode(),
-            $address->getCity()
-        );
-
+        $fullAddress = sprintf('%s, %s %s, France', $address->getAdressLine(), $address->getZipCode(), $address->getCity());
         $response = $this->httpClient->request(
             'GET',
             'https://api.heigit.org/pelias/v1/search',
-            [
-                'query' => [
+            ['query' => [
                     'api_key' => $this->apiKey,
                     'text' => $fullAddress,
                     'boundary.country' => 'FRA',
                     'size' => 1,
-                ],
-            ]
-        );
+                ],]);
 
         $data = $response->toArray();
-
         if (empty($data['features'])) {
             return null;
         }
-
         $coordinates = $data['features'][0]['geometry']['coordinates'];
-
-
-
-        return [
-            'latitude' => $coordinates[1],
-            'longitude' => $coordinates[0],
-        ];
+        return ['latitude' => $coordinates[1], 'longitude' => $coordinates[0],];
     }
 
 
@@ -91,14 +74,11 @@ class OpenRouteService
                 ],
             ]
         );
-
         return $response->toArray();
     }
 
     public function getTravelDurations(array $locations): array
     {
-
-
         $response = $this->httpClient->request(
             'POST',
             'https://api.heigit.org/openrouteservice/v2/matrix/driving-car',
@@ -112,9 +92,7 @@ class OpenRouteService
                     ],
                 ]
         );
-
         $data = $response->toArray();
-
         return $data['durations'];
     }
 }
