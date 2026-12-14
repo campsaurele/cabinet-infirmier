@@ -1,19 +1,20 @@
 import styles from "./Care.module.scss";
 import CareItem from "../../../components/CareItem/CareItem";
 import ContactBanner from "../../../layouts/ContactBanner/ContactBanner";
-import { useData } from "../../../hooks/useData";
+import type { PublicCare } from "../../../types/PublicCare";
 
-type CareListItem = {
-  id: number;
-  title: string;
-  slug: string;
-  summary: string;
-  icon: string;
+
+
+type CareProps = {
+  careRequest: {
+    data: PublicCare[] | null;
+    isLoading: boolean;
+    error: string | null;
+  };
 };
 
-export default function Care() {
-  const { data: care, isLoading, error } = useData<CareListItem[]>("care_publics");
-
+export default function Care({careRequest}: CareProps) {
+  const { data: care, isLoading, error } = careRequest;
   return (
     <>
       <title>Nos soins infirmiers à La Réole</title>

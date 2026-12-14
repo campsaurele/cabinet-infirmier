@@ -1,8 +1,10 @@
 import Hero from "../../../components/Hero/Hero";
+import styles from "./Home.module.scss";
 import HomePreview from "../../../layouts/HomePreview/HomePreview";
 import FaqBanner from "../../../layouts/FaqBanner/FaqBanner";
 import { useData } from "../../../hooks/useData";
 import { type TeamMember } from "../Team/Team";
+import type { PublicCare } from "../../../types/PublicCare";
 
 type HomeType = {
   title: string;
@@ -13,25 +15,25 @@ type HomeType = {
   teamSubtitle: string;
 };
 
-type CarePreviewType = {
-  id: number;
-  title: string;
-  icon: string;
+
+
+type HomeProps = {
+  careRequest: {
+    data: PublicCare[] | null;
+    isLoading: boolean;
+    error: string | null;
+  };
 };
 
-export default function Home() {
+export default function Home({ careRequest }: HomeProps) {
   const homeRequest = useData<HomeType[]>("homes");
   const teamRequest = useData<TeamMember[]>("teams");
-  const careRequest = useData<CarePreviewType[]>("care_publics");
 
   const home = homeRequest.data?.[0];
   const team = teamRequest.data ?? [];
   const care = careRequest.data ?? [];
 
-  const isLoading =
-    homeRequest.isLoading || teamRequest.isLoading || careRequest.isLoading;
 
-  const error = homeRequest.error ?? teamRequest.error ?? careRequest.error;
   return (
     <>
       <title>Cabinet infirmier à La Réole - Soins et contact</title>
@@ -39,25 +41,47 @@ export default function Home() {
         name="description"
         content="Découvrez notre cabinet infirmier à La Réole : soins proposés, présentation de l'équipe et informations pratiques pour nous contacter."
       />
-      {isLoading && <p role="status">Chargement du contenu...</p>}
-      {error && <p role="alert">{error}</p>}
+      {homeRequest.isLoading && (
+  <section className={styles.heroPlaceholder}>
+    <p role="status">Chargement de l’accueil…</p>
+  </section>
+)}
 
-      {!isLoading && !error && !home && (
-        <p>Le contenu de l'accueil est indisponible.</p>
-      )}
+{home && <Hero title={home.title} subtitle={home.subtitle} />}
 
-      {!isLoading && !error && home && (
-        <>
-          <Hero title={home.title} subtitle={home.subtitle} />
-          <HomePreview
-            cards={care.slice(0, 4).map((care) => ({
-              id: care.id,
-              img: `/images/icons/care/${care.icon}`,
-              title: care.title,
-            }))}
-            title={home.careTitle}
-            subtitle={home.careSubtitle}
-          ></HomePreview>
+          {careRequest.isLoading && <p role="status">Chargement des soins...</p>}
+
+{home && (
+  <div className={styles.previewSlot}>
+    {careRequest.isLoading && (
+      <p role="status">Chargement des soins…</p>
+    )}
+
+    {careRequest.error && <p role="alert">{careRequest.error}</p>}
+
+    {!careRequest.isLoading && !careRequest.error && (
+      <HomePreview
+        cards={care.slice(0, 4).map((item) => ({
+          id: item.id,
+          img: `/images/icons/care/${item.icon}`,
+          imgAlt: "",
+          title: item.title,
+        }))}
+        title={home.careTitle}
+        subtitle={home.careSubtitle}
+      />
+    )}
+  </div>
+)}
+{home && (
+  <div className={styles.teamPreviewSlot}>
+    {teamRequest.isLoading && (
+      <p role="status">Chargement de l’équipe…</p>
+    )}
+
+    {teamRequest.error && <p role="alert">{teamRequest.error}</p>}
+
+    {!teamRequest.isLoading && !teamRequest.error && (
           <HomePreview
             cards={team.map((member) => ({
               id: member.id,
@@ -69,10 +93,12 @@ export default function Home() {
             variant="team"
             title={home.teamTitle}
             subtitle={home.teamSubtitle}
-          ></HomePreview>
+          />
+        )}
+      </div>
+    )}
           <FaqBanner></FaqBanner>
-        </>
-      )}
     </>
+    
   );
 }
