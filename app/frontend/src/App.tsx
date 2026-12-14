@@ -1,4 +1,9 @@
 import { Routes, Route, useLocation } from "react-router";
+// Hook
+import { useData } from "./hooks/useData";
+// Type
+import type { PublicCare } from "./types/PublicCare";
+import type { ContactInfo } from "./types/ContactInfo";
 // Favicon
 import publicFavicon from "./assets/images/icons/favicon/publicFavicon.ico";
 import adminFavicon from "./assets/images/icons/favicon/adminFavicon.ico";
@@ -49,15 +54,17 @@ function App() {
   const isAdmin = pathname.startsWith("/admin");
   const isPublic = !isAdmin;
   const isLogin = pathname === "/admin/login";
+  const careRequest = useData<PublicCare[]>("care_publics");
+  const contactRequest = useData<ContactInfo[]>("contact_infos");
 
   const pageContent = (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/care" element={<Care />} />
+      <Route path="/" element={<Home careRequest={careRequest}/>} />
+      <Route path="/care" element={<Care careRequest={careRequest}  />} />
       <Route path="/care/:id/:slug" element={<CareDetail />} />
       <Route path="/team" element={<Team />} />
       <Route path="/faq" element={<Faq />} />
-      <Route path="/contact" element={<Contact />} />
+      <Route path="/contact" element={<Contact contactRequest={contactRequest}/>} />
       <Route path="/legal" element={<Legal />} />
       <Route path="/admin/login" element={<Login />} />
       <Route path="/admin" element={<HomeAdmin />} />
@@ -145,7 +152,7 @@ function App() {
             (isLogin ? <HeaderAdmin variant="login" /> : <HeaderAdmin />)}
           <main className={isPublic ? "publicMain" : ""}>{pageContent}</main>
 
-          {isPublic && <Footer variant={isHome ? "full" : "compact"} />}
+          {isPublic && <Footer variant={isHome ? "full" : "compact"} care={careRequest.data ?? []} contactRequest={contactRequest} />}
         </>
       )}
     </>

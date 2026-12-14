@@ -61,6 +61,7 @@ body {
 
 h1 {
   @include m.typography(h1);
+  font-family: system-ui, sans-serif;
   color: v.$public-primary;
 }
 
@@ -94,4 +95,8 @@ select {
 // LAYOUT
 .publicMain > section {
   @include m.responsive-padding;
+}
+
+.publicMain {
+  min-height: 100dvh;
 }

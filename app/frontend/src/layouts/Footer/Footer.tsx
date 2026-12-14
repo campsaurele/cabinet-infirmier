@@ -6,20 +6,12 @@ import Legal from "../../components/Legal/Legal.tsx";
 import Button from "../../components/Button/Button.tsx";
 import phoneIcon from "../../assets/images/icons/phone.svg";
 import { navItems } from "../../data/temporaryDataTest/tempData.ts";
-import { useData } from "../../hooks/useData.ts";
+import type { PublicCare } from "../../types/PublicCare.ts";
+import type { ContactInfo } from "../../types/ContactInfo.ts";
 
-type FooterCare = {
-  id: number;
-  title: string;
-  slug: string;
-};
 
-type FooterContact = {
-  id: number,
-  title: string;
-  description: string,
-  icon: string,
-}
+
+
 
 const compactNavItems = navItems
   .filter((item) => item.href !== "/contact")
@@ -29,14 +21,17 @@ type FooterVariant = "full" | "compact";
 
 interface FooterProps {
   variant?: FooterVariant;
+  care: PublicCare[];
+  contactRequest:  {
+    data: ContactInfo[] | null;
+    isLoading: boolean;
+    error: string | null;
+  };
 }
 
-export default function Footer({ variant = "full" }: FooterProps) {
+export default function Footer({ variant = "full", care, contactRequest }: FooterProps) {
   
-  const careRequest = useData<FooterCare[]>("care_publics");
-  const contactRequest = useData<FooterContact[]>("contact_infos");
 
-  const care = careRequest.data ?? []; 
   const contact = contactRequest.data ?? [];
 
   const careNavItems = care?.map((item) => ({

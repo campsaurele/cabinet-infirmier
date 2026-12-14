@@ -1,0 +1,13 @@
+@use "../../../styles/abstracts/mixins" as m;
+
+.previewSlot {
+  min-height: 50dvh;
+}
+
+.heroPlaceholder {
+  height: 100dvh;
+
+  @include m.respond-to(desktop) {
+    height: calc(100dvh - var(--public-header-height));
+  }
+}

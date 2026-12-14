@@ -788,4 +788,9 @@ L'authentification, le mini-CMS, la patientèle, les tournées et l'optimisation
 Pour le développement et les démonstrations, seules des données fictives seront utilisées. Une revue des obligations RGPD et de sécurité sera nécessaire avant tout usage réel.
 
 
+### Future Update
 
+- Transformer la tournée en "todolist" réinitialisable.
+- Upgrade UI de certain champ et disposition dans activité
+- Autocomplétion corrigeant les adresses rentré
+- 

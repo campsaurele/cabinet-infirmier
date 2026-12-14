@@ -147,7 +147,7 @@ function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
     if (!containerRef.current) return;
 
     const map = new LeafletMap(containerRef.current, {
-      scrollWheelZoom: true,
+      scrollWheelZoom: false,
     });
 
     new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

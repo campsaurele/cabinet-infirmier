@@ -1,18 +1,21 @@
 import styles from "./Contact.module.scss";
 import Button from "../../../components/Button/Button";
 import phoneIcon from "../../../assets/images/icons/phone.svg";
-import { useData } from "../../../hooks/useData";
+import type { ContactInfo } from "../../../types/ContactInfo";
 
-type ContactType = {
-  id: number,
-  title: string,
-  description: string,
+
+
+interface ContactProps {
+  contactRequest:  {
+    data: ContactInfo[] | null;
+    isLoading: boolean;
+    error: string | null;
+  };
 }
 
-export default function Contact() {
+export default function Contact({contactRequest}: ContactProps) {
 
-  const { data: contact, isLoading, error } = useData<ContactType[]>("contact_infos");
-
+const { data: contact, isLoading, error } = contactRequest;
 
   return (
     <>

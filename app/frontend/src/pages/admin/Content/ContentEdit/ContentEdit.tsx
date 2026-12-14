@@ -111,7 +111,8 @@ export default function ContentEdit({ variant }: ContentEditProps) {
           question: formData.get("question"),
           answer: formData.get("answer"),
         };
-
+      }
+      
         const response = await fetch(`/api/${resource}/${id}`, {
           method: "PATCH",
           headers: {
@@ -131,10 +132,10 @@ export default function ContentEdit({ variant }: ContentEditProps) {
 
           return;
         }
-      }
+      
 
       toast.success(successToast);
-      navigate(`/admin/content/${url}`);
+      navigate(url);
     } catch {
       toast.error("Impossible de contacter le serveur.");
     }

@@ -157,12 +157,7 @@ final class CareRoundController extends AbstractController
     }
 
     #[Route('/{id}/visits/{visitId}/position', requirements: ['id' => '\d+', 'visitId' => '\d+'], methods: ['PATCH'])]
-    public function moveVisit(
-        int $id,
-        int $visitId,
-        Request $request,
-        EntityManagerInterface $entityManager,
-        VisitRepository $visits,
+    public function moveVisit(int $id, int $visitId, Request $request, EntityManagerInterface $entityManager, VisitRepository $visits,
     ): JsonResponse {
         $data = $this->readJson($request);
         if ($data instanceof JsonResponse) {
