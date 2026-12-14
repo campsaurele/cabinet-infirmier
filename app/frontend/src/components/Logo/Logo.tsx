@@ -22,7 +22,8 @@ export default function Logo({ variant = "public" }: logoProps) {
       className={`${styles.logo} ${styles[variant]}`}
     >
       <span className={styles.logoRow}>
-        <img src={logoIcons[variant]} alt="" className={styles.logoIcon} />
+        <img src={logoIcons[variant]} alt="Logo" className={styles.logoIcon} width={48}
+  height={48} />
 
         <span className={styles.logoName}>
           <span>Cabinet</span>

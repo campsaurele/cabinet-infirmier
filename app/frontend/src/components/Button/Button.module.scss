@@ -70,8 +70,8 @@
 
   &.transparent {
     border: none;
-    border-color: none;
-    background-color: none;
+    border-color: transparent;
+    background-color: transparent;
     color: v.$admin-primary;
   }
 }
