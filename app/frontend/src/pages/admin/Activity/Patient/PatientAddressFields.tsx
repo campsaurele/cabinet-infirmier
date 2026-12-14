@@ -14,7 +14,7 @@ export default function PatientAddressFields({
   const [useExisting, setUseExisting] = useState(false);
 
   return (
-    <fieldset className={formStyles.form}>
+    <fieldset className={`${formStyles.form} ${styles.addressFieldset}`}>
       <legend>{legend}</legend>
       <div className={styles.addressChoice}>
         <label htmlFor="patient-address-mode">Type d’ajout</label>
