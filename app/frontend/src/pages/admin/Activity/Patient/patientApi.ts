@@ -25,15 +25,17 @@ export async function patientRequest(path: string, options?: RequestInit) {
     switch (response.status) {
       case 401:
       case 403:
-        throw new Error("Vous n’avez pas accès à cette opération.");
+        throw new Error("Vous n'avez pas accès à cette opération.");
       case 404:
         throw new Error("Patient ou adresse introuvable.");
       case 409:
         throw new Error("Le patient doit conserver au moins une adresse.");
       case 422:
-        throw new Error("Vérifiez les champs saisis ou l’adresse sélectionnée.");
+        throw new Error(
+          "Vérifiez les champs saisis ou l'adresse sélectionnée.",
+        );
       default:
-        throw new Error("Impossible de terminer l’opération.");
+        throw new Error("Impossible de terminer l'opération.");
     }
   }
 
