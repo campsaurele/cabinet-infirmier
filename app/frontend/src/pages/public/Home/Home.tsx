@@ -43,7 +43,7 @@ export default function Home({ careRequest }: HomeProps) {
       />
       {homeRequest.isLoading && (
   <section className={styles.heroPlaceholder}>
-    <p role="status">Chargement de l’accueil…</p>
+    <p role="status">Chargement de l'accueil…</p>
   </section>
 )}
 
@@ -76,7 +76,7 @@ export default function Home({ careRequest }: HomeProps) {
 {home && (
   <div className={styles.teamPreviewSlot}>
     {teamRequest.isLoading && (
-      <p role="status">Chargement de l’équipe…</p>
+      <p role="status">Chargement de l'équipe…</p>
     )}
 
     {teamRequest.error && <p role="alert">{teamRequest.error}</p>}

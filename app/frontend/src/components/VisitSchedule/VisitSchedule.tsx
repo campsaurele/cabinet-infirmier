@@ -14,7 +14,7 @@ export type VisitScheduleItem = {
 
 export default function VisitSchedule({ items }: { items: VisitScheduleItem[] }) {
   return (
-    <ol className={styles.list} aria-label="Passages et heures d’arrivée estimées">
+    <ol className={styles.list} aria-label="Passages et heures d'arrivée estimées">
       {items.map((item, index) => (
         <li key={item.id} className={styles.item}>
           <span className={styles.number} aria-label={`Passage numéro ${item.position}`}>{item.position}</span>

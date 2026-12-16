@@ -39,7 +39,7 @@ export default function CareCatalog() {
       if (!response.ok) {
         toast.error(response.status === 422
           ? "Vérifiez le nom du soin et sa durée."
-          : "Impossible d’enregistrer le soin.");
+          : "Impossible d'enregistrer le soin.");
         return;
       }
 

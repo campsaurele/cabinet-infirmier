@@ -27,6 +27,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 #[IsGranted('ROLE_ADMIN')]
 final class CareRoundController extends AbstractController
 {
+    // Get get filter by asc
     #[Route('', methods: ['GET'])]
     public function list(CareRoundRepository $rounds): JsonResponse
     {
@@ -39,6 +40,7 @@ final class CareRoundController extends AbstractController
         ], $items));
     }
 
+    // Ajouter nouvelle tournée
     #[Route('', methods: ['POST'])]
     public function create(Request $request, EntityManagerInterface $entityManager): JsonResponse
     {
@@ -64,6 +66,7 @@ final class CareRoundController extends AbstractController
         return $this->json(['id' => $round->getId()], Response::HTTP_CREATED);
     }
 
+    // Renvoie les données de la tournée
     #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(int $id, CareRoundRepository $rounds, VisitRepository $visits): JsonResponse
     {
@@ -80,6 +83,7 @@ final class CareRoundController extends AbstractController
         ]);
     }
 
+    // Delete les visits de la tournée puis la tournée.
     #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(int $id, EntityManagerInterface $entityManager): Response
     {
@@ -98,6 +102,7 @@ final class CareRoundController extends AbstractController
         });
     }
 
+    // Ajout de visit à la tournée
     #[Route('/{id}/visits', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function addVisit(
         int $id,
@@ -109,7 +114,7 @@ final class CareRoundController extends AbstractController
         if ($data instanceof JsonResponse) {
             return $data;
         }
-
+        // Controle de null (enfin le controle est bien, je veux dire on controle si c'est pas null)
         $patientId = $data['patientId'] ?? null;
         $addressId = $data['addressId'] ?? null;
         if (!is_int($patientId) || $patientId < 1 || !is_int($addressId) || $addressId < 1) {
@@ -120,6 +125,8 @@ final class CareRoundController extends AbstractController
         }
 
         $result = $entityManager->wrapInTransaction(function () use ($id, $patientId, $addressId, $entityManager, $visits): Visit|JsonResponse {
+
+            // Verrouille la tournée pendant la transaction pour éviter les modifications simultané
             $round = $entityManager->find(CareRound::class, $id, LockMode::PESSIMISTIC_WRITE);
             if ($round === null) {
                 return $this->json(['message' => 'Tournée introuvable.'], Response::HTTP_NOT_FOUND);
@@ -133,7 +140,7 @@ final class CareRoundController extends AbstractController
 
             if (!$patient->getAdresses()->contains($address)) {
                 return $this->json(
-                    ['message' => 'Cette adresse n’est pas attribuée au patient.'],
+                    ['message' => 'Cette adresse n\'est pas attribuée au patient.'],
                     Response::HTTP_UNPROCESSABLE_ENTITY
                 );
             }
@@ -156,8 +163,14 @@ final class CareRoundController extends AbstractController
         return $this->json($this->visitData($result), Response::HTTP_CREATED);
     }
 
+
     #[Route('/{id}/visits/{visitId}/position', requirements: ['id' => '\d+', 'visitId' => '\d+'], methods: ['PATCH'])]
-    public function moveVisit(int $id, int $visitId, Request $request, EntityManagerInterface $entityManager, VisitRepository $visits,
+    public function moveVisit(
+        int $id,
+        int $visitId,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        VisitRepository $visits,
     ): JsonResponse {
         $data = $this->readJson($request);
         if ($data instanceof JsonResponse) {
@@ -399,7 +412,7 @@ final class CareRoundController extends AbstractController
         $proposal = $request->getSession()->get('round_optimization_'.$id);
         if (!is_array($proposal) || !is_string($data['token'] ?? null)
             || !hash_equals($proposal['token'], $data['token']) || !$proposal['improved']) {
-            return $this->json(['message' => 'Proposition indisponible. Relancez l’optimisation.'], Response::HTTP_CONFLICT);
+            return $this->json(['message' => 'Proposition indisponible. Relancez l\'optimisation.'], Response::HTTP_CONFLICT);
         }
 
         $response = $entityManager->wrapInTransaction(function () use ($id, $proposal, $entityManager, $visits): JsonResponse {
@@ -409,7 +422,7 @@ final class CareRoundController extends AbstractController
             }
             $ordered = $visits->findWithCares($round);
             if (!hash_equals($proposal['snapshot'], $this->roundSnapshot($round, $ordered))) {
-                return $this->json(['message' => 'La tournée a changé. Relancez l’optimisation avant de valider.'], Response::HTTP_CONFLICT);
+                return $this->json(['message' => 'La tournée a changé. Relancez l\'optimisation avant de valider.'], Response::HTTP_CONFLICT);
             }
 
             $byId = [];

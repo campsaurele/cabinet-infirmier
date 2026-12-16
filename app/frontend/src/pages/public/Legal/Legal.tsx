@@ -31,7 +31,7 @@ export default function Legal() {
           Le site public a pour objectif de présenter le cabinet infirmier, son
           équipe et les soins proposés.
         </p>
-        <h3>Données utilisées dans l’espace professionnel</h3>
+        <h3>Données utilisées dans l'espace professionnel</h3>
         <p>
           Le cabinet infirmier La Réole, responsable du traitement, utilise les
           coordonnées des patients pour organiser les visites à domicile.

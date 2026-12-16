@@ -29,11 +29,11 @@ export default function CareRoundNew() {
 
       if (!response.ok) {
         if (response.status === 401 || response.status === 403) {
-          toast.error("Vous n’avez pas l’autorisation d’ajouter une tournée.");
+          toast.error("Vous n'avez pas l'autorisation d'ajouter une tournée.");
         } else if (response.status === 422) {
           toast.error("Renseignez un nom de 1 à 255 caractères et une heure valide.");
         } else {
-          toast.error("Impossible d’ajouter la tournée.");
+          toast.error("Impossible d'ajouter la tournée.");
         }
         return;
       }

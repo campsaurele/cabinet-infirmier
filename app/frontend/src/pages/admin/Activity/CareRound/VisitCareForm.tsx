@@ -46,7 +46,7 @@ export default function VisitCareForm({
       if (!response.ok) {
         toast.error(response.status === 409
           ? "Ce soin est déjà prévu pour ce passage."
-          : "Impossible d’ajouter le soin au passage.");
+          : "Impossible d'ajouter le soin au passage.");
         return;
       }
 

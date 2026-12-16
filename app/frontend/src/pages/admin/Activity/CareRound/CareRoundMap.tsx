@@ -20,6 +20,7 @@ export default function CareRoundMap() {
   return <CareRoundMapPage key={id} id={id} />;
 }
 
+// Page affichant la map
 function CareRoundMapPage({ id }: { id: string | undefined }) {
   const [current, setCurrent] = useState<CareRoundRoute | null>(null);
   const [proposal, setProposal] = useState<OptimizationProposal | null>(null);
@@ -31,54 +32,81 @@ function CareRoundMapPage({ id }: { id: string | undefined }) {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch(`${careRoundEndpoint}/${id}/route`, { signal: controller.signal });
+        const response = await fetch(`${careRoundEndpoint}/${id}/route`, {
+          signal: controller.signal,
+        });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || "Impossible de charger l’itinéraire.");
+        if (!response.ok)
+          throw new Error(
+            data.message || "Impossible de charger l'itinéraire.",
+          );
         if (!controller.signal.aborted) setCurrent(data);
       } catch (exception) {
-        if (!controller.signal.aborted) setError(exception instanceof Error ? exception.message : "Impossible de charger l’itinéraire.");
+        if (!controller.signal.aborted)
+          setError(
+            exception instanceof Error
+              ? exception.message
+              : "Impossible de charger l'itinéraire.",
+          );
       }
     }
     void load();
     return () => controller.abort();
   }, [id]);
 
+  // Appelle à l'optimisation de tournée
   async function optimize() {
     if (pending) return;
     setPending(true);
     setError("");
     setMessage("");
     try {
-      const response = await fetch(`${careRoundEndpoint}/${id}/optimization`, { method: "POST" });
+      const response = await fetch(`${careRoundEndpoint}/${id}/optimization`, {
+        method: "POST",
+      });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Impossible d’optimiser la tournée.");
+      if (!response.ok)
+        throw new Error(data.message || "Impossible d'optimiser la tournée.");
       const result: OptimizationProposal = data;
       setCurrent(result.before);
       if (result.improved) setProposal(result);
-      else setMessage("Aucun gain de trajet trouvé. L’ordre actuel est conservé.");
+      else
+        setMessage("Aucun gain de trajet trouvé. L'ordre actuel est conservé.");
     } catch (exception) {
-      setError(exception instanceof Error ? exception.message : "Impossible de contacter le serveur.");
+      setError(
+        exception instanceof Error
+          ? exception.message
+          : "Impossible de contacter le serveur.",
+      );
     } finally {
       setPending(false);
     }
   }
 
+  // Application du nouvelle ordre optimisé proposé
   async function apply() {
     if (!proposal || pending) return;
     setPending(true);
     setError("");
     try {
-      const response = await fetch(`${careRoundEndpoint}/${id}/optimization`, patientJson("PATCH", { token: proposal.token }));
+      const response = await fetch(
+        `${careRoundEndpoint}/${id}/optimization`,
+        patientJson("PATCH", { token: proposal.token }),
+      );
       const data = await response.json();
       if (!response.ok) {
         if (response.status === 409) setProposal(null);
-        throw new Error(data.message || "Impossible d’enregistrer cet ordre.");
+        throw new Error(data.message || "Impossible d'enregistrer cet ordre.");
       }
       setCurrent(proposal.after);
       setProposal(null);
       setMessage("Le nouvel ordre de la tournée est enregistré.");
     } catch (exception) {
-      setError(exception instanceof Error ? exception.message : "Impossible de contacter le serveur.");
+      setError(
+        exception instanceof Error
+          ? exception.message
+          : "Impossible de contacter le serveur.",
+      );
     } finally {
       setPending(false);
     }
@@ -89,56 +117,108 @@ function CareRoundMapPage({ id }: { id: string | undefined }) {
       <h1>Itinéraire de la tournée</h1>
       {current && <p>{current.name}</p>}
       <div className={styles.actions}>
-        <Button theme="admin" to={`${careRoundPath}/${id}`}>Retour à la tournée</Button>
+        <Button theme="admin" to={`${careRoundPath}/${id}`}>
+          Retour à la tournée
+        </Button>
         {current && !proposal && (
-          <Button theme="admin" disabled={pending} onClick={() => void optimize()}>
+          <Button
+            theme="admin"
+            disabled={pending}
+            onClick={() => void optimize()}
+          >
             {pending ? "Optimisation en cours…" : "Optimiser la tournée"}
           </Button>
         )}
       </div>
-      {!current && !error && <p role="status">Chargement de l’itinéraire…</p>}
+      {!current && !error && <p role="status">Chargement de l'itinéraire…</p>}
       {error && <p role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
+
+      {/** Si Proposition alors on affiche le avant après */}
       {proposal ? (
         <>
           <p role="status">
-            Gain estimé de trajet : {formatDuration(proposal.originalTravelSeconds - proposal.optimizedTravelSeconds)}. Les durées excluent les soins.
+            Gain estimé de trajet :{" "}
+            {formatDuration(
+              proposal.originalTravelSeconds - proposal.optimizedTravelSeconds,
+            )}
+            . Les durées excluent les soins.
           </p>
           <div className={styles.comparison}>
-            <RoutePanel title="Avant" data={proposal.before} seconds={proposal.originalTravelSeconds} />
-            <RoutePanel title="Après · proposition" data={proposal.after} seconds={proposal.optimizedTravelSeconds} />
+            <RoutePanel
+              title="Avant"
+              data={proposal.before}
+              seconds={proposal.originalTravelSeconds}
+            />
+            <RoutePanel
+              title="Après · proposition"
+              data={proposal.after}
+              seconds={proposal.optimizedTravelSeconds}
+            />
           </div>
           <div className={styles.actions}>
-            <Button theme="admin" disabled={pending} onClick={() => void apply()}>
+            <Button
+              theme="admin"
+              disabled={pending}
+              onClick={() => void apply()}
+            >
               {pending ? "Enregistrement…" : "Appliquer cet ordre"}
             </Button>
-            <Button theme="admin" variant="outline" disabled={pending} onClick={() => { setProposal(null); setError(""); }}>Annuler</Button>
+            <Button
+              theme="admin"
+              variant="outline"
+              disabled={pending}
+              onClick={() => {
+                setProposal(null);
+                setError("");
+              }}
+            >
+              Annuler
+            </Button>
           </div>
         </>
-      ) : current && <RoutePanel title="Parcours actuel" data={current} />}
-    </section>
-  );
-}
-
-function formatDuration(seconds: number) {
-  const rounded = Math.round(seconds);
-  return `${Math.floor(rounded / 60)} min ${rounded % 60} s`;
-}
-
-function RoutePanel({ title, data, seconds }: { title: string; data: CareRoundRoute; seconds?: number }) {
-  return (
-    <section className={styles.panel}>
-      <h2>{title}</h2>
-      {seconds !== undefined && <p>Temps de trajet : {formatDuration(seconds)}</p>}
-      <RouteMap data={data} label={title} />
-      <VisitSchedule items={calculateVisitSchedule(data)} />
-      {data.visits.some((visit) => visit.cares.length === 0) && (
-        <p>Les passages sans soin renseigné comptent pour 0 minute sur place dans cette estimation.</p>
+      ) : (
+        // Sinon on affiche juste la carte actuel
+        current && <RoutePanel title="Parcours actuel" data={current} />
       )}
     </section>
   );
 }
 
+// Mise en forme du format
+function formatDuration(seconds: number) {
+  const rounded = Math.round(seconds);
+  return `${Math.floor(rounded / 60)} min ${rounded % 60} s`;
+}
+
+function RoutePanel({
+  title,
+  data,
+  seconds,
+}: {
+  title: string;
+  data: CareRoundRoute;
+  seconds?: number;
+}) {
+  return (
+    <section className={styles.panel}>
+      <h2>{title}</h2>
+      {seconds !== undefined && (
+        <p>Temps de trajet : {formatDuration(seconds)}</p>
+      )}
+      <RouteMap data={data} label={title} />
+      <VisitSchedule items={calculateVisitSchedule(data)} />
+      {data.visits.some((visit) => visit.cares.length === 0) && (
+        <p>
+          Les passages sans soin renseigné comptent pour 0 minute sur place dans
+          cette estimation.
+        </p>
+      )}
+    </section>
+  );
+}
+
+// Création de la carte grâce à leaflet
 function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState("");
@@ -159,6 +239,7 @@ function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
       '<a href="https://openrouteservice.org/">openrouteservice.org</a>',
     );
 
+    // Dessin de la route depuis le geoJSON
     function drawRoute() {
       try {
         const route = new GeoJSON(data.route, {
@@ -185,6 +266,7 @@ function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
           label.className = styles.pinLabel;
           label.textContent = numbers;
 
+          // Création de marker pour chaque point de visite
           new Marker([latitude, longitude], {
             icon: new DivIcon({
               className: styles.pin,
@@ -207,11 +289,11 @@ function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
           animate: false,
         });
       } catch (exception) {
-          setError(
-            exception instanceof Error
-              ? exception.message
-              : "Impossible de charger l'itinéraire.",
-          );
+        setError(
+          exception instanceof Error
+            ? exception.message
+            : "Impossible de charger l'itinéraire.",
+        );
       }
     }
 
@@ -235,6 +317,7 @@ function RouteMap({ data, label }: { data: CareRoundRoute; label: string }) {
   );
 }
 
+// Création de la Popup quand on clique sur la pin
 function createVisitPopup(visits: MapVisit[]): HTMLDivElement {
   const popup = document.createElement("div");
   popup.className = styles.popup;

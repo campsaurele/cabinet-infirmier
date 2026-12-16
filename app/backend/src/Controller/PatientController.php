@@ -29,12 +29,14 @@ final class PatientController extends AbstractController
     ) {
     }
 
+    // Renvoie la liste des patients avec la ville de leur première adresse. Voir finListWithCity et le select('MIN(linkedAddress.id)')
     #[Route('/patients', methods: ['GET'])]
     public function list(PatientRepository $patients): JsonResponse
     {
         return $this->json($patients->findListWithCity());
     }
 
+    // Get Adresses filted
     #[Route('/addresses', methods: ['GET'])]
     public function addresses(AddressRepository $addresses): JsonResponse
     {
@@ -44,12 +46,14 @@ final class PatientController extends AbstractController
         ));
     }
 
+    // Get by id
     #[Route('/patients/{id}', methods: ['GET'])]
     public function show(#[MapEntity(id: 'id')] Patient $patient): JsonResponse
     {
         return $this->json($this->details($patient));
     }
 
+    // Créer le patient de 0, nom prénom adresse + geocode
     #[Route('/patients', name: 'app_admin_patient_create', methods: ['POST'])]
     public function create(Request $request, EntityManagerInterface $entityManager): JsonResponse
     {
@@ -63,6 +67,7 @@ final class PatientController extends AbstractController
         return $this->json(['id' => $patient->getId()], Response::HTTP_CREATED);
     }
 
+    // UPDATE PATIENT
     #[Route('/patients/{id}', methods: ['PATCH'])]
     public function update(
         #[MapEntity(id: 'id')] Patient $patient,
@@ -75,6 +80,7 @@ final class PatientController extends AbstractController
         return $this->json($this->patientData($patient));
     }
 
+    // DELETE PATIENTS
     #[Route('/patients/{id}', methods: ['DELETE'])]
     public function delete(int $id, EntityManagerInterface $entityManager): Response
     {
@@ -85,6 +91,7 @@ final class PatientController extends AbstractController
         return new Response(status: Response::HTTP_NO_CONTENT);
     }
 
+    // Attaache une nouvelle adresse à un patient (ajoute une adresse à la liste du patient quoi)
     #[Route('/patients/{id}/addresses', methods: ['POST'])]
     public function attach(int $id, Request $request, EntityManagerInterface $entityManager): JsonResponse
     {
@@ -100,6 +107,7 @@ final class PatientController extends AbstractController
         return $this->json($this->addressData($address));
     }
 
+    // Détache une addresse d'un patient tant qu'il a au moins une adresse
     #[Route('/patients/{id}/addresses/{addressId}', methods: ['DELETE'])]
     public function detach(int $id, int $addressId, EntityManagerInterface $entityManager): Response
     {
@@ -122,6 +130,7 @@ final class PatientController extends AbstractController
         return new Response(status: Response::HTTP_NO_CONTENT);
     }
 
+    // Evite la modification simultanée
     private function lockPatient(int $id, EntityManagerInterface $entityManager): Patient
     {
         $patient = $entityManager->find(Patient::class, $id, LockMode::PESSIMISTIC_WRITE);
@@ -129,6 +138,7 @@ final class PatientController extends AbstractController
         return $patient ?? throw $this->createNotFoundException('Patient introuvable.');
     }
 
+    // Applique le geocode à l'adresse enregistrer
     private function resolveAddress(array $data, EntityManagerInterface $entityManager): Address
     {
         if (array_key_exists('addressId', $data)) {
@@ -151,6 +161,7 @@ final class PatientController extends AbstractController
             ->setCity($this->requiredText($addressData, 'city'));
 
         try {
+            // geocode ici vietn du service ORS (Open route service)
             $coordinates = $this->openRouteService->geocode($address);
 
             if ($coordinates !== null) {
@@ -158,13 +169,17 @@ final class PatientController extends AbstractController
                 $address->setLongitude($coordinates['longitude']);
             }
         } catch (ExceptionInterface $exception) {
-            // Couldn't reach Geocode data
+            // Impossible d'avoir la latitude et longitude
         }
 
         $entityManager->persist($address);
         return $address;
     }
 
+
+
+    ///// Beaucoup de fonction de contrôle
+    // Set names après verif requiredText
     private function setNames(Patient $patient, array $data): void
     {
         $firstName = $this->requiredText($data, 'firstName');
@@ -172,6 +187,7 @@ final class PatientController extends AbstractController
         $patient->setFirstName($firstName)->setLastName($lastName);
     }
 
+    // Controle que field is not empty
     private function requiredText(array $data, string $field): string
     {
         $value = $data[$field] ?? null;
