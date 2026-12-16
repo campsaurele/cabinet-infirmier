@@ -61,7 +61,6 @@ body {
 
 h1 {
   @include m.typography(h1);
-  font-family: system-ui, sans-serif;
   color: v.$public-primary;
 }
 
